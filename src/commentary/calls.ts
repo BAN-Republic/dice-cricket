@@ -7,7 +7,8 @@ import { rng } from '../core/rng';
 import { pick, sn } from '../core/util';
 import { CALLV, FLV, LEADV } from '../data/text';
 import { btype } from '../engine/odds';
-import { cur, resLabel } from '../_rest';
+import { cur } from '../engine/match';
+import { resLabel } from '../_rest';
 
 /* ---- shot-appropriate commentary & pronunciation ---- */
 function bndText(r,b,shot,ty){const L=b?(b.ok?b.len:b.fail==='ft'?'ft':b.fail==='lh'?'short':'full'):'good',ln=b?b.sel.line:'off',sp=ty==='spin';

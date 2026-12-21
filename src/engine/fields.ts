@@ -4,7 +4,7 @@
  * only Math.random→rng, shared lets→st.*, and import/export lines were added.
  * Legacy lines: 1384, 1388, 1389, 1390, 1391, 1398, 1399 */
 import { aiField, brainOf, fieldMsg } from './ai';
-import { addC, cur } from '../_rest';
+import { addC, cur } from './match';
 
 const FIELDS={att:{l:'Attacking',d:'Slips, gully & close catchers; gaps in the ring',o13:1.6,o4:1.2,o6:.85,cut4:0,gap1:.2,dot1:0},
  bal:{l:'Balanced',d:'Standard ring with a couple of men out',o13:1,o4:1,o6:1,cut4:.1,gap1:.05,dot1:.1},

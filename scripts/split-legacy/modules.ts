@@ -31,6 +31,11 @@ export const MODULES: Record<string, string[]> = {
   'commentary/highlight': ['hlText', 'hlr', 'unhl'],
   'commentary/pron': ['pron'],
   'commentary/calls': ['bndText', 'bowledText', 'resultCall', 'buildUp', 'pkNR', 'energize', 'intro', 'liveLine'],
+  // 2.8 match lifecycle, per-ball engine, milestones, records
+  'engine/match': ['cur', 'mkMatch', 'newInn', 'pitchReport', 'startInn', 'addC', 'maxOvers', 'eligible', 'setBowler', 'cfLab', 'surv', 'totals', 'aiDeclare', 'declare', 'advance', 'decideFO', 'finish', 'scoreStr'],
+  'engine/resolve': ['resolve', 'bowlBall', 'autoBall', 'simToEnd'],
+  'engine/milestones': ['milestones'],
+  'engine/records': ['afterMatch', 'recPlayers'],
 };
 
 /** Legacy boot (window.claude.hot snapshot/ready + start) — replaced by render() in modules.gen.ts. */

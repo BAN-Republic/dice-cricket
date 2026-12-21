@@ -9,7 +9,7 @@ import { EXPRESS, SPEC, WRIST } from '../data/bowling';
 import { btype, faceW, outP, pitchKey } from './odds';
 import { FIELDS, curField, inPP } from './fields';
 import { DF, shotW } from './ai';
-import { cur } from '../_rest';
+import { cur } from './match';
 
 /* ---- deliveries ---- */
 // e: per shot [boundary multiplier, wicket multiplier, dot multiplier]; f: what a badly executed one becomes

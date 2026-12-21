@@ -19,6 +19,10 @@ import './engine/form';
 import './commentary/highlight';
 import './commentary/pron';
 import './commentary/calls';
+import './engine/match';
+import './engine/resolve';
+import './engine/milestones';
+import './engine/records';
 import './_rest';
 import { render } from './_rest';
 

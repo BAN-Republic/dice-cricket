@@ -9,7 +9,7 @@ import { SET } from '../state';
 import { btype, faceW, outP, pitchKey } from './odds';
 import { FIELDS, curField, inPP } from './fields';
 import { LINES, SPEEDS, ballEff, dlDef, dlMenu, effApply, lenMenu, selOdds } from './deliveries';
-import { addC, cfLab, cur, eligible, maxOvers, totals } from '../_rest';
+import { addC, cfLab, cur, eligible, maxOvers, totals } from './match';
 
 function aiBowler(m){const br=brainOf(m);if(br>=2)return smartBowler(m);if(br===0)return pick(eligible(m)).i;return aiBowler1(m)}
 function aiBowler1(m){const e=eligible(m).sort((a,b)=>b.p.bowl-a.p.bowl),r=rng();return e[Math.min(e.length-1,r<.55?0:r<.85?1:2)].i}

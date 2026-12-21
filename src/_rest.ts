@@ -2,27 +2,30 @@
 // @ts-nocheck — untyped legacy code, copied verbatim; Phase 6.1 removes this and adds types.
 /* Extracted from legacy/index.html by scripts/split-legacy (Phase 2): statements copied verbatim;
  * only Math.random→rng, shared lets→st.*, and import/export lines were added.
- * Legacy lines: 631, 632, 633, 634, 638, 649, 651, 652, 654, 658, 659, 664, 666, 670, 673, 674, 675, 676, 678, 681, 681, 682, 685, 690, 691, 692, 695, 698, 701, 702, 703, 708, 709, 710, 717, 718, 720, 722, 749, 751, 757, 760, 767, 769, 778, 779, 780, 781, 786, 797, 798, 799, 800, 805, 808, 809, 810, 811, 812, 813, 814, 815, 817, 830, 839, 840, 841, 842, 845, 847, 863, 867, 867, 868, 869, 870, 871, 872, 873, 874, 877, 904, 916, 917, 920, 921, 942, 943, 944, 945, 1001, 1003, 1011, 1023, 1026, 1029, 1030, 1048, 1063, 1064, 1067, 1070, 1076, 1081, 1094, 1104, 1116, 1117, 1118, 1119, 1124, 1129, 1152, 1176, 1183, 1226, 1261, 1263, 1264, 1265, 1266, 1267, 1268, 1269, 1271, 1272, 1281, 1283, 1284, 1285, 1289, 1299, 1305, 1348, 1352, 1362, 1521, 1524, 1526, 1527, 1533, 1534, 1538, 1548, 1551, 1552, 1553, 1556, 1564, 1571, 1576, 1585, 1600, 1610, 1611, 1612, 1698, 1700, 1724, 1739, 1743, 1772, 1773, 1814, 1864, 1903, 1973, 1975, 1980, 1984, 2012, 2017, 2017, 2019, 2020, 2024, 2025, 2030, 2031, 2032, 2035 */
+ * Legacy lines: 631, 632, 633, 634, 638, 649, 651, 652, 654, 658, 659, 664, 666, 670, 673, 674, 675, 676, 678, 681, 681, 682, 685, 767, 769, 778, 779, 780, 781, 786, 797, 798, 799, 800, 805, 808, 809, 810, 811, 812, 813, 814, 815, 817, 830, 839, 840, 841, 842, 845, 847, 863, 867, 867, 868, 869, 870, 871, 872, 873, 874, 877, 904, 916, 917, 920, 921, 942, 943, 944, 945, 1001, 1003, 1011, 1023, 1026, 1029, 1030, 1048, 1063, 1064, 1067, 1070, 1076, 1081, 1104, 1116, 1117, 1118, 1119, 1124, 1129, 1152, 1176, 1183, 1226, 1261, 1263, 1264, 1265, 1266, 1267, 1268, 1269, 1271, 1272, 1281, 1283, 1284, 1285, 1289, 1299, 1305, 1352, 1362, 1521, 1524, 1526, 1527, 1533, 1534, 1538, 1548, 1551, 1552, 1553, 1556, 1564, 1571, 1576, 1585, 1610, 1611, 1612, 1698, 1700, 1724, 1739, 1743, 1772, 1773, 1973, 1975, 1980, 1984, 2012, 2017, 2017, 2019, 2020, 2024, 2025, 2030, 2031, 2032, 2035 */
 import { rng } from './core/rng';
 import { $, badge, esc } from './core/dom';
-import { R, ordinal, ovs, pick, pl, sn, wpick } from './core/util';
+import { R, ordinal, ovs, pick, pl, sn } from './core/util';
 import { store } from './core/storage';
 import { REC, S, SET, saveRec, saveSet } from './state';
 import { POOLS } from './data/pools';
-import { COMPS, FMTS, FOLLOW_ON, TEST_OVERS } from './data/comps';
+import { COMPS, FMTS, FOLLOW_ON } from './data/comps';
 import { PITCH, SZ, VEN, WXE } from './data/venues';
 import { SPEC, WRIST } from './data/bowling';
-import { CH4, CH6, MOM, OUTL, POS } from './data/text';
+import { CH4, CH6, MOM, OUTL } from './data/text';
 import { findTeam, parseXI, setCap, squadOf, teamObj } from './engine/teams';
-import { SHOTS, btype, condMods, defVenue, faceW, fmtKey, odds, outP, pitchKey, randCond, rateFrom, shotOdds } from './engine/odds';
-import { FIELDS, curField, fhLock, fieldOK, fq, inPP } from './engine/fields';
-import { LENS, LINES, SPEEDS, ballEff, ballOdds, deliver, dlDef, dlMenu, effApply, fixedLen, lenMenu, selOdds, tyName } from './engine/deliveries';
+import { SHOTS, btype, condMods, defVenue, fmtKey, odds, pitchKey, randCond, rateFrom, shotOdds } from './engine/odds';
+import { FIELDS, curField, fhLock, fieldOK, inPP } from './engine/fields';
+import { LENS, LINES, SPEEDS, ballOdds, deliver, dlDef, dlMenu, fixedLen, lenMenu, selOdds, tyName } from './engine/deliveries';
 import { DF, DIFF, aiBowler, aiDelivery, aiShot } from './engine/ai';
 import { aiBest, bestXI, fitOf, roleL, specOf, valOf } from './engine/selection';
-import { formFor, formOf, recForm, tourOf } from './engine/form';
-import { hlText, hlr, unhl } from './commentary/highlight';
+import { formOf, recForm, tourOf } from './engine/form';
+import { hlr, unhl } from './commentary/highlight';
 import { pron } from './commentary/pron';
-import { bndText, bowledText, buildUp, energize, intro, liveLine, resultCall } from './commentary/calls';
+import { buildUp, liveLine, resultCall } from './commentary/calls';
+import { addC, advance, cfCls, cfLab, cur, decideFO, declare, eligible, maxOvers, mkMatch, rhLab, scoreStr, setBowler, startInn, surv, totals } from './engine/match';
+import { autoBall, bowlBall, resolve, simToEnd } from './engine/resolve';
+import { afterMatch } from './engine/records';
 
 /* ================= SOUND ================= */
 let AC=null;
@@ -83,74 +86,6 @@ function burst(n,cols){if(matchMedia('(prefers-reduced-motion: reduce)').matches
 function tick(){cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(p=>p.l-->0&&p.y<cv.height+20);
  for(const p of parts){p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()}
  raf=parts.length?requestAnimationFrame(tick):0;if(!raf)cx.clearRect(0,0,cv.width,cv.height)}
-
-/* ================= ENGINE ================= */
-const cur=m=>m.inns[m.inns.length-1];
-function mkMatch(tA,tB,cfg){return {t:[tA,tB],cfg,inns:[],res:null,tb:0,comm:[],pend:null,toss:null,timeUp:false,so:0}}
-function newInn(m,bat,o){const T=m.t[bat];let order=T.xi.map((_,i)=>i);
- if(o.sup)order=order.slice().sort((a,b)=>T.xi[b].bat-T.xi[a].bat).slice(0,3);
- return {bat,bowl:1-bat,runs:0,wk:0,b:0,ov:o.ov||null,mw:o.sup?2:10,tg:o.tg||null,sup:!!o.sup,bats:order.map(i=>({i,r:0,b:0,f:0,s:0,out:false,how:'',cf:Math.round(Math.max(10,Math.min(65,30+(T.xi[i].bat-70)*.6+formFor(m,T.xi[i]).bat*14)))})),rv:o.sup?1:2,nx:2,st:0,ns:1,bw:{},cur:null,prev:null,over:[],last:[],fow:[],done:false,dec:false,six:0}}
-function pitchReport(m){const c=m.cond;if(!c)return '';const k=pitchKey(c),V=VEN[c.v]||[],g=V[0]||'the ground';
- const R={green:"There's a lovely tinge of green out here, and the key goes in with a bit of give. The quicks will be licking their lips",dust:"Look at this! The key goes in and the top just crumbles. This is going to turn square, mark my words",flat:"The key barely goes in! Rock hard, an absolute belter. Bowlers, I'm sorry, you're in for a long day",slow:"The key goes in, but there's no pace in this at all. It's two-paced, the ball will stop on them",bal:"The key goes in nicely. A good, even surface, something in it for everyone"};
- return `Pitch report from ${g}: car keys into the surface. ${R[k]||R.bal}!`}
-function startInn(m,bat,o){m.inns.push(newInn(m,bat,o));const I=cur(m);if(m.inns.length===1&&m.cond&&!o.sup)addC(m,pitchReport(m),'x');
- addC(m,`${I.sup?'SUPER OVER: ':''}${m.t[bat].n} begin ${I.sup?'':'their '+ordinal(m.inns.filter(x=>x.bat===bat&&!x.sup).length)+' '}innings${I.tg?` needing ${I.tg} to win`:''}.`,'x')}
-function addC(m,t,k){t=String(t).replace(/([!?])\.(\s|$)/g,'$1$2');if(m._hl&&typeof hlText==='function')t=hlText(t,m._hl,k||'');m.comm.unshift({t,k:k||''});if(m.comm.length>80)m.comm.length=80}
-function maxOvers(m){const I=cur(m);if(I.sup)return 1;if(m.cfg.test)return 999;return Math.max(1,Math.ceil(m.cfg.ov/5))}
-function eligible(m){const I=cur(m),T=m.t[I.bowl],mx=maxOvers(m);
- let l=T.xi.map((p,i)=>({p,i,o:Math.floor(((I.bw[i]||{}).b||0)/6)})).filter(x=>x.i!==I.prev);
- let a=l.filter(x=>(x.p.r==='P'||x.p.r==='A')&&x.o<mx);if(!a.length)a=l.filter(x=>x.o<mx);if(!a.length)a=l;return a}
-function setBowler(m,i){const I=cur(m);I.cur=i;if(!I.bw[i])I.bw[i]={b:0,r:0,w:0,cf:Math.round(Math.max(25,Math.min(80,50+(m.t[I.bowl].xi[i].bowl-75)/2+formFor(m,m.t[I.bowl].xi[i]).bowl*14)))}}
-const cfLab=v=>v>=75?'In the zone':v>=55?'Set':v>=35?'Settling':'Nervous',rhLab=v=>v>=75?'In rhythm':v>=55?'Settled':v>=35?'Steady':'Rattled',cfCls=v=>v>=75?'hot':v>=55?'set':v>=35?'mid':'cold';
-function surv(bat,bw){return Math.max(.02,Math.min(.2,.05+(bat.bat-70)/200-(bw.bowl-75)/250))}
-function totals(m){const t=[0,0];m.inns.forEach(x=>{if(!x.sup)t[x.bat]+=x.runs});return t}
-function aiDeclare(m){const I=cur(m),n=m.inns.length,t=totals(m),lead=t[I.bat]-t[1-I.bat];
- if((n===3&&lead>=200)||(n===1&&I.runs>=380)||(n===2&&lead>=250)){I.done=true;I.dec=true;addC(m,`${m.t[I.bat].n} declare at ${I.runs}/${I.wk}.`,'x')}}
-function declare(m){const I=cur(m);I.done=true;I.dec=true;addC(m,`${m.t[I.bat].n} declare at ${I.runs}/${I.wk}.`,'x')}
-// called when current innings is done. returns 'fo' if a follow-on decision is pending
-function advance(m){const I=m.inns,n=I.length,L=I[n-1];
- if(!m.cfg.test){
-  if(L.sup){const sups=I.filter(x=>x.sup);
-   if(sups.length%2===1){startInn(m,1-L.bat,{ov:1,sup:true,tg:L.runs+1});return}
-   const A=sups[sups.length-2];
-   if(L.runs>=L.tg)return finish(m,L.bat,'won the Super Over');
-   if(L.runs<A.runs)return finish(m,A.bat,'won the Super Over');
-   m.so++;if(m.so>=3){const w=R(2);return finish(m,w,'won the bowl-out after three tied Super Overs!')}
-   addC(m,'Super Over tied! Another one!','x');startInn(m,L.bat,{ov:1,sup:true});return}
-  if(n===1){startInn(m,1-L.bat,{ov:m.cfg.ov,tg:L.runs+1});return}
-  const A=I[0],B=I[1];
-  if(B.runs>=B.tg){const left=B.ov*6-B.b;return finish(m,B.bat,`won by ${pl(10-B.wk,'wicket')}${left?` (${pl(left,'ball')} left)`:''}`)}
-  if(B.runs<A.runs)return finish(m,A.bat,`won by ${pl(A.runs-B.runs,'run')}`);
-  addC(m,'MATCH TIED! We go to a Super Over!','x');startInn(m,B.bat,{ov:1,sup:true});return}
- if(m.timeUp)return finish(m,null,'Match drawn — time ran out on day 5');
- const t=totals(m);
- if(n===1){startInn(m,1-L.bat,{});return}
- if(n===2){const f=I[0].bat,lead=t[f]-t[1-f];
-  if(lead>=FOLLOW_ON&&!m.foDone){m.pend={k:'fo',team:f,lead};if(!m.t[f].h)return decideFO(m,true);return 'fo'}
-  startInn(m,f,{});return}
- if(n===3){const a=L.bat,o=1-a,d=t[a]-t[o];
-  if(d<0)return finish(m,o,`won by an innings and ${pl(-d,'run')}`);
-  startInn(m,o,{tg:d+1});return}
- const o=1-L.bat;
- if(L.runs>=L.tg)return finish(m,L.bat,`won by ${pl(10-L.wk,'wicket')}`);
- if(L.runs===L.tg-1&&!L.dec)return finish(m,null,'Match TIED — only the third tied Test ever!');
- return finish(m,o,`won by ${pl(L.tg-1-L.runs,'run')}`)}
-function decideFO(m,enf){const f=m.pend.team;m.foDone=true;m.pend=null;
- if(enf){addC(m,`${m.t[f].n} enforce the follow-on!`,'x');startInn(m,1-f,{})}else startInn(m,f,{})}
-function finish(m,w,txt){m.res={w,txt:w==null?txt:`${m.t[w].n} ${txt}`};
- // player of the match
- let best=null;m.inns.forEach(I=>{const T=m.t[I.bat],B=m.t[I.bowl];
-  I.bats.forEach(b=>{if(!b.b)return;const s=b.r+(b.r>=50?20:0)+(I.bat===w?10:0);const p=T.xi[b.i].n;if(!best||s>best.s)best={s,n:p,t:T.n,d:`${b.r}${b.out?'':'*'} (${b.b})`}});
-  Object.entries(I.bw).forEach(([i,f])=>{const s=f.w*22-f.r*.4+(I.bowl===w?10:0);if(f.w&&(!best||s>best.s))best={s,n:B.xi[i].n,t:B.n,d:`${f.w}/${f.r}`}})});
- m.res.potm=best;addC(m,m.res.txt+'.','x');return 'end'}
-function scoreStr(m,i){const ins=m.inns.filter(x=>x.bat===i&&!x.sup);if(!ins.length)return 'Yet to bat';
- return ins.map(x=>`${x.runs}${x.wk<10?'/'+x.wk:''}${x.dec?'d':''}`).join(' & ')+(m.cfg.test?'':` (${ovs(ins[0].b)})`)}
-// instant simulation (AI everywhere)
-function simToEnd(m,stopAtInnEnd){let guard=0;
- while(!m.res&&guard++<20000){const I=cur(m);
-  if(I.done){if(stopAtInnEnd)return;const r=advance(m);if(r==='fo')decideFO(m,true);continue}
-  if(I.cur==null)setBowler(m,aiBowler(m));
-  autoBall(m)}}
 
 /* ================= TOURNAMENTS ================= */
 function rr(ids){const a=ids.slice();if(a.length%2)a.push(null);const n=a.length,rounds=[];
@@ -477,16 +412,6 @@ function showResult(){const m=S.m;if(!m.res)return;closeOv();if(!m.said){m.said=
  const on=(id,f)=>{const e=$('#'+id);if(e)e.onclick=f};
  on('rb',()=>{S.m=null;go('hub')});on('rn',()=>{S.m=null;go('quick')});on('rc',()=>showCard(true));
  on('rr',()=>{const o=S.m;const m2=mkMatch(Object.assign({},o.t[0]),Object.assign({},o.t[1]),Object.assign({},o.cfg,{pro:SET.pro}));m2.cond=o.cond;m2.h2h=o.h2h;m2.live=o.live;S.m=m2;tossFlow()})}
-function afterMatch(m){const hum=m.t.filter(t=>t.h);
- if(S.ctx==='tour'){const T=S.T,f=T.fx[S.fxi];if(f&&!f.res)recordFx(T,f,m)}
- if(!hum.length)return;REC.played++;recPlayers(m);
- if(hum.length===1){const hi=m.t.indexOf(hum[0]);if(m.res.w===hi)REC.wins++;else if(m.res.w!=null)REC.losses++}
- m.inns.forEach(I=>{const T=m.t[I.bat],B=m.t[I.bowl],fmt=m.cfg.test?'Test':`${m.cfg.ov} ov`;if(I.sup)return;
-  if(!REC.tot||I.runs>REC.tot.v)REC.tot={v:I.runs,d:`${T.n} ${I.runs}/${I.wk} v ${B.n} (${fmt})`};
-  if(!REC.six||I.six>REC.six.v)REC.six={v:I.six,d:`${T.n} v ${B.n} (${fmt})`};
-  I.bats.forEach(b=>{if(b.b&&(!REC.bat||b.r>REC.bat.v))REC.bat={v:b.r,d:`${T.xi[b.i].n} ${b.r}${b.out?'':'*'} (${b.b}) for ${T.n} (${fmt})`}});
-  Object.entries(I.bw).forEach(([i,f])=>{if(f.w&&(!REC.bowl||f.w>REC.bowl.w||(f.w===REC.bowl.w&&f.r<REC.bowl.r)))REC.bowl={w:f.w,r:f.r,d:`${B.xi[i].n} ${f.w}/${f.r} for ${B.n} (${fmt})`}})});
- saveRec()}
 function showCard(back){const m=S.m;let k=m.inns.length-1;
  const draw=()=>{const I=m.inns[k],T=m.t[I.bat],B=m.t[I.bowl];
   $('#cardb').innerHTML=`<div class="scroll"><table><thead><tr><th>Batter</th><th></th><th class="num">R</th><th class="num">B</th><th class="num">4s</th><th class="num">6s</th></tr></thead><tbody>
@@ -678,12 +603,6 @@ function condFlow(next){const m=S.m;next=next||tossFlow;const hasH=m.t.some(t=>t
  draw();
  // SMP resolves asynchronously; give it a moment before deciding
  setTimeout(()=>{if(!$('#cv')&&!$('#cgo'))return;if(c.wxMode==='live'&&!c.wx.live)getW();if(canStats()&&!m.live&&!SET.pure)getS();else draw()},SMP?0:1500)}
-
-/* ---- player records ---- */
-function recPlayers(m){if(!REC.pl)REC.pl={};const fmt=m.cfg.test?'Test':'LO';
- m.t.forEach((T,ti)=>T.xi.forEach((p,pi)=>{const key=p.n;const R0=REC.pl[key]||(REC.pl[key]={m:0,i:0,r:0,b:0,no:0,hs:0,hsno:false,f:0,s:0,h50:0,h100:0,w:0,bb:0,rc:0,best:null,t:T.n});R0.m++;R0.t=T.n;
-  m.inns.forEach(I=>{if(I.sup)return;if(I.bat===ti){const b=I.bats.find(x=>x.i===pi);if(b&&b.b){R0.i++;R0.r+=b.r;R0.b+=b.b;R0.f+=b.f;R0.s+=b.s;if(!b.out)R0.no++;if(b.r>R0.hs||(b.r===R0.hs&&!b.out)){R0.hs=b.r;R0.hsno=!b.out}if(b.r>=100)R0.h100++;else if(b.r>=50)R0.h50++}}
-   if(I.bowl===ti){const f=I.bw[pi];if(f){R0.w+=f.w;R0.bb+=f.b;R0.rc+=f.r;if(f.w&&(!R0.best||f.w>R0.best.w||(f.w===R0.best.w&&f.r<R0.best.r)))R0.best={w:f.w,r:f.r}}}})}))}
 function scrPlayers(){const st=S.pp||(S.pp={pool:'intl',team:'IND'});const pool=POOLS[st.pool];if(!findTeam(st.pool,st.team))st.team=pool.teams[0][0];
  const t=findTeam(st.pool,st.team),xis=[['T20',t[4]],['Test',t[5]],['ODI',t[6]]].filter(x=>x[1]);const seen=new Set(),pls=[];
  xis.forEach(([f,s])=>parseXI(s).forEach(p=>{if(!seen.has(p.n)){seen.add(p.n);pls.push(p)}}));const P=REC.pl||{};
@@ -792,18 +711,6 @@ function drsReplay(kind,ok,oc){const line=(oc.ball&&oc.ball.sel.line)||'stumps';
    <div class="drr"><div style="animation-delay:1.6s"><span>Edge</span><b class="${ok?'no':'yes'}">${ok?'No spike — no bat involved':'Spike — clear edge'}</b></div><div style="animation-delay:2.2s"><span>Catch</span><b class="${ok?'no':'yes'}">${ok?'—':'Taken cleanly'}</b></div></div>`}
  if(kind==='st')return `<h3 style="color:var(--gold)">Front-on replay</h3><div class="drr"><div style="animation-delay:.6s"><span>Bails off</span><b class="yes">Yes</b></div><div style="animation-delay:1.4s"><span>Back foot</span><b class="${ok?'no':'yes'}">${ok?'Grounded behind the line':'In the air'}</b></div></div>`;
  return `<h3 style="color:var(--gold)">Replay</h3><div class="drr"><div style="animation-delay:.6s"><span>Ball hits stumps</span><b class="${ok?'no':'yes'}">${ok?'Off the keeper\'s gloves — not the ball':'Yes, bails off'}</b></div></div>`}
-
-/* ---- milestones & celebrations ---- */
-function milestones(m,I,sb,bf,bat,bp,kind,oc,r0){const c=[],T=m.t[I.bat],hum=m.t.some(t=>t.h);
- if((kind==='runs'||kind==='drop')&&!sb.out)[50,100,150,200].forEach(x=>{if(r0<x&&sb.r>=x)c.push({k:x>=100?'100':'50',t:x===50?'FIFTY!':x===100?'CENTURY!':x===150?'150 UP!':'DOUBLE CENTURY!',sub:`${sn(bat.n)} · ${sb.r} off ${sb.b} balls · ${sb.f} fours, ${sb.s} sixes`})});
- if(kind!=='wd'&&kind!=='nb'){if(kind==='out'&&oc.cred){bf.ht=(bf.ht||0)+1;if(bf.ht===2)c.push({k:'on',t:'ON A HAT-TRICK!',sub:`${sn(bp.n)} has two in two`});if(bf.ht===3){c.push({k:'ht',t:'HAT-TRICK!',sub:`${sn(bp.n)} — three wickets in three balls!`});addC(m,`HAT-TRICK for ${bp.n}!`,'x')}}else bf.ht=0}
- if(kind==='out'&&oc.cred&&bf.w===5){c.push({k:'5w',t:'FIVE-WICKET HAUL!',sub:`${sn(bp.n)} · ${bf.w}/${bf.r} in ${ovs(bf.b)} overs`});addC(m,`Five-wicket haul for ${bp.n}: ${bf.w}/${bf.r}.`,'x')}
- if(hum&&!I.sup){const rec=(t,s)=>{c.push({k:'rec',t,sub:s});addC(m,`${t} ${s}.`,'x')};
-  if(REC.tot&&!I.rt&&I.runs>REC.tot.v){I.rt=1;rec('NEW RECORD!',`Highest team total: ${T.n} ${I.runs}`)}
-  if(REC.bat&&!sb.rb&&!sb.out&&sb.r>REC.bat.v){sb.rb=1;rec('RECORD BROKEN!',`Highest individual score: ${sn(bat.n)} ${sb.r}*`)}
-  if(REC.six&&REC.six.v>0&&!I.rs&&I.six>REC.six.v){I.rs=1;rec('SIX RECORD!',`Most sixes in an innings: ${I.six}`)}
-  if(REC.bowl&&!bf.rb&&kind==='out'&&bf.w>=3&&(bf.w>REC.bowl.w||(bf.w===REC.bowl.w&&bf.r<REC.bowl.r))){bf.rb=1;rec('BEST FIGURES EVER!',`${sn(bp.n)} ${bf.w}/${bf.r}`)}}
- return c}
 let celQ=[],celOn=false;
 function celebrate(list){if(!list||!list.length)return;celQ.push(...list);if(!celOn)nextCel()}
 function nextCel(){const a=document.querySelector('.arena'),c=celQ.shift();if(!c||!a){celOn=false;celQ=[];return}celOn=true;
@@ -876,84 +783,6 @@ function dieTumble(){const d=$('#die');if(!d)return null;const w=d.closest('.dic
   if(cb)cb()}}}
 const KLAB={six:['SIX','k-six'],four:['FOUR','k-four'],bowled:['BOWLED','k-out'],caught:['CAUGHT','k-out'],lbw:['LBW','k-out'],r1:['1 RUN',''],r2:['2 RUNS',''],r3:['3 RUNS',''],stumped:['STUMPED','k-out'],wide:['WIDE','k-ext'],noball:['NO BALL','k-ext'],runout:['RUN OUT','k-out'],dot:['DOT',''],notout:['NOT OUT','k-four'],drop:['DROPPED','k-out'],legbye:['LEG BYE','k-ext'],bye:['BYE','k-ext'],freehit:['FREE HIT','k-six']};
 function showMoment(k,T,cap){const el=$('#mom');if(!el)return;el.className='moment'+(el.classList.contains('big')?' big':'')+' k-'+k;el.innerHTML=momentSVG(k,T&&T.c1,T&&T.c2)+`<p>${esc(cap||pick(MOM[k]||MOM.ready))}</p>`}
-function resolve(m,shot,field,b){const I=cur(m),B=m.t[I.bowl],F0=faceW(m,shot),o=F0.o,F=FIELDS[field]||FIELDS.bal,ty=o.ty,bp=o.bowl,bat=o.bat,q=fq(B);let w=F0.w,k=F0.k,bias=null,dlab='';
- if(b){dlab=b.ok?(b.type.toLowerCase().includes(b.lenL.toLowerCase())?b.type:`${b.type}, ${b.lenL.toLowerCase()}`):`${b.type} gone wrong, ${b.failL.toLowerCase()}`;
-  if(b.nb)return {face:5,shot,field,dl:dlab,ball:b,kind:'nb',runs:1,txt:`NO BALL! Second bouncer of the over${m.cfg.test?'':' — FREE HIT next ball'}`};
-  if(b.wd)return {face:5,shot,field,dl:dlab,ball:b,kind:'wd',runs:1,txt:`${b.failL.replace(', wide','')}, called WIDE`};
-  const r=effApply(w,k,ballEff(m,b,shot,bat));w=r.w;k=r.k;if(b.ok)bias=b.bias}
- const face=+wpick(w),kp=B.xi.find(p=>p.r==='W'),fl=()=>{const c=B.xi.filter((p,i)=>i!==I.cur&&p!==kp);return (c.length?pick(c):bp).n};
- const pk=pitchKey(m.cond||{v:0,pitch:'bal'}),oc={face,shot,field,dl:dlab,ball:b,kind:'runs',runs:0,txt:''};
- const bw=o=>{if(bias==='bl'){if(o.b)o.b*=2;if(o.lbw)o.lbw*=2}else if(bias==='c'){if(o.c)o.c*=1.8}else if(bias==='cb'){if(o.c)o.c*=1.5}else if(bias==='st'){if(o.st)o.st*=2.5}return o};
- const S1={def:['soft hands, worked into the gap','dabbed down to third man','nudged off the pads'],att:['driven firmly to long-off','punched off the back foot','flicked through square'],loft:['top-edged but safe','chipped over the infield','skied, lands in no-man\'s land']};
- const mkOut=(type)=>{oc.kind='out';const c=rng()<.08;
-  if(type==='ro'){const f=fl();oc.fld=f;oc.how=`run out (${f})`;oc.cred=false;oc.ro=true;oc.txt=pick([`RUN OUT! Mix-up in the middle, ${f} hits direct`,`RUN OUT! Going for a tight one, ${f} throws down the stumps`])}
-  else if(type==='lbw'){oc.how=`lbw b ${bp.n}`;oc.txt=pick([`LBW! ${ty==='spin'?'Skids on with the arm':'Nips back'} and traps him in front`,'LBW! Plumb in front, the finger goes up'])}
-  else if(type==='b'){oc.how=`b ${bp.n}`;oc.txt=bowledText(b,ty)}
-  else if(type==='st'&&kp){oc.how=`st †${kp.n} b ${bp.n}`;oc.txt=`STUMPED! Down the track, beaten in flight, ${kp.n} whips the bails off`}
-  else{ // caught
-   let who,wh;if(face===4&&ty==='pace'&&kp&&rng()<(field==='att'?.6:.4)+(bias==='cb'?.3:0)){if(rng()<.55){who='†'+kp.n;wh='edged, taken by the keeper'}else{who=fl();wh=`edged to ${field==='att'?'second slip':'slip'}, ${who} holds on`}}
-   else if(c){who='&';wh='caught and bowled! Straight back to the bowler'}
-   else{who=fl();wh=`caught at ${pick(POS[face===6?6:face===4?4:6])} by ${who}`}
-   if(rng()<(100-q)/300&&who!=='&'){oc.kind='drop';oc.runs=face===6?1:face===4?2:0;oc.txt=`DROPPED! ${who.replace('†','')} spills a chance. ${oc.runs?'They scramble '+pl(oc.runs,'run'):'No run'}`;return}
-   oc.how=who==='&'?`c & b ${bp.n}`:`c ${who} b ${bp.n}`;if(who!=='&')oc.fld=who.replace('†','');oc.txt=`OUT! ${shot==='loft'?'Goes for the big one':'Plays the shot'}, ${wh}`}
-  oc.cred=oc.cred!==false};
- if(face===5){let e=m.cfg.test?{dot:94,wd:1.3,nb:2,lb:2,b:1.3}:{dot:84,wd:8.5,lb:5.7,nb:.9,b:.9};
-  if(ty==='pace'){e.wd*=1.3;e.nb*=1.4}else if(ty==='spin'){e.wd*=.6;e.nb*=.3;e.b*=1.5}if(shot==='def')e.lb*=1.3;if(shot==='loft')e.wd*=1.2;
-  const x=wpick(e);oc.kind=x;
-  if(x==='dot'){if(rng()<F.dot1){oc.kind='runs';oc.runs=1;oc.txt='Dropped at his feet and an easy single to the sweeper'}else oc.txt=pick(shot==='def'?['Solid forward defence, dot ball','Left alone outside off','Blocked back to the bowler']:shot==='loft'?['Swing and a miss! Beaten all ends up','Mistimed, straight to the fielder','Goes big, gets nothing']:['Beaten outside off','Straight to cover, no run','Good length, played to the infield'])}
-  else if(x==='wd'){oc.runs=rng()<.03?5:1;oc.txt=oc.runs===5?'WIDE, and it races past the keeper — 5 wides!':pick(['Wide called, too far outside off','Wide down the leg side'])}
-  else if(x==='nb'){oc.runs=1;oc.txt=`NO BALL! ${ty==='pace'?'Overstepped':'Front foot over the line'}${m.cfg.test?'':' — FREE HIT next ball'}`}
-  else{oc.runs=rng()<.08?4:1;oc.txt=x==='lb'?(oc.runs===4?'Off the pads to fine leg, four leg byes':'Off the pad, leg bye'):(oc.runs===4?'Beats bat and keeper, four byes':'Keeper fumbles, a bye')}}
- else if(face<=3){if(rng()<outP(face,k,F))mkOut(rng()<(bias==='bl'?.25:.55)?'ro':'lbw');
-  else{oc.runs=face;const LS=b&&b.ok&&(b.len==='short'||b.len==='bouncer')?{def:['fended down off the chest','dropped at his feet off the back foot'],att:['pulled in front of square','cut hard off the back foot'],loft:['hooked, top edge falls safe','swatted over midwicket on the bounce']}:b&&b.ok&&b.len==='yorker'?{def:['dug out at the last moment','jammed out towards mid-on'],att:['squeezed out past the bowler','drilled back past the stumps'],loft:['scooped fine','backs away and slaps it to cover']}:null;oc.txt=pick((LS||S1)[shot]);if(face===1&&rng()<F.gap1){oc.runs=4;oc.txt='FOUR! Finds the gap in the attacking field'}else if(face<3&&rng()<(100-q)/400){oc.runs++;oc.txt+=`, misfield — ${pl(oc.runs,'run')}`}else oc.txt+=`, ${pl(oc.runs,'run')}`}}
- else if(face===4){if(rng()<outP(4,k,F)){const t=wpick(bw(shot==='def'?{b:35,lbw:35,c:20,st:10}:shot==='loft'?{c:60,b:20,st:15,lbw:5}:{c:45,b:25,lbw:20,st:10}));mkOut(t==='st'&&!(ty==='spin'&&kp)?'c':t==='st'?'st':t)}
-  else if(rng()<F.cut4){oc.runs=2;oc.txt='Hit well, but the sweeper cuts it off, two'}else{oc.runs=4;oc.txt=bndText(4,b,shot,ty)}}
- else{if(rng()<outP(6,k,F)){const t=wpick(bw({c:72,b:16,st:12}));mkOut(t==='st'&&!(ty==='spin'&&kp)?'c':t)}else{oc.runs=6;oc.txt=bndText(6,b,shot,ty)}}
- if(I.fh&&oc.kind==='out'&&!oc.ro){const h=oc.how||'';oc.how=null;oc.fld=null;
-   if(/^c/.test(h)&&rng()<.5){oc.kind='runs';oc.runs=1;oc.txt="FREE HIT! Caught, but it doesn't count, and they've crossed for one"}
-   else if(/^b /.test(h)&&rng()<.2){oc.kind='b';oc.runs=1;oc.txt="FREE HIT! Clean bowled, but not out, and they scamper a bye"}
-   else{oc.kind='fh';oc.runs=0;oc.txt=`FREE HIT! ${/^b /.test(h)?'Clean bowled, but not out':/^lbw/.test(h)?'Plumb in front, but not out':/^st/.test(h)?'Stumped, but not out':"Caught, but it doesn't count"}`}}
- oc.wg=wagonOf(oc);oc.txt=energize(m,oc);return oc}
-function bowlBall(m,oc,dr){const I=cur(m);if(I.done||I.cur==null||!oc)return null;
- const T=m.t[I.bat],B=m.t[I.bowl],sb=I.bats[I.st],bat=T.xi[sb.i],bp=B.xi[I.cur],bf=I.bw[I.cur],r0=sb.r;m._hl={bat:bat.n,bowl:bp.n,fld:oc.fld||null,ro:!!oc.ro,k:oc.kind};I.ext=I.ext||{wd:0,nb:0,lb:0,b:0};
- const legal=oc.kind!=='wd'&&oc.kind!=='nb',ball=`${Math.floor(I.b/6)}.${I.b%6+1}`;
- const first=I.over.length===0;if(first){I.last=[];I.ol=[]}
- if(oc.kind!=='wd')sb.b++;if(legal){bf.b++;I.b++;m.tb++}
- const ev={face:oc.face,kind:oc.kind,ball,runs:oc.runs,out:false,rep:false,bat:bat.n,bowl:bp.n,shot:oc.shot,dl:oc.dl};
- const lead=intro(bp,bat,oc,first),pre=`${ball} ${oc.dl?`[${oc.dl}] `:''}${lead}`,tx=t=>lead.endsWith(', ')?t:t.charAt(0).toUpperCase()+t.slice(1),bn=sn(bat.n);
- const gone=()=>{const r=sb.r,n=sb.b;return r===0?pick([`${bn} goes for a duck!`,`Nought for ${bn}, a long walk back`]):r>=50?pick([`What an innings from ${bn}, ${r} off ${n}. The crowd stand to applaud`,`${bn} departs for a superb ${r} (${n})`]):pick([`${bn} has to go for ${r} off ${n}`,`${bn} walks back, ${r} (${n})`,`${bn} is gone, ${r} off ${n}`])};
- const mile=r=>{const pr=sb.r-r,tp=I.runs-r;let x='';if(pr<50&&sb.r>=50&&sb.r<100)x=` FIFTY for ${bn}! Bat raised to every corner of the ground.`;else if(pr<100&&sb.r>=100)x=` HUNDRED! What a knock from ${bn}, the whole ground is on its feet!`;else if(I.runs>=50&&Math.floor(tp/50)<Math.floor(I.runs/50))x=` That brings up ${I.runs} for ${T.s}.`;else if(I.tg&&I.ov&&I.runs<I.tg&&rng()<.35){const left=I.ov*6-I.b;if(left>0)x=` ${I.tg-I.runs} needed from ${left}.`}if(x&&m.comm[0])m.comm[0].t+=x};
- const swap=r=>{if(r%2===1){const t=I.st;I.st=I.ns;I.ns=t}};
- let kind=oc.kind;
- if(kind==='out'&&!oc.ro&&!dr&&m.cfg.pro&&!T.h&&rng()<surv(bat,bp))dr={ok:true,rev:true};
- if(kind==='out'&&dr&&dr.ok){kind='dot';ev.kind='dot';ev.rep=true;I.over.push('·');addC(m,`${pre}${tx(oc.txt.split('!')[0])}! Reviewed... NOT OUT! ${bn} survives on DRS.`,'')}
- else if(kind==='out'){ev.out=true;sb.out=true;sb.how=oc.how;I.wk++;if(oc.cred)bf.w++;I.over.push('W');I.fow.push(`${I.runs}-${I.wk} (${bat.n}, ${ovs(I.b)})`);
-  addC(m,`${pre}${dr&&dr.rev?'Reviewed... decision stands! '+oc.txt:tx(oc.txt)}. ${gone()}`,'w');ev.how=oc.how;ev.sr=sb.r;ev.sb=sb.b;
-  if(I.wk<I.mw&&I.nx<I.bats.length)I.st=I.nx++}
- else if(kind==='runs'||kind==='drop'){const r=oc.runs;sb.r+=r;bf.r+=r;I.runs+=r;if(r===4)sb.f++;if(r===6){sb.s++;I.six++}I.over.push(kind==='drop'?'D':String(r));addC(m,`${pre}${tx(oc.txt)}.`,r===4?'4':r===6?'6':'');mile(r);swap(r)}
- else if(kind==='dot'||kind==='fh'){I.over.push('•');addC(m,`${pre}${tx(oc.txt)}.`,kind==='fh'?'x':'')}
- else if(kind==='wd'||kind==='nb'){I.runs+=oc.runs;bf.r+=oc.runs;I.ext[kind]+=oc.runs;I.over.push(kind);addC(m,`${pre}${tx(oc.txt)}.`,'')}
- else{I.runs+=oc.runs;I.ext[kind]+=oc.runs;I.over.push(kind);addC(m,`${pre}${tx(oc.txt)}.`,oc.runs===4?'4':'');swap(oc.runs)}
- I.ol=I.ol||[];I.ol.push({px:oc.ball&&!oc.ball.wd?oc.ball.px:null,py:oc.ball?oc.ball.py:null,ft:!!(oc.ball&&oc.ball.fail==='ft'),k:kind,r:oc.runs||0,w:kind==='out',wg:kind==='dot'?null:oc.wg||null});
- if(kind==='dot')sb.ds=(sb.ds||0)+1;else if(kind==='runs'||kind==='drop')sb.ds=0;
-{const c0=sb.cf??45,b0=bf.cf??50,adj=(o,d)=>{o.cf=Math.max(0,Math.min(100,(o.cf??50)+d))};
-  if(kind==='out'){adj(bf,14);const ns=I.bats[I.ns];if(ns&&!ns.out)adj(ns,-4)}
-  else{if(legal&&sb.b<=25)adj(sb,.6);
-   if(kind==='runs')adj(sb,{1:2,2:3,3:3,4:8,5:3,6:10}[oc.runs]||2);else if(kind==='dot')adj(sb,oc.shot==='def'?-1:-3);else if(kind==='drop'){adj(sb,-3);adj(bf,-5)}else if(ev.rep)adj(sb,-4);
-   if(kind==='runs')adj(bf,oc.runs>=6?-9:oc.runs>=4?-6:-.6*oc.runs);else if(kind==='dot')adj(bf,2);else if(kind==='wd'||kind==='nb')adj(bf,-6)}
-  const bn=sn(bat.n),pn=sn(bp.n);
-  if(!sb.out&&c0<75&&sb.cf>=75)addC(m,`${bn} is in the zone now — seeing it like a football.`,'x');else if(!sb.out&&c0>=35&&sb.cf<35&&sb.b>3)addC(m,`${bn} looks nervous out there, the bowler is on top.`,'x');
-  if(b0<75&&bf.cf>=75)addC(m,`${pn} has found his rhythm.`,'x');else if(b0>=35&&bf.cf<35)addC(m,`${pn} is rattled — his length has gone.`,'x')}
- if(kind==='nb'){const was=I.fh&&I.fhSt===I.bats[I.st].i?I.fhF:null;I.fh=!m.cfg.test;if(I.fh){I.fhSt=I.bats[I.st].i;I.fhF=was||curField(m)}}else if(legal)I.fh=false;
- if(I.tg&&I.runs>=I.tg)I.done=true;
- if(I.wk>=I.mw)I.done=true;
- if(I.ov&&I.b>=I.ov*6)I.done=true;
- if(m.cfg.test&&m.tb>=TEST_OVERS*6&&!I.done){I.done=true;m.timeUp=true}
- if(legal&&I.b%6===0){ev.oe=true;I.bc=0;I.lastOl={n:I.b/6,bw:bp.n,balls:I.ol||[],runs:(I.ol||[]).reduce((a,e)=>a+e.r,0),w:(I.ol||[]).filter(e=>e.w).length};I.ol=[];I.hold=!!SET.osum;I.last=I.over;I.over=[];const t=I.st;I.st=I.ns;I.ns=t;I.prev=I.cur;I.cur=null;
-  if(!I.done&&m.cfg.test&&!m.t[I.bat].h)aiDeclare(m)}
- ev.cel=milestones(m,I,sb,bf,bat,bp,kind,oc,r0);m._hl=null;
- return ev}
-const autoBall=m=>{const b=deliver(m,aiDelivery(m));return bowlBall(m,resolve(m,aiShot(m,b),curField(m),b))};
 function avatar(p,T){let h=0;for(const ch of p.n)h=(h*31+ch.charCodeAt(0))>>>0;const skin=['#f1c9a5','#e0ac7f','#c68b5e','#a8714a','#8a5a3b','#6e4630'][h%6],c1=T.c1||'#1f5fbf',c2=T.c2||'#ffb612',ini=p.n.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase(),cap=p.r==='P';
  return `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#163a28"/><path d="M8 66c2-15 12-21 24-21s22 6 24 21z" fill="${c1}"/><path d="M25 45h14l-7 7z" fill="${c2}"/><text x="32" y="61" text-anchor="middle" font-size="8" font-weight="800" fill="#fff" font-family="Inter,sans-serif">${esc(ini)}</text><circle cx="32" cy="29" r="11.5" fill="${skin}"/>${cap?`<path d="M20 26a12 12 0 0 1 24 0z" fill="${c1}"/><rect x="36" y="24" width="12" height="3.2" rx="1.6" fill="${c1}"/><circle cx="32" cy="15.5" r="1.6" fill="${c2}"/>`:`<path d="M19.5 28a12.5 12.5 0 0 1 25 0v1h-25z" fill="${c1}"/><rect x="19" y="27.5" width="26" height="2.6" rx="1.3" fill="${c2}"/><g stroke="#cfd6d2" stroke-width="1.3"><line x1="22" y1="32" x2="42" y2="32"/><line x1="23" y1="35.5" x2="41" y2="35.5"/><line x1="32" y1="30" x2="32" y2="40"/></g>`}${p.r==='W'?`<circle cx="50" cy="50" r="8" fill="${c2}"/><path d="M46 48h8v6a4 4 0 0 1-8 0z" fill="#fff"/>`:''}</svg>`}
 function perfLines(m,p){const fk=fmtKey(m),fl=fk==='test'?'Test':fk==='odi'?'ODI':m.t[0].pool==='intl'?'T20I':'T20',out=[];const f1=x=>x==null?'–':(+x).toFixed(1).replace(/\.0$/,''),n0=x=>x==null?'–':Math.round(x).toLocaleString('en-GB');
@@ -1019,4 +848,4 @@ function say(x){if(!SET.voice||!x)return;const t=spoken(x).slice(0,280),hot=/SIX
  bsay(t,hot)}
 function hush(){try{TTS&&TTS.stop()}catch(e){}try{window.speechSynthesis&&window.speechSynthesis.cancel()}catch(e){}}
 
-export { AC, ac, tone, noise, SFX, BG, TR, E8, C5, TUNE, TLEN, tNote, tDrum, tTick, bgStart, bgStop, FAN, fanfare, crowdReact, cv, cx, parts, raf, burst, tick, cur, mkMatch, newInn, pitchReport, startInn, addC, maxOvers, eligible, setBowler, cfLab, rhLab, cfCls, surv, totals, aiDeclare, declare, advance, decideFO, finish, scoreStr, simToEnd, rr, newTour, nrr, standings, nextFx, recordFx, progress, addKO, onChamp, tname, fxMatch, simFx, app, NAVH, setBack, goBack, go, render, STADIUM, HSTAD, DL, flab, DIE, resLabel, labelFace, scrHome, oldShow, homeTimer, RM, TI, TGI, tgl, bindTgl, ROT, spinN, faceT, scrQuick, tossFlow, pname, startMatch, busy, scrMatch, CI, CS, cb, upd, day, needBowlerThen, roll, bowlNow, autoDeliver, spaceAct, drsPrompt, fx, autoTask, autoOver, simInn, innBreak, brk2, showResult, afterMatch, showCard, ov, closeOv, openConfirmLeave, scrComps, scrTSetup, scrHub, scrRecords, scrHow, today, SITE, SMP, SMPws, LC, lcGet, lcSet, ask, canStats, CTRY, omWeather, siteStats, safeUrl, srcLinks, liveWeather, liveStats, applyStats, condFlow, recPlayers, scrPlayers, playerCard, FP, FSET, fieldSpots, drawField, anim, animBall, animHit, wagonOf, wxy, rcol, drawTrack, pitchMapSVG, wagonSVG, wagonSVGflat, overSummary, drsReplay, milestones, celQ, celOn, celebrate, nextCel, momentKind, momentSVG, rollDie, sayWait, dieTumble, KLAB, showMoment, resolve, bowlBall, autoBall, avatar, perfLines, tourLine, squadFlow, preMatch, TTS, BV, bvLoad, bsay, isHot, spoken, say, hush };
+export { AC, ac, tone, noise, SFX, BG, TR, E8, C5, TUNE, TLEN, tNote, tDrum, tTick, bgStart, bgStop, FAN, fanfare, crowdReact, cv, cx, parts, raf, burst, tick, rr, newTour, nrr, standings, nextFx, recordFx, progress, addKO, onChamp, tname, fxMatch, simFx, app, NAVH, setBack, goBack, go, render, STADIUM, HSTAD, DL, flab, DIE, resLabel, labelFace, scrHome, oldShow, homeTimer, RM, TI, TGI, tgl, bindTgl, ROT, spinN, faceT, scrQuick, tossFlow, pname, startMatch, busy, scrMatch, CI, CS, cb, upd, day, needBowlerThen, roll, bowlNow, autoDeliver, spaceAct, drsPrompt, fx, autoTask, autoOver, simInn, innBreak, brk2, showResult, showCard, ov, closeOv, openConfirmLeave, scrComps, scrTSetup, scrHub, scrRecords, scrHow, today, SITE, SMP, SMPws, LC, lcGet, lcSet, ask, canStats, CTRY, omWeather, siteStats, safeUrl, srcLinks, liveWeather, liveStats, applyStats, condFlow, scrPlayers, playerCard, FP, FSET, fieldSpots, drawField, anim, animBall, animHit, wagonOf, wxy, rcol, drawTrack, pitchMapSVG, wagonSVG, wagonSVGflat, overSummary, drsReplay, celQ, celOn, celebrate, nextCel, momentKind, momentSVG, rollDie, sayWait, dieTumble, KLAB, showMoment, avatar, perfLines, tourLine, squadFlow, preMatch, TTS, BV, bvLoad, bsay, isHot, spoken, say, hush };
