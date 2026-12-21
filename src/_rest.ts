@@ -2,7 +2,7 @@
 // @ts-nocheck — untyped legacy code, copied verbatim; Phase 6.1 removes this and adds types.
 /* Extracted from legacy/index.html by scripts/split-legacy (Phase 2): statements copied verbatim;
  * only Math.random→rng, shared lets→st.*, and import/export lines were added.
- * Legacy lines: 808, 809, 810, 811, 812, 813, 814, 815, 817, 830, 847, 863, 867, 868, 869, 870, 871, 877, 904, 916, 917, 920, 921, 942, 943, 944, 945, 1001, 1003, 1011, 1023, 1026, 1029, 1030, 1048, 1063, 1064, 1067, 1070, 1076, 1081, 1104, 1118, 1119, 1124, 1129, 1152, 1176, 1183, 1226, 1261, 1263, 1264, 1265, 1266, 1267, 1268, 1269, 1271, 1272, 1281, 1283, 1284, 1285, 1289, 1299, 1305, 1352, 1362, 1521, 1524, 1526, 1527, 1533, 1534, 1538, 1551, 1552, 1553, 1556, 1564, 1571, 1576, 1585, 1698, 1700, 1773, 1973, 1975, 1980, 1984, 2012 */
+ * Legacy lines: 808, 809, 810, 811, 812, 813, 814, 815, 817, 830, 847, 863, 867, 868, 869, 870, 871, 877, 904, 916, 917, 920, 921, 942, 943, 944, 945, 1001, 1003, 1011, 1023, 1026, 1029, 1030, 1048, 1063, 1064, 1067, 1070, 1076, 1081, 1104, 1118, 1119, 1124, 1129, 1152, 1176, 1183, 1226, 1261, 1263, 1264, 1265, 1266, 1267, 1268, 1269, 1271, 1272, 1281, 1283, 1284, 1285, 1289, 1299, 1305, 1352, 1362, 1973, 1975, 1980, 1984, 2012 */
 import { rng } from './core/rng';
 import { $, RM, badge, esc } from './core/dom';
 import { R, ordinal, ovs, pick, pl, sn } from './core/util';
@@ -12,7 +12,7 @@ import { POOLS } from './data/pools';
 import { COMPS, FMTS, FOLLOW_ON } from './data/comps';
 import { PITCH, SZ, VEN, WXE } from './data/venues';
 import { SPEC, WRIST } from './data/bowling';
-import { CH4, CH6, MOM, OUTL } from './data/text';
+import { CH4, CH6, OUTL } from './data/text';
 import { findTeam, parseXI, setCap, squadOf, teamObj } from './engine/teams';
 import { SHOTS, btype, condMods, defVenue, fmtKey, odds, pitchKey, randCond, rateFrom, shotOdds } from './engine/odds';
 import { FIELDS, curField, fhLock, fieldOK, inPP } from './engine/fields';
@@ -32,6 +32,9 @@ import { BV, TTS, bvLoad, hush, say, sayWait } from './audio/voice';
 import { burst, celebrate } from './ui/confetti';
 import { closeOv, ov } from './ui/overlay';
 import { DIE, KLAB, dieTumble, faceT, labelFace, rollDie } from './ui/die';
+import { animBall, animHit, drawField, drawTrack } from './ui/field-svg';
+import { drsReplay, overSummary } from './ui/tracking';
+import { momentKind, showMoment } from './ui/moments';
 
 /* ================= SCREENS ================= */
 const app=$('#app');
@@ -525,107 +528,6 @@ function playerCard(p,team){const r=(REC.pl||{})[p.n],key='pc2:'+p.n;let busy=fa
    if(!d||!Array.isArray(d.formats))throw {code:'bad'};lcSet(key,d)}catch(e){err=e&&e.code==='rate_limited'?'Lookups are rate-limited right now; try again shortly.':'Couldn\'t load the record. Try again.'}
   busy=false;if($('#pcr'))draw()}
  draw()}
-
-/* ---- field placings drawn on the ground ---- */
-const FP={k:[296,200,'Wicketkeeper'],s1:[289,214,'First slip'],s2:[285,227,'Second slip'],s3:[281,240,'Third slip'],gu:[302,260,'Gully'],sp:[340,224,'Silly point'],sl:[340,177,'Short leg'],
- pt:[352,292,'Point'],co:[432,302,'Cover'],mo:[522,258,'Mid-off'],mn:[522,142,'Mid-on'],mw:[432,98,'Midwicket'],sq:[352,108,'Square leg'],
- dp:[330,385,'Deep point'],sw:[480,385,'Sweeper cover'],lo:[675,292,'Long-off'],ln:[675,108,'Long-on'],dm:[480,22,'Deep midwicket'],ds:[330,24,'Deep square leg'],fl:[115,112,'Fine leg'],tm:[115,290,'Third man']};
-const FSET={pace:{att:['s1','s2','s3','gu','pt','co','mo','mn','sq'],bal:['s1','pt','co','mo','mn','mw','sq','tm','fl'],def:['pt','dp','sw','lo','ln','dm','ds','fl','tm']},
- spin:{att:['s1','sp','sl','pt','co','mo','mn','mw','sq'],bal:['s1','pt','co','mo','mn','mw','sq','dm','ln'],def:['pt','co','mw','sw','lo','ln','dm','ds','fl']}};
-function fieldSpots(m){const I=cur(m),bp=m.t[I.bowl].xi[I.cur!=null?I.cur:(I.prev!=null?I.prev:0)],t=btype(bp)==='pace'?'pace':'spin';return FSET[t][curField(m)]}
-function drawField(m){const g=$('#fldg');if(!g)return;const I=cur(m),B=m.t[I.bowl],T=m.t[I.bat],spots=['k',...fieldSpots(m)];
- if(!g.dataset.init){g.dataset.init=1;g.innerHTML=Array.from({length:10},(_,i)=>`<g class="fp" data-i="${i}"><ellipse cx="1" cy="8" rx="8" ry="3.2" fill="#000" opacity=".3"/><circle class="b" r="8" filter="url(#cly)"/><circle cx="-2.6" cy="-3" r="3" fill="#fff" opacity=".45"/><title></title></g>`).join('')+`<g class="fp bwl"><ellipse cx="1" cy="8" rx="8" ry="3.2" fill="#000" opacity=".3"/><circle class="b" r="8" filter="url(#cly)"/><circle cx="-2.6" cy="-3" r="3" fill="#fff" opacity=".45"/><title>Bowler</title></g><g class="bt st"><ellipse cx="1" cy="7" rx="7" ry="2.8" fill="#000" opacity=".3"/><circle class="b" r="7" filter="url(#cly)"/><circle cx="-2.2" cy="-2.6" r="2.6" fill="#fff" opacity=".6"/></g><g class="bt ns"><ellipse cx="1" cy="7" rx="7" ry="2.8" fill="#000" opacity=".3"/><circle class="b" r="7" filter="url(#cly)"/><circle cx="-2.2" cy="-2.6" r="2.6" fill="#fff" opacity=".6"/></g>`}
- g.querySelectorAll('.fp[data-i]').forEach((el,i)=>{const s=FP[spots[i]]||FP.co;el.style.transform=`translate(${s[0]}px,${s[1]}px)`;el.querySelector('title').textContent=s[2]});
- g.querySelectorAll('.fp circle.b').forEach(c=>{c.setAttribute('fill',B.c1);c.setAttribute('stroke',B.c2==='#111111'?'#fff':B.c2)});
- g.querySelector('.bwl').style.transform='translate(505px,206px)';g.querySelector('.st').style.transform='translate(330px,200px)';g.querySelector('.ns').style.transform='translate(474px,192px)';
- g.querySelectorAll('.bt circle.b').forEach(c=>{c.setAttribute('fill','#f5f2e9');c.setAttribute('stroke',T.c1)})}
-let anim=0;
-function animBall(b){const bl=$('#ballp'),pm=$('#pmark');if(!bl)return;cancelAnimationFrame(anim);const t0=performance.now(),D=680,sx=470,sy=197,ex=332,ey=200,bx=b.px,by=b.py,bounceH=b.len==='bouncer'?26:b.len==='short'?12:6,ft=b.fail==='ft';
- pm.setAttribute('cx',bx);pm.setAttribute('cy',by);pm.style.opacity=ft||b.wd?0:.9;bl.style.opacity=1;
- const step=t=>{let u=Math.min(1,(t-t0)/D),x,y;if(ft){x=sx+(ex-sx)*u;y=sy+(by-sy)*u-Math.sin(u*Math.PI)*6}else{const s=(sx-bx)/(sx-ex);if(u<s){const v=u/s;x=sx+(bx-sx)*v;y=sy+(by-sy)*v}else{const v=(u-s)/(1-s);x=bx+(ex-bx)*v;y=by+((b.wd?(b.sel.line==='leg'?178:226):ey)-by)*v-Math.sin(v*Math.PI)*bounceH}}
-  bl.setAttribute('cx',x);bl.setAttribute('cy',y);if(u<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)}
-function animHit(m,oc){const bl=$('#ballp');if(!bl||!oc)return;cancelAnimationFrame(anim);const k=oc.kind;if(k==='wd'||k==='nb'||k==='dot'||k==='fh'||k==='lb'||k==='b'){if(k==='dot'||k==='fh'){bl.setAttribute('cx',300);bl.setAttribute('cy',200)}return}
- const line=(oc.ball&&oc.ball.sel.line)||'off',side=line==='leg'?-1:line==='stumps'?(rng()<.5?-1:1)*.4:1,ang=side*(25+R(80))*Math.PI/180,r=oc.runs;
- let rad=r>=6?1.08:r===4?.98:r===0?.5:.55+r*.08,tx=400+Math.cos(ang)*372*rad*(oc.shot==='def'?.6:1),ty=200+Math.sin(ang)*214*rad*(oc.shot==='def'?.6:1);
- if(oc.wg){const q=wxy(oc.wg,400,200,372,214);tx=q[0];ty=q[1]}
- if(k==='out'&&/^c /.test(oc.how||'')&&!/†/.test(oc.how)){let best=null,bd=1e9;fieldSpots(m).forEach(s=>{const p=FP[s],d=(p[0]-tx)**2+(p[1]-ty)**2;if(d<bd){bd=d;best=p}});if(best){tx=best[0];ty=best[1]}}
- if(k==='out'&&/†/.test(oc.how||'')){tx=296;ty=200}if(k==='out'&&/^b |^lbw/.test(oc.how||'')){tx=322;ty=200}
- const t0=performance.now(),D=r>=4?900:650,sx=332,sy=200,H=r===6?60:k==='out'&&/^c /.test(oc.how||'')?40:8;
- const step=t=>{const u=Math.min(1,(t-t0)/D),e=1-(1-u)**2;bl.setAttribute('cx',sx+(tx-sx)*e);bl.setAttribute('cy',sy+(ty-sy)*e-Math.sin(u*Math.PI)*H);if(u<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)}
-const wxy=(w,cx,cy,rx,ry)=>[cx+Math.cos(w.a*Math.PI/180)*rx*w.d,cy+Math.sin(w.a*Math.PI/180)*ry*w.d];
-const rcol=e=>e.w?'#ff5a6e':e.r===6?'#f3c64d':e.r===4?'#58a9ea':e.k==='wd'||e.k==='nb'?'#b3a6f0':e.r>0?'#f5f2e9':'#8aa595';
-function drawTrack(m){const g=$('#trk');if(!g)return;const I=cur(m),L=(I.ol&&I.ol.length?I.ol:(I.lastOl?I.lastOl.balls:[]))||[];
- g.innerHTML=L.map((e,i)=>{const op=.35+.65*(i+1)/L.length;let s='';if(e.px!=null)s+=`<circle cx="${e.px}" cy="${e.py}" r="3.4" fill="${rcol(e)}" opacity="${op}"/>`;
-  if(e.wg){const [x,y]=wxy(e.wg,400,200,372,214);const h=e.w?40:e.r===6?70:e.r===4?16:8;s+=`<line x1="332" y1="200" x2="${x}" y2="${y}" stroke="#000" stroke-opacity=".28" stroke-width="2.5" stroke-linecap="round" opacity="${op}"/><path d="M332 200 Q${(332+x)/2} ${(200+y)/2-2*h} ${x} ${y}" fill="none" stroke="${rcol(e)}" stroke-width="2.4" stroke-linecap="round" opacity="${op*.9}" ${e.w?'stroke-dasharray="5 4"':''}/>`}return s}).join('')}
-function pitchMapSVG(balls){const Y=px=>30+(470-px)/(470-332)*240,X=py=>100+(py-200)*3.6;
- return `<svg viewBox="0 0 200 300" class="hk" role="img" aria-label="Hawk-Eye pitch map"><rect x="0" y="0" width="200" height="300" fill="#0f3a26"/>
- <rect x="62" y="14" width="76" height="276" fill="#c9b27a" opacity=".9"/><rect x="62" y="150" width="76" height="70" fill="#fff" opacity=".07"/>
- <text x="144" y="120" fill="#cfe3d6" font-size="9">short</text><text x="144" y="188" fill="#cfe3d6" font-size="9">good</text><text x="144" y="250" fill="#cfe3d6" font-size="9">full</text>
- <line x1="62" y1="268" x2="138" y2="268" stroke="#fff" stroke-width="1.5"/><line x1="62" y1="34" x2="138" y2="34" stroke="#fff" stroke-width="1.5"/>
- <rect x="93" y="272" width="14" height="6" fill="#f5f2e9"/><rect x="93" y="22" width="14" height="6" fill="#f5f2e9"/>
- <text x="8" y="292" fill="#cfe3d6" font-size="9">LEG</text><text x="168" y="292" fill="#cfe3d6" font-size="9">OFF</text>
- ${balls.filter(e=>e.px!=null).map(e=>{const x=X(e.py),y=e.ft?268:Y(e.px),ex=100+(e.py-200)*1.2;return `<path d="M100 26 L${x} ${y} L${ex} 276" fill="none" stroke="${rcol(e)}" stroke-width="1.4" opacity=".55"/><circle cx="${x}" cy="${y}" r="5" fill="${rcol(e)}" stroke="#0b2418" stroke-width="1.5"/>`}).join('')}</svg>`}
-function wagonSVG(balls){const pts=balls.filter(e=>e.wg),cy=92,rx=100,ry=62,sy=cy+6;
- return `<svg viewBox="0 0 220 190" class="hk" role="img" aria-label="Wagon wheel"><defs><radialGradient id="wwg" cx="45%" cy="32%" r="70%"><stop offset="0" stop-color="#66c98a"/><stop offset=".6" stop-color="#36985b"/><stop offset="1" stop-color="#1f6e40"/></radialGradient><filter id="wws" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-color="#021a0e" flood-opacity=".55"/></filter></defs>
- <ellipse cx="110" cy="${cy+12}" rx="${rx+2}" ry="${ry+3}" fill="#0b3a22"/><ellipse cx="110" cy="${cy+7}" rx="${rx}" ry="${ry}" fill="#17603a"/><ellipse cx="110" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#wwg)"/>
- <ellipse cx="110" cy="${cy}" rx="${rx-4}" ry="${ry-3}" fill="none" stroke="#f5f2e9" stroke-opacity=".55" stroke-width="2.5" filter="url(#wws)"/><ellipse cx="110" cy="${cy}" rx="56" ry="35" fill="none" stroke="#fff" stroke-opacity=".3" stroke-dasharray="3 4"/>
- <rect x="106" y="${cy-10}" width="8" height="18" rx="3" fill="#e6d197" filter="url(#wws)"/><text x="4" y="${cy+4}" fill="#cfe3d6" font-size="10">LEG</text><text x="190" y="${cy+4}" fill="#cfe3d6" font-size="10">OFF</text>
- ${pts.map(e=>{const a=e.wg.a*Math.PI/180,dd=Math.min(1.04,e.wg.d),x=110+Math.sin(a)*(rx-4)*dd,y=sy-Math.cos(a)*(ry-3)*dd,h=e.w?26:e.r===6?44:e.r===4?10:5;return `<line x1="110" y1="${sy}" x2="${x}" y2="${y}" stroke="#000" stroke-opacity=".3" stroke-width="3" stroke-linecap="round"/><path d="M110 ${sy} Q${(110+x)/2} ${(sy+y)/2-2*h} ${x} ${y}" fill="none" stroke="${rcol(e)}" stroke-width="3" stroke-linecap="round" filter="url(#wws)" ${e.w?'stroke-dasharray="5 4"':''}/><circle cx="${x}" cy="${y}" r="3.8" fill="${rcol(e)}" filter="url(#wws)"/>`}).join('')}
- ${pts.length?'':`<text x="110" y="${cy+ry+22}" text-anchor="middle" fill="#cfe3d6" font-size="11">No scoring shots</text>`}</svg>`}
-function wagonSVGflat(balls){const pts=balls.filter(e=>e.wg);
- return `<svg viewBox="0 0 220 220" class="hk" role="img" aria-label="Wagon wheel"><circle cx="110" cy="110" r="104" fill="#16653a"/><circle cx="110" cy="110" r="58" fill="none" stroke="#fff" stroke-opacity=".3" stroke-dasharray="3 4"/>
- <rect x="106" y="96" width="8" height="28" fill="#c9b27a"/><text x="6" y="114" fill="#cfe3d6" font-size="10">LEG</text><text x="186" y="114" fill="#cfe3d6" font-size="10">OFF</text>
- ${pts.map(e=>{const a=e.wg.a*Math.PI/180,x=110+Math.sin(a)*100*Math.min(1.04,e.wg.d),y=118-Math.cos(a)*100*Math.min(1.04,e.wg.d);return `<line x1="110" y1="118" x2="${x}" y2="${y}" stroke="${rcol(e)}" stroke-width="3" stroke-linecap="round" ${e.w?'stroke-dasharray="5 4"':''}/><circle cx="${x}" cy="${y}" r="3.5" fill="${rcol(e)}"/>`}).join('')}
- ${pts.length?'':'<text x="110" y="200" text-anchor="middle" fill="#cfe3d6" font-size="11">No scoring shots</text>'}</svg>`}
-function overSummary(m,next){const I=cur(m),O=I.lastOl;if(!O)return next();
- const T=m.t[I.bat],chips=O.balls.map(e=>`<span class="bl ${e.w?'bw':e.r===6&&e.k==='runs'?'b6':e.r===4&&e.k==='runs'?'b4':e.k!=='runs'&&e.k!=='dot'&&e.k!=='drop'?'bx':''}">${e.w?'W':e.k==='runs'||e.k==='drop'?e.r:e.k==='dot'||e.k==='fh'?'•':e.k}</span>`).join('');
- const st=I.bats[I.st],ns=I.bats[I.ns],bl=b=>b&&!b.out?`${esc(sn(T.xi[b.i].n))} ${b.r} (${b.b})`:'';
- ov(`<div class="osum"><div class="osh"><div><span class="muted" style="font-size:13px;font-weight:700">End of over ${O.n}</span><h2 style="font-size:34px">${esc(sn(O.bw))}: ${O.runs} run${O.runs===1?'':'s'}${O.w?`, ${pl(O.w,'wicket')}`:''}</h2></div><div class="balls">${chips}</div></div>
- <div class="osg"><figure><figcaption>Hawk-Eye · where each ball pitched</figcaption>${pitchMapSVG(O.balls)}</figure><figure><figcaption>Wagon wheel · where each shot went</figcaption>${wagonSVG(O.balls)}</figure></div>
- <p class="muted" style="margin:6px 0 0;font-size:14px">${esc(T.n)} ${I.runs}/${I.wk} after ${ovs(I.b)} ov · ${[bl(st),bl(ns)].filter(Boolean).join(' · ')}${I.tg?` · need ${Math.max(0,I.tg-I.runs)}${I.ov?` from ${I.ov*6-I.b}`:''}`:''}</p>
- <div class="osf"><div class="drst"><i style="animation-duration:8s"></i></div><button class="btn red" id="osgo">Next over</button></div></div>`,true);
- let done=false;const fin=()=>{if(done)return;done=true;clearTimeout(tm);closeOv();next()},tm=setTimeout(()=>{if($('#osgo'))fin()},8000);
- $('#osgo').onclick=fin}
-function drsReplay(kind,ok,oc){const line=(oc.ball&&oc.ball.sel.line)||'stumps';
- if(kind==='lbw'){const why=ok?pick(['pitch','impact','miss']):null,px=why==='pitch'?62:line==='wide'?136:line==='leg'?92:112,ix=why==='impact'?150:118,ex=why==='miss'?(rng()<.5?86:152):120;
-  const rows=[['Pitching',why==='pitch'?'Outside leg':'In line',why==='pitch'],['Impact',why==='impact'?'Outside off':'In line',why==='impact'],['Wickets',why==='miss'?'Missing':why?'—':'Hitting',why==='miss']];
-  return `<h3 style="color:var(--gold)">Hawk-Eye</h3><svg viewBox="0 0 240 200" class="rp"><polygon points="90,10 150,10 210,195 30,195" fill="#c9b27a" opacity=".85"/><line x1="40" y1="175" x2="200" y2="175" stroke="#fff"/>
-   <g fill="#f5f2e9"><rect x="110" y="150" width="4" height="40"/><rect x="118" y="150" width="4" height="40"/><rect x="126" y="150" width="4" height="40"/></g>
-   <path class="trk1" d="M120 14 L${px} 110 L${ix} 150" fill="none" stroke="#e3263f" stroke-width="5" stroke-linecap="round"/><path class="trk2" d="M${ix} 150 L${ex} 172" fill="none" stroke="#e3263f" stroke-width="5" stroke-linecap="round" stroke-dasharray="4 5" opacity=".8"/>
-   <circle cx="${px}" cy="110" r="5" fill="#fff" class="pt1"/><circle cx="${ix}" cy="150" r="5" fill="#ffd54d" class="pt2"/></svg>
-   <div class="drr">${rows.map((r,i)=>`<div style="animation-delay:${.9+i*.7}s"><span>${r[0]}</span><b class="${r[2]?'no':'yes'}">${r[1]}</b></div>`).join('')}</div>`}
- if(kind==='c'||kind==='st'&&false){const pts=Array.from({length:60},(_,i)=>{let y=40+Math.sin(i*1.7)*3*rng();if(!ok&&i>=30&&i<=33)y=40-(i===31?32:i===32?26:14)*(rng()*.4+.8);return `${i*4},${y.toFixed(1)}`}).join(' ');
-  return `<h3 style="color:var(--gold)">UltraEdge</h3><svg viewBox="0 0 240 80" class="rp ue"><line x1="120" y1="0" x2="120" y2="80" stroke="#ffd54d" stroke-dasharray="3 3"/><polyline class="uel" points="${pts}" fill="none" stroke="#58ffa0" stroke-width="2"/><text x="124" y="12" fill="#ffd54d" font-size="9">ball passes bat</text></svg>
-   <div class="drr"><div style="animation-delay:1.6s"><span>Edge</span><b class="${ok?'no':'yes'}">${ok?'No spike — no bat involved':'Spike — clear edge'}</b></div><div style="animation-delay:2.2s"><span>Catch</span><b class="${ok?'no':'yes'}">${ok?'—':'Taken cleanly'}</b></div></div>`}
- if(kind==='st')return `<h3 style="color:var(--gold)">Front-on replay</h3><div class="drr"><div style="animation-delay:.6s"><span>Bails off</span><b class="yes">Yes</b></div><div style="animation-delay:1.4s"><span>Back foot</span><b class="${ok?'no':'yes'}">${ok?'Grounded behind the line':'In the air'}</b></div></div>`;
- return `<h3 style="color:var(--gold)">Replay</h3><div class="drr"><div style="animation-delay:.6s"><span>Ball hits stumps</span><b class="${ok?'no':'yes'}">${ok?'Off the keeper\'s gloves — not the ball':'Yes, bails off'}</b></div></div>`}
-function momentKind(ev){if(!ev)return 'ready';if(ev.rep)return 'notout';if(ev.out){const h=ev.how||'';return /^b /.test(h)?'bowled':/^lbw/.test(h)?'lbw':/^run out/.test(h)?'runout':/^st /.test(h)?'stumped':'caught'}
- return {drop:'drop',fh:'freehit',wd:'wide',nb:'noball',lb:'legbye',b:'bye',dot:'dot'}[ev.kind]||(ev.runs>=6?'six':ev.runs===4?'four':ev.runs>=3?'r3':ev.runs===2?'r2':ev.runs===1?'r1':'dot')}
-function momentSVG(k,c1,c2){const kit=c1||'#1f5fbf',k2=c2||'#ffb612';
- const bat=(x,y,sw)=>`<g transform="translate(${x} ${y})"><circle cx="0" cy="-34" r="7" fill="${kit}"/><rect x="-6" y="-40" width="12" height="4" rx="2" fill="${k2}"/><rect x="-7" y="-27" width="14" height="22" rx="5" fill="#f5f2e9"/><rect x="-6" y="-5" width="5" height="18" rx="2" fill="#f5f2e9"/><rect x="1" y="-5" width="5" height="18" rx="2" fill="#f5f2e9"/><g class="${sw||''}" style="transform-origin:4px -18px"><rect x="3" y="-20" width="4" height="10" fill="#7a5a2c"/><rect x="1.5" y="-12" width="7" height="26" rx="2" fill="#e9d4a0" transform="rotate(${sw==='swing'?-60:20} 4 -12)"/></g></g>`;
- const ump=(x,y,arms)=>`<g transform="translate(${x} ${y})"><circle cx="0" cy="-36" r="7" fill="#e8c49a"/><ellipse cx="0" cy="-41" rx="10" ry="3" fill="#f5f2e9"/><rect x="-6" y="-46" width="12" height="6" rx="3" fill="#f5f2e9"/><rect x="-8" y="-28" width="16" height="24" rx="5" fill="#f5f2e9"/><rect x="-7" y="-4" width="6" height="18" fill="#2a2a2a"/><rect x="1" y="-4" width="6" height="18" fill="#2a2a2a"/>${arms}</g>`;
- const stumps=(x,y,cls)=>`<g transform="translate(${x} ${y})"><rect x="-8" y="-26" width="3" height="26" fill="#f5f2e9" class="${cls==='fly'?'s1':''}"/><rect x="-1.5" y="-26" width="3" height="26" fill="#f5f2e9" class="${cls==='fly'?'s2':''}"/><rect x="5" y="-26" width="3" height="26" fill="#f5f2e9" class="${cls==='fly'?'s3':''}"/><rect x="-8" y="-28" width="7" height="2" fill="#e3c27a" class="${cls?'bl1':''}"/><rect x="1" y="-28" width="7" height="2" fill="#e3c27a" class="${cls?'bl2':''}"/></g>`;
- const ball=(cls,x,y)=>`<circle class="${cls}" cx="${x}" cy="${y}" r="4.5" fill="#d8262f" stroke="#fff" stroke-width="1"/>`;
- const g=`<rect width="160" height="120" fill="url(#mg)"/><ellipse cx="80" cy="128" rx="120" ry="40" fill="#2a8a52"/>`;
- let s='';switch(k){
-  case 'six':s=bat(46,100,'swing')+`<path d="M58 78 Q100 -10 160 10" fill="none" stroke="#fff" stroke-dasharray="3 4" opacity=".6"/>`+ball('m-six',58,78)+`<text x="150" text-anchor="end" y="44" class="m-pop" fill="#f3c64d" font-family="Teko,Arial Narrow,sans-serif" font-size="26" font-weight="700">SIX</text>`;break;
-  case 'four':s=bat(40,100,'swing')+`<line x1="150" y1="82" x2="150" y2="118" stroke="#fff" stroke-width="3"/><g class="m-lines" stroke="#fff" opacity=".5"><line x1="70" y1="96" x2="88" y2="96"/><line x1="76" y1="102" x2="98" y2="102"/></g>`+ball('m-four',60,100)+`<text x="150" text-anchor="end" y="44" class="m-pop" fill="#58a9ea" font-family="Teko,Arial Narrow,sans-serif" font-size="26" font-weight="700">FOUR</text>`;break;
-  case 'bowled':s=stumps(80,104,'fly')+ball('m-hit',40,98);break;
-  case 'caught':s=`<g class="m-dive" transform="translate(82 92)"><ellipse cx="0" cy="0" rx="22" ry="8" fill="#f5f2e9"/><circle cx="24" cy="-4" r="7" fill="#e8c49a"/><rect x="26" y="-16" width="12" height="7" rx="3" fill="#f5f2e9"/></g>`+ball('m-catch',120,20);break;
-  case 'lbw':s=ump(80,104,`<rect class="m-finger" x="6" y="-44" width="4" height="20" rx="2" fill="#e8c49a" style="transform-origin:8px -26px"/><rect x="-12" y="-24" width="5" height="14" rx="2" fill="#f5f2e9"/>`);break;
-  case 'runout':s=stumps(112,104,'fly')+bat(62,104,'')+`<line x1="160" y1="40" x2="114" y2="78" stroke="#fff" stroke-dasharray="3 3" class="m-throw"/>`+ball('m-hit2',150,44);break;
-  case 'stumped':s=stumps(70,104,'off')+`<g class="m-glove"><rect x="80" y="74" width="16" height="12" rx="5" fill="${k2}"/></g>`+bat(112,104,'');break;
-  case 'wide':s=ump(80,104,`<rect x="8" y="-26" width="26" height="5" rx="2" fill="#f5f2e9" class="m-armR"/><rect x="-34" y="-26" width="26" height="5" rx="2" fill="#f5f2e9" class="m-armL"/>`);break;
-  case 'noball':case 'freehit':s=ump(80,104,`<rect x="8" y="-26" width="28" height="5" rx="2" fill="#f5f2e9" class="m-armR"/>`)+(k==='freehit'?`<text x="10" y="30" fill="#f3c64d" font-family="Teko,Arial Narrow,sans-serif" font-size="20" font-weight="700" class="m-pop">FREE HIT</text>`:'');break;
-  case 'legbye':s=ump(80,104,`<rect x="6" y="-14" width="14" height="5" rx="2" fill="#f5f2e9" class="m-armR"/>`);break;
-  case 'bye':s=ump(80,104,`<rect x="6" y="-50" width="5" height="24" rx="2" fill="#f5f2e9" class="m-finger" style="transform-origin:8px -26px"/>`);break;
-  case 'drop':s=`<g transform="translate(80 92)"><ellipse cx="0" cy="0" rx="22" ry="8" fill="#f5f2e9"/><circle cx="24" cy="-4" r="7" fill="#e8c49a"/></g>`+ball('m-drop',96,70);break;
-  case 'notout':s=ump(80,104,`<rect x="-16" y="-24" width="32" height="5" rx="2" fill="#f5f2e9" transform="rotate(30)"/><rect x="-16" y="-24" width="32" height="5" rx="2" fill="#f5f2e9" transform="rotate(-30)"/>`)+`<text x="12" y="28" fill="#58ffa0" font-family="Teko,Arial Narrow,sans-serif" font-size="20" font-weight="700" class="m-pop">NOT OUT</text>`;break;
-  case 'dot':s=bat(70,104,'')+ball('m-dead',110,60);break;
-  case 'r1':case 'r2':case 'r3':s=bat(44,104,'')+`<g class="m-run">${bat(0,0,'')}</g>`.replace('<g class="m-run">',`<g class="m-run" style="--rx:110px">`)+`<text x="104" y="40" class="m-pop" fill="#f5f2e9" font-family="Teko,Arial Narrow,sans-serif" font-size="28" font-weight="700">${k.slice(1)}</text>`;break;
-  default:s=bat(70,104,'')+ball('m-in',150,60)}
- return `<svg viewBox="0 0 160 120" aria-hidden="true"><defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#173f2b"/><stop offset="1" stop-color="#0d2c1d"/></linearGradient></defs>${g}${s}</svg>`}
-function showMoment(k,T,cap){const el=$('#mom');if(!el)return;el.className='moment'+(el.classList.contains('big')?' big':'')+' k-'+k;el.innerHTML=momentSVG(k,T&&T.c1,T&&T.c2)+`<p>${esc(cap||pick(MOM[k]||MOM.ready))}</p>`}
 function avatar(p,T){let h=0;for(const ch of p.n)h=(h*31+ch.charCodeAt(0))>>>0;const skin=['#f1c9a5','#e0ac7f','#c68b5e','#a8714a','#8a5a3b','#6e4630'][h%6],c1=T.c1||'#1f5fbf',c2=T.c2||'#ffb612',ini=p.n.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase(),cap=p.r==='P';
  return `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#163a28"/><path d="M8 66c2-15 12-21 24-21s22 6 24 21z" fill="${c1}"/><path d="M25 45h14l-7 7z" fill="${c2}"/><text x="32" y="61" text-anchor="middle" font-size="8" font-weight="800" fill="#fff" font-family="Inter,sans-serif">${esc(ini)}</text><circle cx="32" cy="29" r="11.5" fill="${skin}"/>${cap?`<path d="M20 26a12 12 0 0 1 24 0z" fill="${c1}"/><rect x="36" y="24" width="12" height="3.2" rx="1.6" fill="${c1}"/><circle cx="32" cy="15.5" r="1.6" fill="${c2}"/>`:`<path d="M19.5 28a12.5 12.5 0 0 1 25 0v1h-25z" fill="${c1}"/><rect x="19" y="27.5" width="26" height="2.6" rx="1.3" fill="${c2}"/><g stroke="#cfd6d2" stroke-width="1.3"><line x1="22" y1="32" x2="42" y2="32"/><line x1="23" y1="35.5" x2="41" y2="35.5"/><line x1="32" y1="30" x2="32" y2="40"/></g>`}${p.r==='W'?`<circle cx="50" cy="50" r="8" fill="${c2}"/><path d="M46 48h8v6a4 4 0 0 1-8 0z" fill="#fff"/>`:''}</svg>`}
 function perfLines(m,p){const fk=fmtKey(m),fl=fk==='test'?'Test':fk==='odi'?'ODI':m.t[0].pool==='intl'?'T20I':'T20',out=[];const f1=x=>x==null?'–':(+x).toFixed(1).replace(/\.0$/,''),n0=x=>x==null?'–':Math.round(x).toLocaleString('en-GB');
@@ -669,4 +571,4 @@ function preMatch(){const m=S.m,hs=[0,1].filter(i=>m.t[i].h);
  const step=j=>j<hs.length?squadFlow(hs[j],()=>step(j+1)):tossFlow();
  condFlow(()=>{if(hs.length)aiBest(m);step(0)})}
 
-export { app, NAVH, setBack, goBack, go, render, STADIUM, HSTAD, scrHome, oldShow, homeTimer, TI, TGI, tgl, bindTgl, scrQuick, tossFlow, pname, startMatch, busy, scrMatch, CI, CS, cb, upd, day, needBowlerThen, roll, bowlNow, autoDeliver, spaceAct, drsPrompt, fx, autoTask, autoOver, simInn, innBreak, brk2, showResult, showCard, openConfirmLeave, scrComps, scrTSetup, scrHub, scrRecords, scrHow, today, SITE, SMP, SMPws, LC, lcGet, lcSet, ask, canStats, CTRY, omWeather, siteStats, safeUrl, srcLinks, liveWeather, liveStats, applyStats, condFlow, scrPlayers, playerCard, FP, FSET, fieldSpots, drawField, anim, animBall, animHit, wxy, rcol, drawTrack, pitchMapSVG, wagonSVG, wagonSVGflat, overSummary, drsReplay, momentKind, momentSVG, showMoment, avatar, perfLines, tourLine, squadFlow, preMatch };
+export { app, NAVH, setBack, goBack, go, render, STADIUM, HSTAD, scrHome, oldShow, homeTimer, TI, TGI, tgl, bindTgl, scrQuick, tossFlow, pname, startMatch, busy, scrMatch, CI, CS, cb, upd, day, needBowlerThen, roll, bowlNow, autoDeliver, spaceAct, drsPrompt, fx, autoTask, autoOver, simInn, innBreak, brk2, showResult, showCard, openConfirmLeave, scrComps, scrTSetup, scrHub, scrRecords, scrHow, today, SITE, SMP, SMPws, LC, lcGet, lcSet, ask, canStats, CTRY, omWeather, siteStats, safeUrl, srcLinks, liveWeather, liveStats, applyStats, condFlow, scrPlayers, playerCard, avatar, perfLines, tourLine, squadFlow, preMatch };

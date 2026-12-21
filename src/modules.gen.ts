@@ -30,6 +30,9 @@ import './audio/voice';
 import './ui/confetti';
 import './ui/overlay';
 import './ui/die';
+import './ui/field-svg';
+import './ui/tracking';
+import './ui/moments';
 import './_rest';
 import { render } from './_rest';
 

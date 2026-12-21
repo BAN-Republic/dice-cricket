@@ -45,6 +45,10 @@ export const MODULES: Record<string, string[]> = {
   'ui/confetti': ['cv', 'parts', 'burst', 'tick', 'celQ', 'celebrate', 'nextCel'],
   'ui/overlay': ['ov', 'closeOv'],
   'ui/die': ['DL', 'flab', 'DIE', 'labelFace', 'ROT', 'spinN', 'faceT', 'rollDie', 'dieTumble', 'KLAB'],
+  // 2.11 field + tracking graphics, moments
+  'ui/field-svg': ['FP', 'FSET', 'fieldSpots', 'drawField', 'anim', 'animBall', 'animHit', 'wxy', 'rcol', 'drawTrack'],
+  'ui/tracking': ['pitchMapSVG', 'wagonSVG', 'wagonSVGflat', 'overSummary', 'drsReplay'],
+  'ui/moments': ['momentKind', 'momentSVG', 'showMoment'],
 };
 
 /** Legacy boot (window.claude.hot snapshot/ready + start) — replaced by render() in modules.gen.ts. */
