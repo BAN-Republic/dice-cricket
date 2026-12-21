@@ -9,7 +9,8 @@ import { PITCH, SZ, VEN, WXE } from '../../data/venues';
 import { defVenue, pitchKey } from '../../engine/odds';
 import { ov } from '../overlay';
 import { tossFlow } from './toss';
-import { SMP, applyStats, canStats, liveStats, liveWeather, srcLinks } from '../../services/live';
+import { SMP, applyStats, canStats, liveStats, srcLinks } from '../../services/live';
+import { liveWeather } from '../../services/weather';
 
 /* ---- conditions screen ---- */
 function condFlow(next){const m=S.m;next=next||tossFlow;const hasH=m.t.some(t=>t.h);if(!m.cond)m.cond={v:defVenue(m),pitch:'nat',dn:'day',wx:{condition:'sunny'},wxMode:'live'};const c=m.cond;
