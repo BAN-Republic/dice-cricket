@@ -1,4 +1,12 @@
-// Styles — order matters for the cascade (same order as the legacy <style> blocks).
+/**
+ * Boot.
+ *
+ * 1. Styles, in the legacy cascade order.
+ * 2. Every game module, in the order the Phase 2 splitter verified: modules with
+ *    load-time side effects (event listeners, canvas lookup, voice setup) and
+ *    load-time reads (e.g. COMPS reading TESTN) must keep this order.
+ * 3. render() — what legacy start() did outside the Claude runtime.
+ */
 import './styles/01-base.css';
 import './styles/02-header.css';
 import './styles/03-home.css';
@@ -7,5 +15,54 @@ import './styles/05-match-minimal.css';
 import './styles/06-overlays.css';
 import './styles/07-setup.css';
 
-// Game code (extracted modules) + boot.
-import './modules.gen';
+import './core/dom';
+import './core/util';
+import './core/storage';
+import './state';
+import './data/pools';
+import './data/comps';
+import './data/venues';
+import './data/bowling';
+import './data/text';
+import './engine/teams';
+import './engine/odds';
+import './engine/fields';
+import './engine/deliveries';
+import './engine/ai';
+import './engine/selection';
+import './engine/form';
+import './commentary/highlight';
+import './commentary/pron';
+import './commentary/calls';
+import './engine/match';
+import './engine/resolve';
+import './engine/milestones';
+import './engine/records';
+import './engine/tournament';
+import './audio/sfx';
+import './audio/band';
+import './audio/voice';
+import './ui/confetti';
+import './ui/overlay';
+import './ui/die';
+import './ui/field-svg';
+import './ui/tracking';
+import './ui/moments';
+import './ui/router';
+import './ui/toggles';
+import './ui/screens/home';
+import './ui/screens/quick';
+import './ui/screens/toss';
+import './services/live';
+import './ui/screens/conditions';
+import './ui/screens/squad';
+import './ui/screens/match';
+import './ui/screens/comps';
+import './ui/screens/tsetup';
+import './ui/screens/hub';
+import './ui/screens/records';
+import './ui/screens/players';
+import './ui/screens/how';
+import { render } from './ui/router';
+
+render();

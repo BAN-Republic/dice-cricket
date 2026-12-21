@@ -1,7 +1,9 @@
 /**
- * Phase 2 side-by-side check: legacy/index.html vs the Vite dev build.
+ * Side-by-side check: legacy/index.html vs the Vite dev build (written in Phase 2).
+ * Phases 3+ intentionally change some screens (live data, bug fixes); update the
+ * expectations here when they do.
  *
- *   node scripts/split-legacy/smoke.ts [--shots dir]
+ *   npm run smoke:legacy [-- --shots dir [--fonts]]
  *
  * Both pages get the same seeded Math.random before any script runs, reduced motion,
  * and no network. A list of UI actions is replayed on both; after each action the
@@ -14,6 +16,8 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const PORT = 5179;
+// --fonts lets Google Fonts load (nicer screenshots); everything else stays blocked
+const FONTS = process.argv.includes('--fonts');
 const shots = process.argv.includes('--shots')
   ? process.argv[process.argv.indexOf('--shots') + 1]
   : null;
@@ -67,7 +71,11 @@ async function open(url: string, block: RegExp) {
     viewport: { width: 1280, height: 900 },
   });
   await ctx.addInitScript(SEED);
-  await ctx.route(block, (r) => r.abort());
+  await ctx.route(block, (r) =>
+    FONTS && /^https:\/\/fonts\.(googleapis|gstatic)\.com\//.test(r.request().url())
+      ? r.continue()
+      : r.abort(),
+  );
   const page = await ctx.newPage();
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
