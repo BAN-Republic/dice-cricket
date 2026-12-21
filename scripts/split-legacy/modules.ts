@@ -27,6 +27,10 @@ export const MODULES: Record<string, string[]> = {
   'engine/ai': ['aiBowler', 'aiBowler1', 'aiField', 'aiField1', 'aiDelivery', 'aiDelivery1', 'shotW', 'aiShot', 'aiShot1', 'DIFF', 'DF', 'brainOf', 'lamWkt', 'evShot', 'smartShot', 'smartDelivery', 'smartBowler', 'smartField', 'fieldMsg'],
   'engine/selection': ['fmB', 'roleL', 'specOf', 'fitOf', 'valOf', 'avgTop', 'bestXI', 'aiBest'],
   'engine/form': ['recForm', 'tourOf', 'formOf', 'formFor'],
+  // 2.7 commentary (pkNR keeps cross-call history: module state, parity-relevant)
+  'commentary/highlight': ['hlText', 'hlr', 'unhl'],
+  'commentary/pron': ['pron'],
+  'commentary/calls': ['bndText', 'bowledText', 'resultCall', 'buildUp', 'pkNR', 'energize', 'intro', 'liveLine'],
 };
 
 /** Legacy boot (window.claude.hot snapshot/ready + start) — replaced by render() in modules.gen.ts. */

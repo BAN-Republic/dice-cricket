@@ -16,6 +16,9 @@ import './engine/deliveries';
 import './engine/ai';
 import './engine/selection';
 import './engine/form';
+import './commentary/highlight';
+import './commentary/pron';
+import './commentary/calls';
 import './_rest';
 import { render } from './_rest';
 
