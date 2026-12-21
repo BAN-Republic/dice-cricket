@@ -41,6 +41,7 @@ import './ui/screens/toss';
 import './services/live';
 import './ui/screens/conditions';
 import './ui/screens/squad';
+import './ui/screens/match';
 import './_rest';
 import { render } from './ui/router';
 

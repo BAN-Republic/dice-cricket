@@ -12,7 +12,7 @@ import { addC, startInn } from '../../engine/match';
 import { SFX } from '../../audio/sfx';
 import { closeOv, ov } from '../overlay';
 import { NAVH, setBack } from '../router';
-import { scrMatch } from '../../_rest';
+import { scrMatch } from './match';
 
 /* ---- toss ---- */
 function tossFlow(){const m=S.m,[A,B]=m.t;const caller=A.h?0:B.h?1:0;const who=m.t[caller];

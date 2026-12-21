@@ -10,7 +10,8 @@ import { hush } from '../audio/voice';
 import { closeOv } from './overlay';
 import { scrHome } from './screens/home';
 import { scrQuick } from './screens/quick';
-import { openConfirmLeave, scrComps, scrHow, scrHub, scrMatch, scrPlayers, scrRecords, scrTSetup } from '../_rest';
+import { openConfirmLeave, scrMatch } from './screens/match';
+import { scrComps, scrHow, scrHub, scrPlayers, scrRecords, scrTSetup } from '../_rest';
 
 /* ================= SCREENS ================= */
 const app=$('#app');

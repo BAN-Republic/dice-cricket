@@ -59,6 +59,8 @@ export const MODULES: Record<string, string[]> = {
   'services/live': ['today', 'SITE', 'SMP', '@1264', 'LC', 'lcGet', 'lcSet', 'ask', 'canStats', 'CTRY', 'omWeather', 'siteStats', 'safeUrl', 'srcLinks', 'liveWeather', 'liveStats', 'applyStats'],
   'ui/screens/conditions': ['condFlow'],
   'ui/screens/squad': ['avatar', 'perfLines', 'tourLine', 'squadFlow', 'preMatch'],
+  // 2.12c match screen
+  'ui/screens/match': ['busy', 'scrMatch', 'CI', 'CS', 'cb', 'upd', 'day', 'needBowlerThen', 'roll', 'bowlNow', 'autoDeliver', 'spaceAct', 'drsPrompt', 'fx', 'autoTask', 'autoOver', 'simInn', 'innBreak', 'brk2', 'showResult', 'showCard', 'openConfirmLeave', '@1119'],
 };
 
 /** Legacy boot (window.claude.hot snapshot/ready + start) — replaced by render() in modules.gen.ts. */
