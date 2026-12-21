@@ -13,6 +13,9 @@ import './engine/teams';
 import './engine/odds';
 import './engine/fields';
 import './engine/deliveries';
+import './engine/ai';
+import './engine/selection';
+import './engine/form';
 import './_rest';
 import { render } from './_rest';
 

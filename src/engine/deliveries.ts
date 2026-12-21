@@ -8,7 +8,8 @@ import { R, clamp } from '../core/util';
 import { EXPRESS, SPEC, WRIST } from '../data/bowling';
 import { btype, faceW, outP, pitchKey } from './odds';
 import { FIELDS, curField, inPP } from './fields';
-import { DF, cur, shotW } from '../_rest';
+import { DF, shotW } from './ai';
+import { cur } from '../_rest';
 
 /* ---- deliveries ---- */
 // e: per shot [boundary multiplier, wicket multiplier, dot multiplier]; f: what a badly executed one becomes

@@ -9,7 +9,8 @@ import { S, SET } from '../state';
 import { HOME, PITCH, VEN, WXE } from '../data/venues';
 import { SPIN } from '../data/bowling';
 import { FIELDS, curField } from './fields';
-import { DF, cfLab, cur, rhLab } from '../_rest';
+import { DF } from './ai';
+import { cfLab, cur, rhLab } from '../_rest';
 
 const btype=p=>p.ty||(SPIN.has(p.n)?'spin':(p.r==='P'||p.r==='A')?'pace':'none');
 function homeCode(t){return HOME[t.pool]||HOME[t.id]||t.id}

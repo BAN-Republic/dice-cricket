@@ -23,6 +23,10 @@ export const MODULES: Record<string, string[]> = {
   'engine/odds': ['btype', 'homeCode', 'defVenue', 'pitchKey', 'randCond', 'fmtKey', 'condMods', 'odds', 'statFace', 'rateFrom', 'SHOTS', 'faceW', 'outP', 'shotOdds'],
   'engine/fields': ['FIELDS', 'FQ', 'fq', 'inPP', 'fieldOK', 'curField', 'fhLock'],
   'engine/deliveries': ['DLV', 'FAIL', 'dlDef', 'execP', 'dlEff', 'effApply', 'distOf', 'LENS', 'SLENS', 'LINES', 'SPEEDS', 'dlMenu', 'tyName', 'lenMenu', 'fixedLen', 'mph', 'deliver', 'ballEff', 'ballOdds', 'selOdds'],
+  // 2.6 AI, selection, form
+  'engine/ai': ['aiBowler', 'aiBowler1', 'aiField', 'aiField1', 'aiDelivery', 'aiDelivery1', 'shotW', 'aiShot', 'aiShot1', 'DIFF', 'DF', 'brainOf', 'lamWkt', 'evShot', 'smartShot', 'smartDelivery', 'smartBowler', 'smartField', 'fieldMsg'],
+  'engine/selection': ['fmB', 'roleL', 'specOf', 'fitOf', 'valOf', 'avgTop', 'bestXI', 'aiBest'],
+  'engine/form': ['recForm', 'tourOf', 'formOf', 'formFor'],
 };
 
 /** Legacy boot (window.claude.hot snapshot/ready + start) — replaced by render() in modules.gen.ts. */
