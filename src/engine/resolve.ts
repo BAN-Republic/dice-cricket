@@ -2,9 +2,9 @@
 // @ts-nocheck — untyped legacy code, copied verbatim; Phase 6.1 removes this and adds types.
 /* Extracted from legacy/index.html by scripts/split-legacy (Phase 2): statements copied verbatim;
  * only Math.random→rng, shared lets→st.*, and import/export lines were added.
- * Legacy lines: 760, 1814, 1864, 1903 */
+ * Legacy lines: 760, 1548, 1814, 1864, 1903 */
 import { rng } from '../core/rng';
-import { ovs, pick, pl, sn, wpick } from '../core/util';
+import { R, ovs, pick, pl, sn, wpick } from '../core/util';
 import { SET } from '../state';
 import { TEST_OVERS } from '../data/comps';
 import { POS } from '../data/text';
@@ -15,7 +15,6 @@ import { aiBowler, aiDelivery, aiShot } from './ai';
 import { bndText, bowledText, energize, intro } from '../commentary/calls';
 import { addC, advance, aiDeclare, cur, decideFO, setBowler, surv } from './match';
 import { milestones } from './milestones';
-import { wagonOf } from '../_rest';
 
 // instant simulation (AI everywhere)
 function simToEnd(m,stopAtInnEnd){let guard=0;
@@ -23,6 +22,11 @@ function simToEnd(m,stopAtInnEnd){let guard=0;
   if(I.done){if(stopAtInnEnd)return;const r=advance(m);if(r==='fo')decideFO(m,true);continue}
   if(I.cur==null)setBowler(m,aiBowler(m));
   autoBall(m)}}
+
+/* ---- ball tracking: pitch map, wagon wheel, over summary, DRS replay ---- */
+function wagonOf(oc){const k=oc.kind;if(!(k==='runs'||k==='drop'||(k==='out'&&/^c /.test(oc.how||'')&&!/†|c & b/.test(oc.how))))return null;
+ const line=(oc.ball&&oc.ball.sel.line)||'off',side=line==='leg'?-1:line==='stumps'?(rng()<.5?-1:1)*.5:1;let a=side*(oc.shot==='def'?40+R(110):20+R(90));
+ const r=oc.runs;let d=k==='out'?.85:r>=6?1.08:r===4?.98:.42+r*.12;if(oc.shot==='def'&&r<4)d*=.75;return {a,d}}
 function resolve(m,shot,field,b){const I=cur(m),B=m.t[I.bowl],F0=faceW(m,shot),o=F0.o,F=FIELDS[field]||FIELDS.bal,ty=o.ty,bp=o.bowl,bat=o.bat,q=fq(B);let w=F0.w,k=F0.k,bias=null,dlab='';
  if(b){dlab=b.ok?(b.type.toLowerCase().includes(b.lenL.toLowerCase())?b.type:`${b.type}, ${b.lenL.toLowerCase()}`):`${b.type} gone wrong, ${b.failL.toLowerCase()}`;
   if(b.nb)return {face:5,shot,field,dl:dlab,ball:b,kind:'nb',runs:1,txt:`NO BALL! Second bouncer of the over${m.cfg.test?'':' — FREE HIT next ball'}`};
@@ -102,4 +106,4 @@ function bowlBall(m,oc,dr){const I=cur(m);if(I.done||I.cur==null||!oc)return nul
  return ev}
 const autoBall=m=>{const b=deliver(m,aiDelivery(m));return bowlBall(m,resolve(m,aiShot(m,b),curField(m),b))};
 
-export { simToEnd, resolve, bowlBall, autoBall };
+export { simToEnd, wagonOf, resolve, bowlBall, autoBall };

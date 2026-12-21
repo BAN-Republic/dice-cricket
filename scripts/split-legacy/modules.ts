@@ -30,12 +30,14 @@ export const MODULES: Record<string, string[]> = {
   // 2.7 commentary (pkNR keeps cross-call history: module state, parity-relevant)
   'commentary/highlight': ['hlText', 'hlr', 'unhl'],
   'commentary/pron': ['pron'],
-  'commentary/calls': ['bndText', 'bowledText', 'resultCall', 'buildUp', 'pkNR', 'energize', 'intro', 'liveLine'],
+  'commentary/calls': ['resLabel', 'bndText', 'bowledText', 'resultCall', 'buildUp', 'pkNR', 'energize', 'intro', 'liveLine'],
   // 2.8 match lifecycle, per-ball engine, milestones, records
   'engine/match': ['cur', 'mkMatch', 'newInn', 'pitchReport', 'startInn', 'addC', 'maxOvers', 'eligible', 'setBowler', 'cfLab', 'surv', 'totals', 'aiDeclare', 'declare', 'advance', 'decideFO', 'finish', 'scoreStr'],
-  'engine/resolve': ['resolve', 'bowlBall', 'autoBall', 'simToEnd'],
+  'engine/resolve': ['wagonOf', 'resolve', 'bowlBall', 'autoBall', 'simToEnd'],
   'engine/milestones': ['milestones'],
   'engine/records': ['afterMatch', 'recPlayers'],
+  // 2.9 tournaments
+  'engine/tournament': ['rr', 'newTour', 'nrr', 'standings', 'nextFx', 'recordFx', 'progress', 'addKO', 'onChamp', 'tname', 'fxMatch', 'simFx'],
 };
 
 /** Legacy boot (window.claude.hot snapshot/ready + start) — replaced by render() in modules.gen.ts. */

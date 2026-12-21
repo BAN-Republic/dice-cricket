@@ -2,7 +2,7 @@
 // @ts-nocheck — untyped legacy code, copied verbatim; Phase 6.1 removes this and adds types.
 /* Extracted from legacy/index.html by scripts/split-legacy (Phase 2): statements copied verbatim;
  * only Math.random→rng, shared lets→st.*, and import/export lines were added.
- * Legacy lines: 631, 632, 633, 634, 638, 649, 651, 652, 654, 658, 659, 664, 666, 670, 673, 674, 675, 676, 678, 681, 681, 682, 685, 767, 769, 778, 779, 780, 781, 786, 797, 798, 799, 800, 805, 808, 809, 810, 811, 812, 813, 814, 815, 817, 830, 839, 840, 841, 842, 845, 847, 863, 867, 867, 868, 869, 870, 871, 872, 873, 874, 877, 904, 916, 917, 920, 921, 942, 943, 944, 945, 1001, 1003, 1011, 1023, 1026, 1029, 1030, 1048, 1063, 1064, 1067, 1070, 1076, 1081, 1104, 1116, 1117, 1118, 1119, 1124, 1129, 1152, 1176, 1183, 1226, 1261, 1263, 1264, 1265, 1266, 1267, 1268, 1269, 1271, 1272, 1281, 1283, 1284, 1285, 1289, 1299, 1305, 1352, 1362, 1521, 1524, 1526, 1527, 1533, 1534, 1538, 1548, 1551, 1552, 1553, 1556, 1564, 1571, 1576, 1585, 1610, 1611, 1612, 1698, 1700, 1724, 1739, 1743, 1772, 1773, 1973, 1975, 1980, 1984, 2012, 2017, 2017, 2019, 2020, 2024, 2025, 2030, 2031, 2032, 2035 */
+ * Legacy lines: 631, 632, 633, 634, 638, 649, 651, 652, 654, 658, 659, 664, 666, 670, 673, 674, 675, 676, 678, 681, 681, 682, 685, 808, 809, 810, 811, 812, 813, 814, 815, 817, 830, 839, 840, 841, 845, 847, 863, 867, 867, 868, 869, 870, 871, 872, 873, 874, 877, 904, 916, 917, 920, 921, 942, 943, 944, 945, 1001, 1003, 1011, 1023, 1026, 1029, 1030, 1048, 1063, 1064, 1067, 1070, 1076, 1081, 1104, 1116, 1117, 1118, 1119, 1124, 1129, 1152, 1176, 1183, 1226, 1261, 1263, 1264, 1265, 1266, 1267, 1268, 1269, 1271, 1272, 1281, 1283, 1284, 1285, 1289, 1299, 1305, 1352, 1362, 1521, 1524, 1526, 1527, 1533, 1534, 1538, 1551, 1552, 1553, 1556, 1564, 1571, 1576, 1585, 1610, 1611, 1612, 1698, 1700, 1724, 1739, 1743, 1772, 1773, 1973, 1975, 1980, 1984, 2012, 2017, 2017, 2019, 2020, 2024, 2025, 2030, 2031, 2032, 2035 */
 import { rng } from './core/rng';
 import { $, badge, esc } from './core/dom';
 import { R, ordinal, ovs, pick, pl, sn } from './core/util';
@@ -19,13 +19,14 @@ import { FIELDS, curField, fhLock, fieldOK, inPP } from './engine/fields';
 import { LENS, LINES, SPEEDS, ballOdds, deliver, dlDef, dlMenu, fixedLen, lenMenu, selOdds, tyName } from './engine/deliveries';
 import { DF, DIFF, aiBowler, aiDelivery, aiShot } from './engine/ai';
 import { aiBest, bestXI, fitOf, roleL, specOf, valOf } from './engine/selection';
-import { formOf, recForm, tourOf } from './engine/form';
+import { formOf, tourOf } from './engine/form';
 import { hlr, unhl } from './commentary/highlight';
 import { pron } from './commentary/pron';
-import { buildUp, liveLine, resultCall } from './commentary/calls';
+import { buildUp, liveLine, resLabel, resultCall } from './commentary/calls';
 import { addC, advance, cfCls, cfLab, cur, decideFO, declare, eligible, maxOvers, mkMatch, rhLab, scoreStr, setBowler, startInn, surv, totals } from './engine/match';
 import { autoBall, bowlBall, resolve, simToEnd } from './engine/resolve';
 import { afterMatch } from './engine/records';
+import { fxMatch, newTour, nextFx, nrr, recordFx, simFx, standings } from './engine/tournament';
 
 /* ================= SOUND ================= */
 let AC=null;
@@ -87,46 +88,6 @@ function tick(){cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(p=>p.l--
  for(const p of parts){p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()}
  raf=parts.length?requestAnimationFrame(tick):0;if(!raf)cx.clearRect(0,0,cv.width,cv.height)}
 
-/* ================= TOURNAMENTS ================= */
-function rr(ids){const a=ids.slice();if(a.length%2)a.push(null);const n=a.length,rounds=[];
- for(let r=0;r<n-1;r++){const p=[];for(let i=0;i<n/2;i++){const x=a[i],y=a[n-1-i];if(x&&y)p.push(r%2?[y,x]:[x,y])}rounds.push(p);a.splice(1,0,a.pop())}return rounds}
-function newTour(c,o){const T={cid:c.id,pool:c.pool,human:{},ov:o.ov,test:!!o.test,xk:o.test?'test':(c.xi||'t20'),fx:[],stage:'group',tab:{},groups:[],champ:null,kind:c.kind};
- o.mine.forEach((id,i)=>{if(id)T.human[id]=i+1});
- if(c.kind==='series'){T.ids=o.pair;T.stage='series';for(let i=0;i<o.len;i++)T.fx.push({a:o.pair[i%2],b:o.pair[(i+1)%2],st:o.len===1?(c.id==='wtc'?'Final':'One-off match'):`${ordinal(i+1)} ${T.test?'Test':'match'}`});return T}
- const ids=c.teams||POOLS[c.pool].teams.map(t=>t[0]);T.ids=ids;const g=c.groups;
- for(let k=0;k<g;k++)T.groups.push([]);
- ids.forEach((id,i)=>{const p=i%(2*g);T.groups[p<g?p:2*g-1-p].push(id);T.tab[id]={p:0,w:0,l:0,t:0,d:0,pts:0,rf:0,bf:0,ra:0,bb:0}});
- const rs=T.groups.map(gr=>rr(gr)),mx=Math.max(...rs.map(r=>r.length));
- for(let r=0;r<mx;r++)rs.forEach((gr,k)=>(gr[r]||[]).forEach(([a,b])=>T.fx.push({a,b,st:g>1?`Group ${'ABCD'[k]}`:'League',g:k})));
- T.adv=c.adv;return T}
-const nrr=x=>x.bf&&x.bb?((x.rf/x.bf-x.ra/x.bb)*6):0;
-function standings(T,k){return T.groups[k].slice().sort((a,b)=>T.tab[b].pts-T.tab[a].pts||nrr(T.tab[b])-nrr(T.tab[a]))}
-function nextFx(T){return T.fx.find(f=>!f.res)}
-function recordFx(T,f,m){recForm(T,m);const w=m.res.w;f.res={w:w==null?null:m.t[w].id,txt:m.res.txt,sa:`${m.t[0].s} ${scoreStr(m,0)}`,sb:`${m.t[1].s} ${scoreStr(m,1)}`,potm:m.res.potm};
- if(T.stage==='group'){const ins=m.inns.filter(x=>!x.sup);
-  ins.forEach(I=>{const ta=T.tab[m.t[I.bat].id],tb=T.tab[m.t[I.bowl].id],balls=I.wk>=10?I.ov*6:I.b;ta.rf+=I.runs;ta.bf+=balls;tb.ra+=I.runs;tb.bb+=balls});
-  [0,1].forEach(i=>{const x=T.tab[m.t[i].id];x.p++;if(w==null){x.d++;x.pts+=1}else if(w===i){x.w++;x.pts+=2}else x.l++})}
- progress(T)}
-function progress(T){if(nextFx(T))return;const c=COMPS.find(x=>x.id===T.cid);
- if(T.stage==='series'){const w={};T.fx.forEach(f=>{if(f.res.w)w[f.res.w]=(w[f.res.w]||0)+1});const [a,b]=T.ids,wa=w[a]||0,wb=w[b]||0;
-  T.stage='done';T.champ=wa>wb?a:wb>wa?b:null;T.sum=wa===wb?`Series drawn ${wa}-${wb}`:`${tname(T,T.champ)} win ${Math.max(wa,wb)}-${Math.min(wa,wb)}`;onChamp(T);return}
- if(T.stage==='group'){const q=T.groups.map((g,k)=>standings(T,k).slice(0,T.adv));let pairs;
-  if(T.groups.length===1){const s=q[0];pairs=T.adv>=4?[[s[0],s[3]],[s[1],s[2]]]:[[s[0],s[1]]]}
-  else if(T.groups.length===2)pairs=[[q[0][0],q[1][1]],[q[1][0],q[0][1]]];
-  else pairs=[[q[0][0],q[1][1]],[q[1][0],q[0][1]],[q[2][0],q[3][1]],[q[3][0],q[2][1]]];
-  T.stage='ko';addKO(T,pairs);return}
- if(T.stage==='ko'){const last=T.fx.filter(f=>f.ko===T.kr);const ws=last.map(f=>f.res.w||f.a);
-  if(ws.length===1){T.stage='done';T.champ=ws[0];T.sum=`${tname(T,ws[0])} are champions!`;onChamp(T);return}
-  const p=[];for(let i=0;i<ws.length;i+=2)p.push([ws[i],ws[i+1]]);addKO(T,p)}}
-function addKO(T,pairs){T.kr=(T.kr||0)+1;const lab=pairs.length===1?'Final':pairs.length===2?'Semi-final':'Quarter-final';pairs.forEach((p,i)=>T.fx.push({a:p[0],b:p[1],st:`${lab}${pairs.length>1?' '+(i+1):''}`,ko:T.kr}))}
-function onChamp(T){if(T.champ&&T.human[T.champ]){const c=COMPS.find(x=>x.id===T.cid);REC.trophies.unshift({c:c.name,t:tname(T,T.champ),d:new Date().toLocaleDateString()});REC.trophies=REC.trophies.slice(0,30);saveRec()}}
-const tname=(T,id)=>findTeam(T.pool,id)[1];
-function fxMatch(T,f){const ha=T.human[f.a]||0,hb=T.human[f.b]||0;
- const ts=[teamObj(T.pool,f.a,T.xk,ha),teamObj(T.pool,f.b,T.xk,hb)];
- ts.forEach(t=>{t.xi0=t.xi.map(p=>p.n);const sv=T.sel&&T.sel[t.id];if(sv){const sq=squadOf(t),xi=sv.map(n=>sq.find(p=>p.n===n)).filter(Boolean);if(xi.length===11)t.xi=xi;if(T.cap&&T.cap[t.id]&&t.xi.some(p=>p.n===T.cap[t.id]))setCap(t,T.cap[t.id])}});
- return mkMatch(ts[0],ts[1],{ov:T.test?null:T.ov,test:T.test,pro:SET.pro,diff:SET.diff,ko:!!f.ko,label:f.st,tour:true})}
-function simFx(T,f){const m=fxMatch(T,f);m.cond=randCond(m);const pS=S.T;S.T=T;try{aiBest(m)}finally{S.T=pS}m.t[0].h=0;m.t[1].h=0;m.toss=R(2);startInn(m,R(2),{ov:m.cfg.ov});simToEnd(m);recordFx(T,f,m)}
-
 /* ================= SCREENS ================= */
 const app=$('#app');
 let NAVH=[];
@@ -162,9 +123,6 @@ ${[0,1,2,3,4,5].map(i=>`<ellipse cx="300" cy="200" rx="${300-i*44}" ry="${(200-i
 const DL={1:'1 RUN',2:'2 RUNS',3:'3 RUNS',4:'FOUR',5:'DOT',6:'SIX'};
 const flab=t=>`<span class="${t.length>5?'sm':''}">${t.replace(' ','<br>')}</span>`;
 const DIE=()=>`<div class="tilt"><div class="die" id="die"><i class="core cx"></i><i class="core cy"></i><i class="core cz"></i>${[1,2,3,4,5,6].map(f=>`<div class="fc f${f}" data-f="${f}">${flab(DL[f])}</div>`).join('')}</div></div>`;
-function resLabel(oc){const k=oc.kind;if(k==='out'){const h=oc.how||'';return [/^run out/.test(h)?'RUN OUT':/^st /.test(h)?'STUMPED':/^lbw/.test(h)?'LBW':/^b |^c & b/.test(h)?(/^c/.test(h)?'CAUGHT':'BOWLED'):'CAUGHT','k-out']}
- if(k==='runs')return oc.runs===6?['SIX','k-six']:oc.runs===4?['FOUR','k-four']:[`${oc.runs} RUN${oc.runs>1?'S':''}`,''];
- return ({dot:['DOT',''],wd:['WIDE','k-ext'],nb:['NO BALL','k-ext'],lb:['LEG BYE','k-ext'],b:['BYE','k-ext'],drop:['DROPPED','k-out'],fh:['FREE HIT','k-six']})[k]||['DOT','']}
 function labelFace(f,t,cls,el){const d=el||$('#die');if(!d)return;d.querySelectorAll('.fc').forEach(e=>{const g=+e.dataset.f;if(g===f){e.className=`fc f${g} ${cls||''}`;e.innerHTML=flab(t);if(g===3||g===6)e.firstChild.style.transform='rotate(180deg)'}else if(e.className!==`fc f${g}`){e.className=`fc f${g}`;e.innerHTML=flab(DL[g])}})}
 
 function scrHome(){clearInterval(homeTimer);const hon=COMPS.filter(c=>c.holder);
@@ -659,11 +617,6 @@ function animHit(m,oc){const bl=$('#ballp');if(!bl||!oc)return;cancelAnimationFr
  if(k==='out'&&/†/.test(oc.how||'')){tx=296;ty=200}if(k==='out'&&/^b |^lbw/.test(oc.how||'')){tx=322;ty=200}
  const t0=performance.now(),D=r>=4?900:650,sx=332,sy=200,H=r===6?60:k==='out'&&/^c /.test(oc.how||'')?40:8;
  const step=t=>{const u=Math.min(1,(t-t0)/D),e=1-(1-u)**2;bl.setAttribute('cx',sx+(tx-sx)*e);bl.setAttribute('cy',sy+(ty-sy)*e-Math.sin(u*Math.PI)*H);if(u<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)}
-
-/* ---- ball tracking: pitch map, wagon wheel, over summary, DRS replay ---- */
-function wagonOf(oc){const k=oc.kind;if(!(k==='runs'||k==='drop'||(k==='out'&&/^c /.test(oc.how||'')&&!/†|c & b/.test(oc.how))))return null;
- const line=(oc.ball&&oc.ball.sel.line)||'off',side=line==='leg'?-1:line==='stumps'?(rng()<.5?-1:1)*.5:1;let a=side*(oc.shot==='def'?40+R(110):20+R(90));
- const r=oc.runs;let d=k==='out'?.85:r>=6?1.08:r===4?.98:.42+r*.12;if(oc.shot==='def'&&r<4)d*=.75;return {a,d}}
 const wxy=(w,cx,cy,rx,ry)=>[cx+Math.cos(w.a*Math.PI/180)*rx*w.d,cy+Math.sin(w.a*Math.PI/180)*ry*w.d];
 const rcol=e=>e.w?'#ff5a6e':e.r===6?'#f3c64d':e.r===4?'#58a9ea':e.k==='wd'||e.k==='nb'?'#b3a6f0':e.r>0?'#f5f2e9':'#8aa595';
 function drawTrack(m){const g=$('#trk');if(!g)return;const I=cur(m),L=(I.ol&&I.ol.length?I.ol:(I.lastOl?I.lastOl.balls:[]))||[];
@@ -848,4 +801,4 @@ function say(x){if(!SET.voice||!x)return;const t=spoken(x).slice(0,280),hot=/SIX
  bsay(t,hot)}
 function hush(){try{TTS&&TTS.stop()}catch(e){}try{window.speechSynthesis&&window.speechSynthesis.cancel()}catch(e){}}
 
-export { AC, ac, tone, noise, SFX, BG, TR, E8, C5, TUNE, TLEN, tNote, tDrum, tTick, bgStart, bgStop, FAN, fanfare, crowdReact, cv, cx, parts, raf, burst, tick, rr, newTour, nrr, standings, nextFx, recordFx, progress, addKO, onChamp, tname, fxMatch, simFx, app, NAVH, setBack, goBack, go, render, STADIUM, HSTAD, DL, flab, DIE, resLabel, labelFace, scrHome, oldShow, homeTimer, RM, TI, TGI, tgl, bindTgl, ROT, spinN, faceT, scrQuick, tossFlow, pname, startMatch, busy, scrMatch, CI, CS, cb, upd, day, needBowlerThen, roll, bowlNow, autoDeliver, spaceAct, drsPrompt, fx, autoTask, autoOver, simInn, innBreak, brk2, showResult, showCard, ov, closeOv, openConfirmLeave, scrComps, scrTSetup, scrHub, scrRecords, scrHow, today, SITE, SMP, SMPws, LC, lcGet, lcSet, ask, canStats, CTRY, omWeather, siteStats, safeUrl, srcLinks, liveWeather, liveStats, applyStats, condFlow, scrPlayers, playerCard, FP, FSET, fieldSpots, drawField, anim, animBall, animHit, wagonOf, wxy, rcol, drawTrack, pitchMapSVG, wagonSVG, wagonSVGflat, overSummary, drsReplay, celQ, celOn, celebrate, nextCel, momentKind, momentSVG, rollDie, sayWait, dieTumble, KLAB, showMoment, avatar, perfLines, tourLine, squadFlow, preMatch, TTS, BV, bvLoad, bsay, isHot, spoken, say, hush };
+export { AC, ac, tone, noise, SFX, BG, TR, E8, C5, TUNE, TLEN, tNote, tDrum, tTick, bgStart, bgStop, FAN, fanfare, crowdReact, cv, cx, parts, raf, burst, tick, app, NAVH, setBack, goBack, go, render, STADIUM, HSTAD, DL, flab, DIE, labelFace, scrHome, oldShow, homeTimer, RM, TI, TGI, tgl, bindTgl, ROT, spinN, faceT, scrQuick, tossFlow, pname, startMatch, busy, scrMatch, CI, CS, cb, upd, day, needBowlerThen, roll, bowlNow, autoDeliver, spaceAct, drsPrompt, fx, autoTask, autoOver, simInn, innBreak, brk2, showResult, showCard, ov, closeOv, openConfirmLeave, scrComps, scrTSetup, scrHub, scrRecords, scrHow, today, SITE, SMP, SMPws, LC, lcGet, lcSet, ask, canStats, CTRY, omWeather, siteStats, safeUrl, srcLinks, liveWeather, liveStats, applyStats, condFlow, scrPlayers, playerCard, FP, FSET, fieldSpots, drawField, anim, animBall, animHit, wxy, rcol, drawTrack, pitchMapSVG, wagonSVG, wagonSVGflat, overSummary, drsReplay, celQ, celOn, celebrate, nextCel, momentKind, momentSVG, rollDie, sayWait, dieTumble, KLAB, showMoment, avatar, perfLines, tourLine, squadFlow, preMatch, TTS, BV, bvLoad, bsay, isHot, spoken, say, hush };

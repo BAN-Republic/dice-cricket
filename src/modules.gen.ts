@@ -23,6 +23,7 @@ import './engine/match';
 import './engine/resolve';
 import './engine/milestones';
 import './engine/records';
+import './engine/tournament';
 import './_rest';
 import { render } from './_rest';
 

@@ -2,13 +2,16 @@
 // @ts-nocheck — untyped legacy code, copied verbatim; Phase 6.1 removes this and adds types.
 /* Extracted from legacy/index.html by scripts/split-legacy (Phase 2): statements copied verbatim;
  * only Math.random→rng, shared lets→st.*, and import/export lines were added.
- * Legacy lines: 1655, 1670, 1762, 1777, 1793, 1794, 1853, 1859 */
+ * Legacy lines: 842, 1655, 1670, 1762, 1777, 1793, 1794, 1853, 1859 */
 import { rng } from '../core/rng';
 import { pick, sn } from '../core/util';
 import { CALLV, FLV, LEADV } from '../data/text';
 import { btype } from '../engine/odds';
 import { cur } from '../engine/match';
-import { resLabel } from '../_rest';
+
+function resLabel(oc){const k=oc.kind;if(k==='out'){const h=oc.how||'';return [/^run out/.test(h)?'RUN OUT':/^st /.test(h)?'STUMPED':/^lbw/.test(h)?'LBW':/^b |^c & b/.test(h)?(/^c/.test(h)?'CAUGHT':'BOWLED'):'CAUGHT','k-out']}
+ if(k==='runs')return oc.runs===6?['SIX','k-six']:oc.runs===4?['FOUR','k-four']:[`${oc.runs} RUN${oc.runs>1?'S':''}`,''];
+ return ({dot:['DOT',''],wd:['WIDE','k-ext'],nb:['NO BALL','k-ext'],lb:['LEG BYE','k-ext'],b:['BYE','k-ext'],drop:['DROPPED','k-out'],fh:['FREE HIT','k-six']})[k]||['DOT','']}
 
 /* ---- shot-appropriate commentary & pronunciation ---- */
 function bndText(r,b,shot,ty){const L=b?(b.ok?b.len:b.fail==='ft'?'ft':b.fail==='lh'?'short':'full'):'good',ln=b?b.sel.line:'off',sp=ty==='spin';
@@ -82,4 +85,4 @@ function liveLine(m,oc){const I=cur(m);if(I.cur==null)return oc.txt;const sb=I.b
  else if(oc.kind==='out'&&!m.t[I.bat].h)t+=`. ${b} is gone for ${sb.r}.`;
  return t}
 
-export { bndText, bowledText, resultCall, buildUp, pkNR, energize, intro, liveLine };
+export { resLabel, bndText, bowledText, resultCall, buildUp, pkNR, energize, intro, liveLine };

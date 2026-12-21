@@ -28,6 +28,7 @@ src/core/storage.ts
 src/data/
 src/engine/*
 !src/engine/types.ts
+!src/engine/index.ts
 src/commentary/
 src/audio/
 src/services/

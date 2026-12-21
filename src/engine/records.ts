@@ -4,7 +4,7 @@
  * only Math.random→rng, shared lets→st.*, and import/export lines were added.
  * Legacy lines: 1094, 1348 */
 import { REC, S, saveRec } from '../state';
-import { recordFx } from '../_rest';
+import { recordFx } from './tournament';
 
 function afterMatch(m){const hum=m.t.filter(t=>t.h);
  if(S.ctx==='tour'){const T=S.T,f=T.fx[S.fxi];if(f&&!f.res)recordFx(T,f,m)}
