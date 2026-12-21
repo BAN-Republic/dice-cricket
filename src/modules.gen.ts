@@ -24,6 +24,12 @@ import './engine/resolve';
 import './engine/milestones';
 import './engine/records';
 import './engine/tournament';
+import './audio/sfx';
+import './audio/band';
+import './audio/voice';
+import './ui/confetti';
+import './ui/overlay';
+import './ui/die';
 import './_rest';
 import { render } from './_rest';
 

@@ -7,7 +7,7 @@ export const REST = '_rest';
 
 export const MODULES: Record<string, string[]> = {
   // 2.2 core
-  'core/dom': ['$', 'esc', 'badge'],
+  'core/dom': ['$', 'esc', 'badge', 'RM'],
   'core/util': ['R', 'pick', 'ovs', 'pl', 'wpick', 'clamp', 'ordinal', 'sn'],
   'core/storage': ['store'],
   state: ['S', 'SET', 'saveSet', 'REC', 'saveRec'],
@@ -38,6 +38,13 @@ export const MODULES: Record<string, string[]> = {
   'engine/records': ['afterMatch', 'recPlayers'],
   // 2.9 tournaments
   'engine/tournament': ['rr', 'newTour', 'nrr', 'standings', 'nextFx', 'recordFx', 'progress', 'addKO', 'onChamp', 'tname', 'fxMatch', 'simFx'],
+  // 2.10 audio, confetti/celebrations, overlay, die
+  'audio/sfx': ['AC', 'ac', 'tone', 'noise', 'SFX', 'crowdReact'],
+  'audio/band': ['BG', 'TR', 'E8', 'TUNE', 'TLEN', 'tNote', 'tDrum', 'tTick', 'bgStart', 'bgStop', 'FAN', 'fanfare', '@678'],
+  'audio/voice': ['TTS', '@2017', 'BV', 'bvLoad', '@2024', 'bsay', 'isHot', 'spoken', 'say', 'hush', 'sayWait'],
+  'ui/confetti': ['cv', 'parts', 'burst', 'tick', 'celQ', 'celebrate', 'nextCel'],
+  'ui/overlay': ['ov', 'closeOv'],
+  'ui/die': ['DL', 'flab', 'DIE', 'labelFace', 'ROT', 'spinN', 'faceT', 'rollDie', 'dieTumble', 'KLAB'],
 };
 
 /** Legacy boot (window.claude.hot snapshot/ready + start) — replaced by render() in modules.gen.ts. */
