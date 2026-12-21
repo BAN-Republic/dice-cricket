@@ -9,7 +9,7 @@ import { PITCH, SZ, VEN, WXE } from '../../data/venues';
 import { defVenue, pitchKey } from '../../engine/odds';
 import { ov } from '../overlay';
 import { tossFlow } from './toss';
-import { SMP, canStats } from '../../services/live';
+import { checkHealth, statsAvailable as canStats } from '../../services/health';
 import { applyStats, liveStats } from '../../services/stats';
 import { srcLinks } from '../sources';
 import { liveWeather } from '../../services/weather';
@@ -46,7 +46,7 @@ function condFlow(next){const m=S.m;next=next||tossFlow;const hasH=m.t.some(t=>t
   return `<span class="muted">${esc(w.err||'Live weather isn\'t available right now.')} Using ${WXE[w.condition].l}.</span>`};
  const stLine=()=>{if(SET.pure)return `<span class="muted">Pure dice is on, so stats don't affect rolls.</span>`;if(busyS)return `<span class="muted">Looking up the latest career stats for both squads${m.cfg.test?'':' and the head-to-head record'}… this can take a minute.</span>`;
   if(m.live)return `<b>Latest stats loaded</b> for ${m.live.n} players (as of ${esc(m.live.asOf)})${m.h2h?` · head-to-head ${esc(m.t[0].s)} ${m.h2h.a}–${m.h2h.b} ${esc(m.t[1].s)} (for information only — it never affects a ball)`:''} <span class="muted" style="font-size:12px">${srcLinks(m.live.src)}</span>`;
-  return canStats()?`<span class="muted">${m.stErr?esc(m.stErr)+' ':''}Using built-in ratings.</span> <button class="btn" id="stb" style="min-height:36px;padding:6px 12px">Load latest stats</button>`:`<span class="muted">Using built-in ratings. To get live player stats on your own website, set up the stats helper (SETUP.md).</span>`};
+  return canStats()?`<span class="muted">${m.stErr?esc(m.stErr)+' ':''}Using built-in ratings.</span> <button class="btn" id="stb" style="min-height:36px;padding:6px 12px">Load latest stats</button>`:`<span class="muted">Using built-in ratings. Live player stats aren't available right now.</span>`};
  async function getW(){busyW=true;ac=ac||new AbortController();draw();
   try{const r=await liveWeather(c.v,ac.signal);c.wx=Object.assign({live:true},r)}catch(e){c.wx={condition:'sunny',err:e&&e.code==='rate_limited'?'Weather lookup is rate-limited right now.':'Couldn\'t get live weather.'}}
   busyW=false;if($('#cv'))draw()}
@@ -54,7 +54,7 @@ function condFlow(next){const m=S.m;next=next||tossFlow;const hasH=m.t.some(t=>t
   try{applyStats(m,await liveStats(m,ac.signal));m.stErr=null}catch(e){m.stErr=e&&e.code==='rate_limited'?'Stats lookup is rate-limited right now.':'Couldn\'t load live stats.'}
   busyS=false;if($('#cv'))draw()}
  draw();
- // SMP resolves asynchronously; give it a moment before deciding
- setTimeout(()=>{if(!$('#cv')&&!$('#cgo'))return;if(c.wxMode==='live'&&!c.wx.live)getW();if(canStats()&&!m.live&&!SET.pure)getS();else draw()},SMP?0:1500)}
+ // wait for the boot-time health check before deciding whether to fetch live stats
+ checkHealth().then(()=>{if(!$('#cv')&&!$('#cgo'))return;if(c.wxMode==='live'&&!c.wx.live)getW();if(canStats()&&!m.live&&!SET.pure)getS();else draw()})}
 
 export { condFlow };

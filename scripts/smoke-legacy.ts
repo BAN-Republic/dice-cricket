@@ -103,11 +103,24 @@ const snap = (p: Page) =>
       (document.querySelector('#md')?.innerHTML ?? '')
     );
   });
+/**
+ * Intentional differences from legacy, applied to the legacy snapshot before comparing
+ * (legacy text → new text). Add an entry in the same commit as the change.
+ */
+const KNOWN_CHANGES: [string, string][] = [
+  // 3.4: website wording for "no live stats" (legacy pointed at SETUP.md)
+  [
+    'Using built-in ratings. To get live player stats on your own website, set up the stats helper (SETUP.md).',
+    "Using built-in ratings. Live player stats aren't available right now.",
+  ],
+];
+const known = (html: string) => KNOWN_CHANGES.reduce((h, [a, b]) => h.split(a).join(b), html);
+
 let bad = 0;
 for (const s of STEPS) {
   await s.run(legacy.page);
   await s.run(fresh.page);
-  const [a, b] = [await snap(legacy.page), await snap(fresh.page)];
+  const [a, b] = [known(await snap(legacy.page)), await snap(fresh.page)];
   const same = a === b;
   if (!same) {
     bad++;
@@ -150,7 +163,7 @@ async function pilot(p: Page) {
 }
 async function both(name: string, fn: (p: Page) => Promise<unknown>) {
   const [ra, rb] = await Promise.all([fn(legacy.page), fn(fresh.page)]);
-  const [a, b] = [await snap(legacy.page), await snap(fresh.page)];
+  const [a, b] = [known(await snap(legacy.page)), await snap(fresh.page)];
   if (a !== b || String(ra) !== String(rb)) {
     bad++;
     let i = 0;
@@ -172,7 +185,8 @@ await both('quick-setup', async (p) => {
   await p.click('[data-id="IND"]');
   await p.click('[data-id="AUS"]');
   await p.click('#qs');
-  await p.waitForTimeout(800);
+  // legacy waits 1.5 s before the live lookups; the new build starts after /api/health
+  await p.waitForTimeout(2500);
   return 'IND v AUS';
 });
 let done = false;

@@ -11,7 +11,7 @@ import { findTeam, parseXI } from '../../engine/teams';
 import { btype } from '../../engine/odds';
 import { closeOv, ov } from '../overlay';
 import { app } from '../router';
-import { canStats } from '../../services/live';
+import { statsAvailable as canStats } from '../../services/health';
 import { cachedPlayer, loadPlayer } from '../../services/player';
 import { srcLinks } from '../sources';
 
@@ -32,7 +32,7 @@ function playerCard(p,team){const r=(REC.pl||{})[p.n];let busy=false,err='';
    ${d.formats.map(f=>`<tr><td><b>${n(f.format)}</b></td><td class="num">${n(f.matches)}</td><td class="num">${n(f.runs)}</td><td class="num">${n(f.batAvg)}</td><td class="num">${n(f.strikeRate)}</td><td class="num">${n(f.highest)}</td><td class="num">${n(f.hundreds)}/${n(f.fifties)}</td><td class="num">${n(f.wickets)}</td><td class="num">${n(f.bowlAvg)}</td><td class="num">${n(f.economy)}</td><td class="num">${n(f.bestBowling)}</td></tr>`).join('')}</tbody></table></div>
    ${Array.isArray(d.notable)&&d.notable.length?`<ul style="font-size:14px;margin:8px 0">${d.notable.slice(0,4).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
    <p class="muted" style="font-size:12px">As of ${esc(d.asOf||'today')} · ${srcLinks(d.sources)}</p>`}
-  return canStats()?`${err?`<p class="muted">${esc(err)}</p>`:''}<button class="btn" id="pcl">Load latest real record</button>`:`<p class="muted">Real career records are looked up live with Claude's web search, which isn't available in this view.</p>`};
+  return canStats()?`${err?`<p class="muted">${esc(err)}</p>`:''}<button class="btn" id="pcl">Load latest real record</button>`:`<p class="muted">Live career records aren't available right now.</p>`};
  const draw=()=>{ov(`<h2>${esc(p.n)}</h2><p class="muted" style="margin-top:2px">${esc(team)} · ${p.r==='P'?'Bowler':p.r==='A'?'All-rounder':p.r==='W'?'Wicketkeeper-batter':'Batter'}${btype(p)!=='none'?' · '+btype(p):''}</p>
   <div style="display:flex;gap:16px;flex-wrap:wrap;margin:10px 0"><div>Batting <b>${p.bat}</b><div class="bar" style="width:140px"><i style="width:${p.bat}%"></i></div></div><div>Bowling <b>${p.bowl}</b><div class="bar" style="width:140px"><i style="width:${p.bowl}%"></i></div></div></div>
   ${(()=>{const sp=SPEC[p.n]||[],v=[...(WRIST.has(p.n)?['Googly']:[]),...sp.map(x=>x[1])];return v.length?`<p style="margin:4px 0"><b style="color:var(--gold)">Signature deliveries:</b> ${esc(v.join(', '))}</p>`:''})()}<h3 style="font-size:26px;margin-top:14px">In this game</h3>${r?`<div class="scroll"><table><thead><tr><th class="num">M</th><th class="num">Inns</th><th class="num">Runs</th><th class="num">Avg</th><th class="num">SR</th><th class="num">HS</th><th class="num">100/50</th><th class="num">4s/6s</th><th class="num">Wkts</th><th class="num">Econ</th><th class="num">Best</th></tr></thead><tbody><tr><td class="num">${r.m}</td><td class="num">${r.i}</td><td class="num">${r.r}</td><td class="num">${r.i-r.no?(r.r/(r.i-r.no)).toFixed(1):'–'}</td><td class="num">${r.b?(r.r*100/r.b).toFixed(1):'–'}</td><td class="num">${r.hs}${r.hsno?'*':''}</td><td class="num">${r.h100}/${r.h50}</td><td class="num">${r.f}/${r.s}</td><td class="num">${r.w}</td><td class="num">${r.bb?(r.rc*6/r.bb).toFixed(2):'–'}</td><td class="num">${r.best?r.best.w+'/'+r.best.r:'–'}</td></tr></tbody></table></div>`:'<p class="muted">No matches played yet.</p>'}

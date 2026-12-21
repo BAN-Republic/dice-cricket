@@ -30,6 +30,5 @@ src/engine/*
 !src/engine/index.ts
 src/commentary/
 src/audio/
-src/services/live.ts
 src/ui/*
 !src/ui/sources.ts

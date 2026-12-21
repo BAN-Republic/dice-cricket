@@ -5,7 +5,8 @@
  * 2. Every game module, in the order the Phase 2 splitter verified: modules with
  *    load-time side effects (event listeners, canvas lookup, voice setup) and
  *    load-time reads (e.g. COMPS reading TESTN) must keep this order.
- * 3. render() — what legacy start() did outside the Claude runtime.
+ * 3. Start the /api/health check (non-blocking), then render() — what legacy start()
+ *    did outside the Claude runtime.
  */
 import './styles/01-base.css';
 import './styles/02-header.css';
@@ -53,7 +54,6 @@ import './ui/toggles';
 import './ui/screens/home';
 import './ui/screens/quick';
 import './ui/screens/toss';
-import './services/live';
 import './ui/screens/conditions';
 import './ui/screens/squad';
 import './ui/screens/match';
@@ -64,5 +64,8 @@ import './ui/screens/records';
 import './ui/screens/players';
 import './ui/screens/how';
 import { render } from './ui/router';
+import { checkHealth } from './services/health';
 
+// Ask once whether live stats are available; the game never waits on the answer.
+void checkHealth();
 render();
