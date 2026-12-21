@@ -32,6 +32,8 @@ const click = (sel: string) => async (p: Page) => {
 };
 export const STEPS: Step[] = [
   { name: 'home', run: async () => {} },
+  { name: 'settings', run: click('#setb') },
+  { name: 'settings-done', run: click('#setok') },
   { name: 'quick', run: click('[data-go="quick"]') },
   { name: 'comps', run: click('[data-go="comps"]') },
   { name: 'players', run: click('[data-go="players"]') },

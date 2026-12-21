@@ -1,6 +1,7 @@
 /**
  * Is the live-stats backend available? Asked once (GET /api/health → {stats: boolean})
- * at boot and remembered for the session. Replaces legacy canStats()/SITE.statsUrl.
+ * at boot and remembered for the session. Replaces the legacy canStats() check and the
+ * pasted-in stats-helper URL.
  *
  * Never throws: no backend, a static host, a timeout or `stats: false` all mean
  * "use the built-in ratings", and the game works fully either way.
