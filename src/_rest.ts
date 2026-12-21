@@ -2,18 +2,21 @@
 // @ts-nocheck — untyped legacy code, copied verbatim; Phase 6.1 removes this and adds types.
 /* Extracted from legacy/index.html by scripts/split-legacy (Phase 2): statements copied verbatim;
  * only Math.random→rng, shared lets→st.*, and import/export lines were added.
- * Legacy lines: 631, 632, 633, 634, 638, 649, 651, 652, 654, 658, 659, 664, 666, 670, 673, 674, 675, 676, 678, 681, 681, 682, 685, 690, 691, 692, 695, 698, 701, 702, 703, 706, 707, 708, 709, 710, 717, 718, 720, 722, 749, 751, 757, 760, 767, 769, 778, 779, 780, 781, 786, 797, 798, 799, 800, 804, 805, 808, 809, 810, 811, 812, 813, 814, 815, 817, 830, 839, 840, 841, 842, 845, 847, 863, 867, 867, 868, 869, 870, 871, 872, 873, 874, 877, 904, 916, 917, 920, 921, 942, 943, 944, 945, 1001, 1003, 1011, 1023, 1026, 1029, 1030, 1048, 1063, 1064, 1067, 1070, 1076, 1081, 1094, 1104, 1116, 1117, 1118, 1119, 1124, 1129, 1152, 1176, 1183, 1207, 1226, 1227, 1228, 1229, 1230, 1231, 1232, 1250, 1251, 1261, 1263, 1264, 1265, 1266, 1267, 1268, 1269, 1271, 1272, 1281, 1283, 1284, 1285, 1289, 1299, 1305, 1348, 1352, 1362, 1383, 1384, 1388, 1389, 1390, 1391, 1392, 1393, 1398, 1399, 1400, 1405, 1406, 1412, 1424, 1442, 1444, 1449, 1451, 1452, 1454, 1460, 1464, 1469, 1474, 1475, 1476, 1477, 1478, 1480, 1493, 1494, 1495, 1500, 1501, 1510, 1514, 1515, 1521, 1524, 1526, 1527, 1533, 1534, 1538, 1548, 1551, 1552, 1553, 1556, 1564, 1571, 1576, 1585, 1600, 1610, 1611, 1612, 1620, 1625, 1626, 1627, 1629, 1631, 1633, 1638, 1646, 1651, 1655, 1670, 1680, 1698, 1700, 1724, 1739, 1743, 1762, 1772, 1773, 1777, 1793, 1794, 1805, 1810, 1811, 1814, 1853, 1859, 1864, 1903, 1920, 1927, 1928, 1937, 1938, 1940, 1941, 1947, 1948, 1949, 1951, 1952, 1973, 1975, 1980, 1984, 2012, 2017, 2017, 2019, 2020, 2024, 2025, 2030, 2031, 2032, 2035 */
+ * Legacy lines: 631, 632, 633, 634, 638, 649, 651, 652, 654, 658, 659, 664, 666, 670, 673, 674, 675, 676, 678, 681, 681, 682, 685, 690, 691, 692, 695, 698, 701, 702, 703, 706, 707, 708, 709, 710, 717, 718, 720, 722, 749, 751, 757, 760, 767, 769, 778, 779, 780, 781, 786, 797, 798, 799, 800, 804, 805, 808, 809, 810, 811, 812, 813, 814, 815, 817, 830, 839, 840, 841, 842, 845, 847, 863, 867, 867, 868, 869, 870, 871, 872, 873, 874, 877, 904, 916, 917, 920, 921, 942, 943, 944, 945, 1001, 1003, 1011, 1023, 1026, 1029, 1030, 1048, 1063, 1064, 1067, 1070, 1076, 1081, 1094, 1104, 1116, 1117, 1118, 1119, 1124, 1129, 1152, 1176, 1183, 1226, 1261, 1263, 1264, 1265, 1266, 1267, 1268, 1269, 1271, 1272, 1281, 1283, 1284, 1285, 1289, 1299, 1305, 1348, 1352, 1362, 1392, 1393, 1500, 1501, 1510, 1514, 1515, 1521, 1524, 1526, 1527, 1533, 1534, 1538, 1548, 1551, 1552, 1553, 1556, 1564, 1571, 1576, 1585, 1600, 1610, 1611, 1612, 1620, 1625, 1626, 1627, 1629, 1631, 1633, 1638, 1646, 1651, 1655, 1670, 1680, 1698, 1700, 1724, 1739, 1743, 1762, 1772, 1773, 1777, 1793, 1794, 1805, 1810, 1811, 1814, 1853, 1859, 1864, 1903, 1920, 1927, 1928, 1937, 1938, 1940, 1941, 1948, 1949, 1951, 1952, 1973, 1975, 1980, 1984, 2012, 2017, 2017, 2019, 2020, 2024, 2025, 2030, 2031, 2032, 2035 */
 import { rng } from './core/rng';
 import { $, badge, esc } from './core/dom';
-import { R, clamp, ordinal, ovs, pick, pl, sn, wpick } from './core/util';
+import { R, ordinal, ovs, pick, pl, sn, wpick } from './core/util';
 import { store } from './core/storage';
 import { REC, S, SET, saveRec, saveSet } from './state';
 import { POOLS } from './data/pools';
 import { COMPS, FMTS, FOLLOW_ON, TEST_OVERS } from './data/comps';
-import { HOME, PITCH, SZ, VEN, WXE } from './data/venues';
-import { EXPRESS, POWER, SPEC, SPIN, WRIST } from './data/bowling';
+import { PITCH, SZ, VEN, WXE } from './data/venues';
+import { POWER, SPEC, WRIST } from './data/bowling';
 import { CALLV, CH4, CH6, FLV, LEADV, MOM, OUTL, POS, PRON } from './data/text';
 import { findTeam, parseXI, setCap, squadOf, teamObj } from './engine/teams';
+import { SHOTS, btype, condMods, defVenue, faceW, fmtKey, odds, outP, pitchKey, randCond, rateFrom, shotOdds } from './engine/odds';
+import { FIELDS, curField, fhLock, fieldOK, fq, inPP } from './engine/fields';
+import { LENS, LINES, SPEEDS, ballEff, ballOdds, deliver, dlDef, dlMenu, effApply, fixedLen, lenMenu, selOdds, tyName } from './engine/deliveries';
 
 /* ================= SOUND ================= */
 let AC=null;
@@ -580,36 +583,7 @@ function scrHow(){app.innerHTML=`<h2 class="sec" style="margin-top:8px">How to p
  <li><b>Space</b> rolls. <b>Auto over</b> plays out the over; <b>Sim innings</b> finishes the innings instantly.</li></ul>
  <p class="muted" style="font-size:13px;margin-bottom:0">Squads reflect the most recent selections and franchise seasons up to December 2026; built-in ratings are game ratings, replaced by live career stats when they load. Live weather, stats and player records are looked up with Claude's web search and can be imperfect.</p></div>
  <p><button class="btn red" id="hq">Start a quick match</button></p>`;$('#hq').onclick=()=>go('quick')}
-const btype=p=>p.ty||(SPIN.has(p.n)?'spin':(p.r==='P'||p.r==='A')?'pace':'none');
 const today=()=>new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
-function homeCode(t){return HOME[t.pool]||HOME[t.id]||t.id}
-function defVenue(m){const h=homeCode(m.t[0]),list=VEN.map((v,i)=>i).filter(i=>VEN[i][5]===h);return list.length?pick(list):R(VEN.length)}
-function pitchKey(c){return c.pitch==='nat'?VEN[c.v][4]:c.pitch}
-function randCond(m){const v=defVenue(m);return {v,pitch:'nat',dn:rng()<.4?'night':'day',wx:{condition:pick(['sunny','sunny','cloudy','overcast','humid','clear'])}}}
-function fmtKey(m){return m.cfg.test?'test':(m.t[0].pool==='intl'&&S.T&&S.T.xk==='odi'&&S.ctx==='tour')?'odi':'t20'}
-function odds(m){const I=cur(m),T=m.t[I.bat],B=m.t[I.bowl],sb=I.bats[I.st],p=T.xi[sb.i],bp=B.xi[I.cur!=null?I.cur:(I.prev!=null?I.prev:0)],c=m.cond||{v:0,pitch:'bal',dn:'day',wx:{condition:'sunny'}};
- const test=m.cfg.test,ty=btype(bp),P=PITCH[pitchKey(c)]||PITCH.bal,W=WXE[(c.wx&&c.wx.condition)||'sunny']||WXE.sunny;
- const parts=[],add=(l,v)=>{if(Math.abs(v)>=.004)parts.push([l,v])},k=m.inns.filter(x=>!x.sup).length;
- add(`Ratings: ${sn(p.n)} bats ${p.bat}${p.st?' (live stats)':''}, ${sn(bp.n)} bowls ${bp.bowl}${bp.st?' (live stats)':''}`,(p.bat-bp.bowl)/100);
- add(`Pitch: ${P.l} vs ${ty==='none'?'part-timer':ty}`,P.bat-(ty==='pace'?P.pace:ty==='spin'?P.spin:0));
- add(`Weather: ${W.l} vs ${ty==='none'?'part-timer':ty}`,W.bat-(ty==='pace'?W.pace:ty==='spin'?W.spin:0));
- if(c.dn==='night'){if(!test&&k===2)add('Dew under lights (chasing side)',ty==='spin'?.09:.03);if(test&&ty==='pace')add('Pink ball under lights',-.06)}
- if(test){if(ty==='spin')add(`Pitch wear, innings ${k}`,-.035*(k-1));if(sb.b<5)add('New batter at the crease',-.04)}
- const bwf=I.bw[I.cur!=null?I.cur:I.prev]||{},DD=DF(m),hl=(T.h&&!B.h)?DD.help:(B.h&&!T.h)?-DD.help:0,prs=DD.press?Math.min(.15,.025*(sb.ds||0)):0;
- add(`${sn(p.n)}'s confidence: ${cfLab(sb.cf??45)}`,((sb.cf??45)-50)/250*DD.cfk);add(`${sn(bp.n)}'s rhythm: ${rhLab(bwf.cf??50)}`,-((bwf.cf??50)-50)/300*DD.cfk);
- add(`Dot-ball pressure (${sb.ds||0} in a row)`,-prs);add(`${DD.l} difficulty assist for you`,hl);
- const edge=parts.reduce((a,x)=>a+x[1],0),base=test?.095:.15;
- const pOut=clamp(base*Math.exp(-edge*1.8),.035,.4);
- const sz=VEN[c.v]?VEN[c.v][3]:'M',s6=sz==='S'?1.3:sz==='L'?.78:1,s4=sz==='S'?1.08:sz==='L'?.95:1;
- const sr=p.st&&p.st.bat&&p.st.bat.sr;let agg=0;if(sr)agg=test?(sr-55)/60:(sr-(fmtKey(m)==='odi'?90:135))/90;
- const bm=Math.exp(edge+agg*.6),wb=test?{1:.40,2:.24,3:.08,4:.22,6:.06}:{1:.24,2:.18,3:.06,4:.27,6:.25};
- const w={1:wb[1]/Math.sqrt(bm),2:wb[2],3:wb[3],4:wb[4]*Math.pow(bm,.8)*s4*W.bnd,6:wb[6]*Math.pow(bm,1.2)*s6*W.bnd},tot=w[1]+w[2]+w[3]+w[4]+w[6];
- const o={5:pOut};[1,2,3,4,6].forEach(x=>o[x]=w[x]/tot*(1-pOut));o.ty=ty;o.edge=edge;o.parts=parts;o.s4=s4;o.s6=s6;o.bnd=W.bnd;o.bat=p;o.bowl=bp;return o}
-function statFace(m){if(SET.pure)return 1+R(6);const o=odds(m);let r=rng(),a=0;for(const k of [1,2,3,4,5,6]){a+=o[k];if(r<a)return k}return 1}
-function rateFrom(p,st,fmt){const b=st.bat||{},w=st.bowl||{};
- if(b.avg!=null&&(b.inns||0)>=5){let r;if(fmt==='test')r=20+b.avg*1.4;else if(fmt==='odi')r=30+b.avg*1.05+((b.sr||85)-85)*.4;else r=28+b.avg+((b.sr||125)-125)*.4;p.bat=clamp(Math.round(r),12,99)}
- if((w.wkts||0)>=5&&w.avg!=null){let r;if(fmt==='test')r=100-(w.avg-20)*1.5;else if(fmt==='odi')r=96-((w.econ||5.5)-4.8)*14-(w.avg-25)*.5;else r=96-((w.econ||8)-6.5)*9-(w.avg-20)*.5;p.bowl=clamp(Math.round(r),20,99)}
- if(st.type==='pace'||st.type==='spin')p.ty=st.type;p.st=st}
 
 /* ---- live data via Claude + web search ---- */
 /* ================= WEBSITE SETTINGS =================
@@ -736,107 +710,12 @@ function playerCard(p,team){const r=(REC.pl||{})[p.n],key='pc2:'+p.n;let busy=fa
    if(!d||!Array.isArray(d.formats))throw {code:'bad'};lcSet(key,d)}catch(e){err=e&&e.code==='rate_limited'?'Lookups are rate-limited right now; try again shortly.':'Couldn\'t load the record. Try again.'}
   busy=false;if($('#pcr'))draw()}
  draw()}
-
-/* ================= SHOTS, FIELDS & BALL OUTCOMES ================= */
-const SHOTS={def:{l:'Defensive',k:'D',w:{1:.30,2:.17,3:.04,4:.07,5:.39,6:.03}},att:{l:'Attacking',k:'A',w:{1:.20,2:.17,3:.06,4:.30,5:.18,6:.09}},loft:{l:'Lofted',k:'L',w:{1:.10,2:.10,3:.05,4:.20,5:.15,6:.40}}};
-const FIELDS={att:{l:'Attacking',d:'Slips, gully & close catchers; gaps in the ring',o13:1.6,o4:1.2,o6:.85,cut4:0,gap1:.2,dot1:0},
- bal:{l:'Balanced',d:'Standard ring with a couple of men out',o13:1,o4:1,o6:1,cut4:.1,gap1:.05,dot1:.1},
- def:{l:'Defensive',d:'Sweepers on the rope, singles given away',o13:.7,o4:.9,o6:1.25,cut4:.35,gap1:0,dot1:.3}};
-// fielding quality (game rating; higher = fewer drops and misfields)
-const FQ={AUS:88,SA:88,NZ:87,ENG:84,IND:84,AFG:79,SL:77,WI:76,PAK:75,BAN:75,IRE:78,ZIM:74,NED:78,SCO:77,USA:74,NEP:76,UAE:72,OMA:72,HK:70};
-const fq=T=>80;
- // every side fields to the same standard: no team bias
-function inPP(m){const I=cur(m);if(m.cfg.test)return false;const pp=I.sup?1:Math.max(1,Math.round(I.ov*.3));return Math.floor(I.b/6)<pp}
-function fieldOK(m,f){return f!=='def'||!inPP(m)}
 function aiField(m){const br=brainOf(m);if(br>=2)return smartField(m);if(br===0)return pick(['att','bal','bal','def']);return aiField1(m)}
 function aiField1(m){const I=cur(m),sb=I.bats[I.st];
  if(m.cfg.test)return sb.b<12||I.wk>=7?'att':rng()<.3?'att':'bal';
  if(inPP(m))return I.sup||rng()<.5?'att':'bal';
  const ph=I.b/(I.ov*6);if(I.tg){const need=(I.tg-I.runs)/Math.max(1,I.ov*6-I.b);if(need>1.8)return 'att';if(need>1)return 'def'}
  return ph>.7?'def':sb.b<6?'att':'bal'}
-function curField(m){const I=cur(m),B=m.t[I.bowl];let f;if(B.h)f=(m.fld&&m.fld[I.bowl])||'bal';else{const o=Math.floor(I.b/6)+':'+I.st;if(I.afo!==o){const nf=aiField(m);if(I.af&&nf!==I.af&&brainOf(m)>=2)addC(m,fieldMsg(m,nf),'x');I.af=nf;I.afo=o}f=I.af}if(!fieldOK(m,f))f='bal';if(fhLock(m))return I.fhF;return f}
-function fhLock(m){const I=cur(m);return !!(I&&I.fh&&I.fhF&&I.bats[I.st]&&I.bats[I.st].i===I.fhSt)}
-function faceW(m,shot){const o=odds(m),S0=SHOTS[shot].w;
- if(SET.pure){const w={};[1,2,3,4,5,6].forEach(k=>w[k]=1/6);return {w,o,k:1}}
- const e=o.edge+.06,w={1:S0[1],2:S0[2],3:S0[3],4:S0[4]*Math.exp(e*.9)*o.s4*o.bnd,5:S0[5]*Math.exp(-e*.8),6:S0[6]*Math.exp(e*1.1)*o.s6*o.bnd};
- if(m.cfg.test){w[5]*=2;w[6]*=.6}{const DD=DF(m);w[4]*=DD.bnd;w[6]*=DD.bnd;w[5]*=DD.dot}
- const t=w[1]+w[2]+w[3]+w[4]+w[5]+w[6];for(const k in w)w[k]/=t;return {w,o,k:DF(m).out*(m.cfg.test?.55:1)*Math.exp(-e*(m.cfg.test?1:1.2))}}
-function outP(face,k,F){return face<=3?clamp(.05*F.o13*k,.01,.2):face===4?clamp(.30*F.o4*k,.08,.6):face===6?clamp(.50*F.o6*k,.15,.85):0}
-function shotOdds(m,shot){const {w,k}=faceW(m,shot),F=FIELDS[curField(m)];let out=0,bnd=0,dot=w[5]*.84*(1-F.dot1);
- [1,2,3,4,6].forEach(f=>{const p=outP(f,k,F);out+=w[f]*p;if(f===4)bnd+=w[f]*(1-p)*(1-F.cut4);if(f===6)bnd+=w[f]*(1-p);if(f===1)bnd+=w[f]*(1-p)*F.gap1});
- return {out,bnd,dot}}
-/* ---- deliveries ---- */
-// e: per shot [boundary multiplier, wicket multiplier, dot multiplier]; f: what a badly executed one becomes
-const DLV={
- len:{l:'Good length',d:.1,e:{def:[1,1,1],att:[1,1,1],loft:[1,1,1]},f:'half'},
- yorker:{l:'Yorker',d:.45,e:{def:[.5,1.3,1.2],att:[.55,1.25,1.1],loft:[.6,1.5,1]},bias:'bl',f:'ft'},
- bounce:{l:'Bouncer',d:.3,e:{def:[.4,.8,1.5],att:[1.1,1.2,1],loft:[1.5,1.5,.8]},bias:'c',f:'wd'},
- slower:{l:'Slower ball',d:.35,e:{def:[.8,1,1.1],att:[.6,1.4,1.1],loft:[.7,1.6,1]},bias:'c',f:'half',read:1},
- out:{l:'Outswinger',d:.3,e:{def:[.9,1.2,1],att:[1.1,1.5,1],loft:[1,1.1,1]},bias:'cb',f:'half',swing:1},
- in:{l:'Inswinger',d:.3,e:{def:[.8,1.4,1],att:[.9,1.3,1],loft:[1.1,1,1]},bias:'bl',f:'half',swing:1},
- stock:{l:'Stock ball',d:.1,e:{def:[1,1,1],att:[1,1,1],loft:[1,1,1]},f:'ft',spin:1},
- flight:{l:'Flighted',d:.2,e:{def:[.9,1.1,1],att:[1.2,1.2,1],loft:[1.5,1.4,.9]},bias:'st',f:'ft',spin:1},
- quick:{l:'Quicker one',d:.2,e:{def:[.7,1.2,1.1],att:[.8,1.2,1],loft:[.9,1.1,1]},bias:'bl',f:'lh',spin:1},
- dart:{l:'Flat & tight',d:.1,e:{def:[.6,.7,1.3],att:[.7,.8,1.1],loft:[.8,.9,1]},f:'lh',spin:1},
- googly:{l:'Googly',d:.4,e:{def:[.8,1.4,1],att:[.8,1.6,1],loft:[.9,1.5,1]},bias:'bl',f:'lh',read:1,spin:1}};
-const FAIL={half:{l:'Half-volley',e:[1.9,.6,.6]},ft:{l:'Full toss',e:[2,.5,.5]},lh:{l:'Long hop',e:[1.9,.55,.6]},wd:{l:'Too high — wide',wd:1}};
-function dlDef(bp,k){if(k&&k.startsWith('sp:')){const s=(SPEC[bp.n]||[]).find(x=>x[0]===k.slice(3));if(s)return Object.assign({},DLV[s[2]],{l:s[1],boost:s[3],bonus:s[4],sp:1,base:s[2]});k=null}
- if(!k||!DLV[k])k=btype(bp)==='pace'?'len':'stock';return Object.assign({base:k},DLV[k])}
-function execP(m,bp,D){const c=m.cond&&m.cond.v!=null?m.cond:{v:0,pitch:'bal',wx:{condition:'sunny'}},wx=(c.wx&&c.wx.condition)||'sunny',pk=pitchKey(c),I=cur(m);
- let p=.74+(bp.bowl-75)/60-D.d*.5+(D.bonus||0)+(!m.t[I.bowl].h?DF(m).ae:0)+(((I.bw[I.cur]||{}).cf??50)-50)/600;
- if(D.swing&&/overcast|humid|cloudy/.test(wx))p+=.1;if(D.swing&&(inPP(m)||(m.cfg.test&&I.b<90)))p+=.06;
- if(D.spin&&(pk==='dust'||pk==='slow'))p+=.08;if(D.spin&&c.dn==='night'&&!m.cfg.test&&m.inns.filter(x=>!x.sup).length===2)p-=.1;
- if(D.base==='bounce'&&pk==='green')p+=.05;if(btype(bp)==='none')p-=.15;return clamp(p,.25,.97)}
-function dlEff(m,D,shot,bat){const e=D.e[shot].slice(),c=m.cond||{},wx=(c.wx&&c.wx.condition)||'sunny';if(D.boost)e[1]*=D.boost;
- if(D.swing&&/overcast|humid|cloudy/.test(wx))e[1]*=1.15;if(D.read&&bat){e[1]*=1-clamp((bat.bat-70)/150,0,.25);e[0]*=1+clamp((bat.bat-70)/200,0,.15)}return e}
-function effApply(w0,k0,e){const w=Object.assign({},w0);w[4]*=e[0];w[6]*=e[0];w[5]*=e[2];const t=w[1]+w[2]+w[3]+w[4]+w[5]+w[6];for(const x in w)w[x]/=t;return {w,k:k0*e[1]}}
-function distOf(r,F){let out=0,bnd=0;[1,2,3,4,6].forEach(f=>{const p=outP(f,r.k,F);out+=r.w[f]*p;if(f===4)bnd+=r.w[f]*(1-p)*(1-F.cut4);if(f===6)bnd+=r.w[f]*(1-p);if(f===1)bnd+=r.w[f]*(1-p)*F.gap1});return {out,bnd}}
-/* ================= THE DELIVERY: type, length, line, speed ================= */
-const LENS={
- yorker:{l:'Yorker',d:.45,e:{def:[.5,1.3,1.2],att:[.55,1.25,1.1],loft:[.6,1.5,1]},bias:'bl',f:'ft',x:335},
- full:{l:'Full',d:.08,e:{def:[1,1,1],att:[1.2,1.1,.9],loft:[1.25,1.1,1]},bias:'bl',f:'half',x:355},
- good:{l:'Good length',d:.04,e:{def:[1,1,1.05],att:[1,1,1],loft:[.95,1.05,1]},f:'half',x:385},
- short:{l:'Short',d:.1,e:{def:[.8,.9,1.2],att:[1.15,1,1],loft:[1.3,1.2,1]},bias:'c',f:'lh',x:420},
- bouncer:{l:'Bouncer',d:.3,e:{def:[.4,.8,1.5],att:[1.1,1.2,1],loft:[1.5,1.5,.8]},bias:'c',f:'wd',x:445}};
-const SLENS={
- full:{l:'Tossed up',d:.12,e:{def:[1,1.05,1],att:[1.2,1.15,1],loft:[1.4,1.3,.9]},bias:'st',f:'ft',x:355},
- good:{l:'Good length',d:.04,e:{def:[1,1,1.05],att:[1,1,1],loft:[.95,1.05,1]},f:'ft',x:380},
- short:{l:'Flat, back of a length',d:.1,e:{def:[.9,.9,1.1],att:[1.1,.9,1],loft:[1.1,1,1]},f:'lh',x:410}};
-const LINES={
- wide:{l:'Wide outside off',d:.06,e:{def:[.9,.75,1.35],att:[1.05,1.25,1],loft:[1,1.1,1]},bias:'cb',y:214,wd:.25},
- off:{l:'Off stump',d:.02,e:{def:[1,1.1,1],att:[1,1.15,1],loft:[1,1.05,1]},bias:'cb',y:207},
- stumps:{l:'At the stumps',d:.02,e:{def:[.9,1.1,1],att:[.95,1.1,1],loft:[1,1.15,1]},bias:'bl',y:200},
- leg:{l:'On the pads',d:.06,e:{def:[1.1,.9,1],att:[1.3,.9,1],loft:[1.2,1,1]},bias:'bl',y:192,wd:.3}};
-const SPEEDS={
- fast:{l:'Full pace',sl:'Quick and flat',d:.06,e:{def:[1,1.1,1],att:[1.08,1.12,1],loft:[1.1,1.15,1]},kmh:6,skmh:8},
- norm:{l:'Stock pace',sl:'Stock pace',d:0,e:{def:[1,1,1],att:[1,1,1],loft:[1,1,1]},kmh:0,skmh:0},
- slow:{l:'Pace off',sl:'Slow and loopy',d:-.04,e:{def:[1,1,1.05],att:[.9,1.05,1],loft:[.9,1.12,1]},kmh:-14,skmh:-8}};
-function dlMenu(bp){const ty=btype(bp),ks=ty==='pace'?['len','out','in','slower']:['stock','quick','dart'];if(ty!=='pace'&&WRIST.has(bp.n))ks.push('googly');(SPEC[bp.n]||[]).forEach(s=>ks.push('sp:'+s[0]));return ks}
-const tyName=(bp,k)=>{const D=dlDef(bp,k);return D.base==='len'&&!D.sp?'Seam up':D.l};
-function lenMenu(bp){return btype(bp)==='pace'?LENS:SLENS}
-function fixedLen(D){return D.base==='yorker'?'yorker':D.base==='bounce'?'bouncer':null}
-function mph(bp,spd,ty,D){const S0=SPEEDS[spd||'norm'];if(ty!=='pace')return Math.round(84+(bp.bowl-70)*.25+S0.skmh+(D.base==='quick'||D.base==='dart'?6:0)+R(4));
- let v=133+(bp.bowl-70)*.35+(EXPRESS.has(bp.n)?9:0)+S0.kmh+R(4);if(D.base==='slower')v-=22;return Math.round(v)}
-function deliver(m,sel){const I=cur(m),bp=m.t[I.bowl].xi[I.cur],ty=btype(bp),D=dlDef(bp,sel.dk),LM=lenMenu(bp);
- const len=fixedLen(D)||(LM[sel.len]?sel.len:'good'),L=ty==='pace'?(LENS[len]||LENS.good):(SLENS[len]||SLENS.good),line=LINES[sel.line]?sel.line:'off',Ln=LINES[line],spd=SPEEDS[sel.spd]?sel.spd:'norm',Sp=SPEEDS[spd];
- const b={sel:{dk:sel.dk,len,line,spd},type:D.base==='len'&&!D.sp?'Seam up':D.l,sp:!!D.sp,lenL:L.l,lineL:Ln.l,spdL:D.base==='slower'?'Pace off':ty==='pace'?Sp.l:Sp.sl,kmh:mph(bp,spd,ty,D),ok:true,bowler:bp.n,ty,px:L.x+R(9)-4,py:Ln.y+R(5)-2,len};
- if(len==='bouncer'||D.base==='bounce'){I.bc=(I.bc||0)+1;if(I.bc>(m.cfg.test?2:1)){b.nb=true;b.note='Second bouncer of the over: NO BALL'}}
- const c=m.cond||{},wx=(c.wx&&c.wx.condition)||'sunny';
- let p=execP(m,bp,Object.assign({},D,{d:Math.max(D.d,0)*.6+L.d+Ln.d+Sp.d}));
- if(D.swing&&/overcast|humid|cloudy/.test(wx))p+=0; // already in execP
- if(rng()>p){b.ok=false;const fk=(L.d>=D.d?L.f:D.f)||'half',Fl=FAIL[fk];b.fail=fk;b.failL=Fl.l;
-  if(Fl.wd||(Ln.wd&&rng()<Ln.wd*2)){b.wd=true;b.failL=Fl.wd?'Too high, wide':line==='leg'?'Down the leg side, wide':'Too wide, wide'}
-  if(fk==='ft'){b.px=332}else if(fk==='lh'){b.px=432}else if(fk==='half'){b.px=350}}
- // effects for each shot when it lands as planned
- b.eff={};['def','att','loft'].forEach(s=>{let e=[1,1,1];[D.e?D.e[s]:null,L.e[s],Ln.e[s],Sp.e[s]].forEach(x=>{if(x){e[0]*=x[0];e[1]*=x[1];e[2]*=x[2]}});if(D.boost)e[1]*=D.boost;if(D.swing&&/overcast|humid|cloudy/.test(wx))e[1]*=1.15;b.eff[s]=e});
- b.bias=D.bias||L.bias||Ln.bias||null;b.read=!!D.read;return b}
-function ballEff(m,b,shot,bat){if(!b.ok)return FAIL[b.fail].e||[1.9,.6,.6];const e=b.eff[shot].slice();if(b.read&&bat){e[1]*=1-clamp((bat.bat-70)/150,0,.25);e[0]*=1+clamp((bat.bat-70)/200,0,.15)}return e}
-function ballOdds(m,b,shot){if(b.wd||b.nb)return {out:0,bnd:0};const fw=faceW(m,shot);return distOf(effApply(fw.w,fw.k,ballEff(m,b,shot,fw.o.bat)),FIELDS[curField(m)])}
-function selOdds(m,sel){const I=cur(m),bp=m.t[I.bowl].xi[I.cur],D=dlDef(bp,sel.dk),ty=btype(bp),len=fixedLen(D)||sel.len,L=(ty==='pace'?LENS:SLENS)[len]||LENS.good,Ln=LINES[sel.line]||LINES.off,Sp=SPEEDS[sel.spd]||SPEEDS.norm;
- const p=execP(m,bp,Object.assign({},D,{d:Math.max(D.d,0)*.6+L.d+Ln.d+Sp.d})),sw=shotW(m),tot=sw.def+sw.att+sw.loft,F=FIELDS[curField(m)],fk=(L.d>=D.d?L.f:D.f)||'half';let out=0,bnd=0;
- ['def','att','loft'].forEach(s=>{const q=sw[s]/tot;if(!q)return;const fw=faceW(m,s);let e=[1,1,1];[D.e?D.e[s]:null,L.e[s],Ln.e[s],Sp.e[s]].forEach(x=>{if(x){e[0]*=x[0];e[1]*=x[1];e[2]*=x[2]}});if(D.boost)e[1]*=D.boost;
-  const a=distOf(effApply(fw.w,fw.k,e),F),bb=FAIL[fk].wd?{out:0,bnd:0}:distOf(effApply(fw.w,fw.k,FAIL[fk].e),F);out+=q*(p*a.out+(1-p)*bb.out);bnd+=q*(p*a.bnd+(1-p)*bb.bnd)});
- return {out,bnd,p}}
 function aiDelivery(m){const br=brainOf(m);if(br>=2)return smartDelivery(m);if(br===0){const I=cur(m),bp=m.t[I.bowl].xi[I.cur];return {dk:pick(dlMenu(bp)),len:pick(Object.keys(lenMenu(bp)).filter(k=>k!=='bouncer')),line:pick(Object.keys(LINES)),spd:pick(Object.keys(SPEEDS))}}return aiDelivery1(m)}
 function aiDelivery1(m){const I=cur(m),bp=m.t[I.bowl].xi[I.cur],test=m.cfg.test,ph=test?0:I.b/(I.ov*6),sb=I.bats[I.st],wx=((m.cond||{}).wx||{}).condition||'sunny',ty=btype(bp),w={};
  dlMenu(bp).forEach(k=>{const D=dlDef(bp,k);let x=(D.base==='len'||D.base==='stock')?3:1;if(D.sp)x=1.6;
@@ -1239,7 +1118,6 @@ function specOf(p){const ty=btype(p),sp=SPEC[p.n],st=p.st&&p.st.bat||{};
  if(p.r==='A')return (p.bat>=p.bowl?'Batting':'Bowling')+' all-rounder · '+(ty==='spin'?(WRIST.has(p.n)?'wrist spin':'finger spin'):'seam')+(sp?'':hit?' · big hitter':'');
  if(p.r==='W')return hit?'Attacking keeper-batter':'Keeper-batter';
  return hit?'Power hitter':p.bat>=89?'Run machine':p.bat>=84?'Top-order anchor':'Middle-order batter'}
-function condMods(m){const c=m.cond||{v:0,pitch:'bal',wx:{condition:'sunny'}},P=PITCH[pitchKey(c)]||PITCH.bal,W=WXE[(c.wx&&c.wx.condition)||'sunny']||WXE.sunny;return {P,W,pk:pitchKey(c)}}
 function fitOf(m,p){if(p.r!=='P'&&p.r!=='A')return 0;const {P,W}=condMods(m),ty=btype(p);return ty==='pace'?P.pace+W.pace:ty==='spin'?P.spin+W.spin:0}
 function valOf(m,p){const f=1+fitOf(m,p),fk=fmtKey(m);p={...p,bat:fmB(m,p),bowl:fmW(m,p)};
  if(p.r==='P')return Math.round(p.bowl*f+(p.bat-20)*.1);if(p.r==='A')return Math.round(Math.max(p.bat,p.bowl*f)+Math.min(p.bat,p.bowl*f)*(fk==='t20'?.22:.15));return p.bat}
@@ -1329,4 +1207,4 @@ function say(x){if(!SET.voice||!x)return;const t=spoken(x).slice(0,280),hot=/SIX
  bsay(t,hot)}
 function hush(){try{TTS&&TTS.stop()}catch(e){}try{window.speechSynthesis&&window.speechSynthesis.cancel()}catch(e){}}
 
-export { AC, ac, tone, noise, SFX, BG, TR, E8, C5, TUNE, TLEN, tNote, tDrum, tTick, bgStart, bgStop, FAN, fanfare, crowdReact, cv, cx, parts, raf, burst, tick, cur, mkMatch, newInn, pitchReport, startInn, addC, maxOvers, eligible, aiBowler, aiBowler1, setBowler, cfLab, rhLab, cfCls, surv, totals, aiDeclare, declare, advance, decideFO, finish, scoreStr, simToEnd, rr, newTour, nrr, standings, nextFx, recordFx, progress, addKO, onChamp, tname, fxMatch, aiBest, simFx, app, NAVH, setBack, goBack, go, render, STADIUM, HSTAD, DL, flab, DIE, resLabel, labelFace, scrHome, oldShow, homeTimer, RM, TI, TGI, tgl, bindTgl, ROT, spinN, faceT, scrQuick, tossFlow, pname, startMatch, busy, scrMatch, CI, CS, cb, upd, day, needBowlerThen, roll, bowlNow, autoDeliver, spaceAct, drsPrompt, fx, autoTask, autoOver, simInn, innBreak, brk2, showResult, afterMatch, showCard, ov, closeOv, openConfirmLeave, scrComps, scrTSetup, scrHub, scrRecords, scrHow, btype, today, homeCode, defVenue, pitchKey, randCond, fmtKey, odds, statFace, rateFrom, SITE, SMP, SMPws, LC, lcGet, lcSet, ask, canStats, CTRY, omWeather, siteStats, safeUrl, srcLinks, liveWeather, liveStats, applyStats, condFlow, recPlayers, scrPlayers, playerCard, SHOTS, FIELDS, FQ, fq, inPP, fieldOK, aiField, aiField1, curField, fhLock, faceW, outP, shotOdds, DLV, FAIL, dlDef, execP, dlEff, effApply, distOf, LENS, SLENS, LINES, SPEEDS, dlMenu, tyName, lenMenu, fixedLen, mph, deliver, ballEff, ballOdds, selOdds, aiDelivery, aiDelivery1, shotW, aiShot, aiShot1, FP, FSET, fieldSpots, drawField, anim, animBall, animHit, wagonOf, wxy, rcol, drawTrack, pitchMapSVG, wagonSVG, wagonSVGflat, overSummary, drsReplay, milestones, celQ, celOn, celebrate, nextCel, DIFF, DF, brainOf, lamWkt, evShot, smartShot, smartDelivery, smartBowler, smartField, fieldMsg, bndText, bowledText, pron, momentKind, momentSVG, rollDie, sayWait, dieTumble, resultCall, KLAB, showMoment, buildUp, pkNR, energize, hlText, hlr, unhl, resolve, intro, liveLine, bowlBall, autoBall, recForm, tourOf, formOf, formFor, fmB, fmW, roleL, specOf, condMods, fitOf, valOf, avgTop, bestXI, avatar, perfLines, tourLine, squadFlow, preMatch, TTS, BV, bvLoad, bsay, isHot, spoken, say, hush };
+export { AC, ac, tone, noise, SFX, BG, TR, E8, C5, TUNE, TLEN, tNote, tDrum, tTick, bgStart, bgStop, FAN, fanfare, crowdReact, cv, cx, parts, raf, burst, tick, cur, mkMatch, newInn, pitchReport, startInn, addC, maxOvers, eligible, aiBowler, aiBowler1, setBowler, cfLab, rhLab, cfCls, surv, totals, aiDeclare, declare, advance, decideFO, finish, scoreStr, simToEnd, rr, newTour, nrr, standings, nextFx, recordFx, progress, addKO, onChamp, tname, fxMatch, aiBest, simFx, app, NAVH, setBack, goBack, go, render, STADIUM, HSTAD, DL, flab, DIE, resLabel, labelFace, scrHome, oldShow, homeTimer, RM, TI, TGI, tgl, bindTgl, ROT, spinN, faceT, scrQuick, tossFlow, pname, startMatch, busy, scrMatch, CI, CS, cb, upd, day, needBowlerThen, roll, bowlNow, autoDeliver, spaceAct, drsPrompt, fx, autoTask, autoOver, simInn, innBreak, brk2, showResult, afterMatch, showCard, ov, closeOv, openConfirmLeave, scrComps, scrTSetup, scrHub, scrRecords, scrHow, today, SITE, SMP, SMPws, LC, lcGet, lcSet, ask, canStats, CTRY, omWeather, siteStats, safeUrl, srcLinks, liveWeather, liveStats, applyStats, condFlow, recPlayers, scrPlayers, playerCard, aiField, aiField1, aiDelivery, aiDelivery1, shotW, aiShot, aiShot1, FP, FSET, fieldSpots, drawField, anim, animBall, animHit, wagonOf, wxy, rcol, drawTrack, pitchMapSVG, wagonSVG, wagonSVGflat, overSummary, drsReplay, milestones, celQ, celOn, celebrate, nextCel, DIFF, DF, brainOf, lamWkt, evShot, smartShot, smartDelivery, smartBowler, smartField, fieldMsg, bndText, bowledText, pron, momentKind, momentSVG, rollDie, sayWait, dieTumble, resultCall, KLAB, showMoment, buildUp, pkNR, energize, hlText, hlr, unhl, resolve, intro, liveLine, bowlBall, autoBall, recForm, tourOf, formOf, formFor, fmB, fmW, roleL, specOf, fitOf, valOf, avgTop, bestXI, avatar, perfLines, tourLine, squadFlow, preMatch, TTS, BV, bvLoad, bsay, isHot, spoken, say, hush };

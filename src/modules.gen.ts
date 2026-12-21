@@ -10,6 +10,9 @@ import './data/venues';
 import './data/bowling';
 import './data/text';
 import './engine/teams';
+import './engine/odds';
+import './engine/fields';
+import './engine/deliveries';
 import './_rest';
 import { render } from './_rest';
 

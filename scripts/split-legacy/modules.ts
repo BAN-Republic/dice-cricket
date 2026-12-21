@@ -19,6 +19,10 @@ export const MODULES: Record<string, string[]> = {
   'data/text': ['CM', 'CH4', 'CH6', 'OUTL', 'MOM', 'CALLV', 'LEADV', 'FLV', 'PRON', 'POS'],
   // 2.4 teams (engine/types.ts is hand-written)
   'engine/teams': ['parseXI', 'findTeam', 'teamObj', 'squadOf', 'setCap'],
+  // 2.5 conditions + odds, fields, deliveries
+  'engine/odds': ['btype', 'homeCode', 'defVenue', 'pitchKey', 'randCond', 'fmtKey', 'condMods', 'odds', 'statFace', 'rateFrom', 'SHOTS', 'faceW', 'outP', 'shotOdds'],
+  'engine/fields': ['FIELDS', 'FQ', 'fq', 'inPP', 'fieldOK', 'curField', 'fhLock'],
+  'engine/deliveries': ['DLV', 'FAIL', 'dlDef', 'execP', 'dlEff', 'effApply', 'distOf', 'LENS', 'SLENS', 'LINES', 'SPEEDS', 'dlMenu', 'tyName', 'lenMenu', 'fixedLen', 'mph', 'deliver', 'ballEff', 'ballOdds', 'selOdds'],
 };
 
 /** Legacy boot (window.claude.hot snapshot/ready + start) — replaced by render() in modules.gen.ts. */
