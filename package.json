@@ -19,7 +19,8 @@
     "test:parity": "vitest run tests/parity",
     "test:e2e": "playwright test",
     "deploy": "npm run build && wrangler deploy",
-    "deploy:staging": "npm run build && wrangler deploy --env staging"
+    "deploy:staging": "npm run build && wrangler deploy --env staging",
+    "parity:record": "node tests/parity/record-legacy.ts"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261217.1",

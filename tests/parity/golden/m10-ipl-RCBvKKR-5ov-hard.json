@@ -1,0 +1,283 @@
+{
+ "id": "m10-ipl-RCBvKKR-5ov-hard",
+ "cond": {
+  "v": 2,
+  "pitch": "nat",
+  "dn": "day",
+  "wx": {
+   "condition": "clear"
+  }
+ },
+ "toss": 0,
+ "xi": [
+  [
+   "Phil Salt",
+   "Virat Kohli",
+   "Rajat Patidar*",
+   "Venkatesh Iyer",
+   "Jitesh Sharma",
+   "Tim David",
+   "Krunal Pandya",
+   "Bhuvneshwar Kumar",
+   "Josh Hazlewood",
+   "Rasikh Salam Dar",
+   "Suyash Sharma"
+  ],
+  [
+   "Tim Seifert",
+   "Sunil Narine",
+   "Finn Allen",
+   "Ajinkya Rahane*",
+   "Cameron Green",
+   "Rinku Singh",
+   "Rovman Powell",
+   "Ramandeep Singh",
+   "Varun Chakaravarthy",
+   "Harshit Rana",
+   "Matheesha Pathirana"
+  ]
+ ],
+ "inns": [
+  {
+   "bat": "RCB",
+   "runs": 54,
+   "wk": 2,
+   "b": 30,
+   "sup": false,
+   "dec": false,
+   "tg": null,
+   "ext": {
+    "wd": 3,
+    "nb": 0,
+    "lb": 1,
+    "b": 0
+   },
+   "bats": [
+    [
+     "Phil Salt",
+     6,
+     8,
+     "run out (Varun Chakaravarthy)"
+    ],
+    [
+     "Virat Kohli",
+     23,
+     11,
+     "lbw b Cameron Green"
+    ],
+    [
+     "Rajat Patidar",
+     17,
+     10,
+     "not out"
+    ],
+    [
+     "Venkatesh Iyer",
+     4,
+     1,
+     "not out"
+    ]
+   ],
+   "bowl": [
+    [
+     "Sunil Narine",
+     6,
+     6,
+     0
+    ],
+    [
+     "Cameron Green",
+     6,
+     16,
+     1
+    ],
+    [
+     "Varun Chakaravarthy",
+     6,
+     4,
+     0
+    ],
+    [
+     "Harshit Rana",
+     6,
+     13,
+     0
+    ],
+    [
+     "Matheesha Pathirana",
+     6,
+     14,
+     0
+    ]
+   ]
+  },
+  {
+   "bat": "KKR",
+   "runs": 54,
+   "wk": 3,
+   "b": 30,
+   "sup": false,
+   "dec": false,
+   "tg": 55,
+   "ext": {
+    "wd": 7,
+    "nb": 0,
+    "lb": 0,
+    "b": 0
+   },
+   "bats": [
+    [
+     "Tim Seifert",
+     26,
+     15,
+     "not out"
+    ],
+    [
+     "Sunil Narine",
+     8,
+     6,
+     "run out (Phil Salt)"
+    ],
+    [
+     "Finn Allen",
+     7,
+     3,
+     "run out (Josh Hazlewood)"
+    ],
+    [
+     "Ajinkya Rahane",
+     1,
+     2,
+     "c Venkatesh Iyer b Suyash Sharma"
+    ],
+    [
+     "Cameron Green",
+     5,
+     4,
+     "not out"
+    ]
+   ],
+   "bowl": [
+    [
+     "Krunal Pandya",
+     6,
+     16,
+     0
+    ],
+    [
+     "Bhuvneshwar Kumar",
+     6,
+     10,
+     0
+    ],
+    [
+     "Josh Hazlewood",
+     6,
+     7,
+     0
+    ],
+    [
+     "Rasikh Salam Dar",
+     6,
+     12,
+     0
+    ],
+    [
+     "Suyash Sharma",
+     6,
+     9,
+     1
+    ]
+   ]
+  },
+  {
+   "bat": "KKR",
+   "runs": 1,
+   "wk": 2,
+   "b": 5,
+   "sup": true,
+   "dec": false,
+   "tg": null,
+   "ext": {
+    "wd": 0,
+    "nb": 0,
+    "lb": 0,
+    "b": 0
+   },
+   "bats": [
+    [
+     "Finn Allen",
+     1,
+     1,
+     "not out"
+    ],
+    [
+     "Cameron Green",
+     0,
+     1,
+     "c Tim David b Josh Hazlewood"
+    ],
+    [
+     "Rinku Singh",
+     0,
+     3,
+     "b Josh Hazlewood"
+    ]
+   ],
+   "bowl": [
+    [
+     "Josh Hazlewood",
+     5,
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "bat": "RCB",
+   "runs": 3,
+   "wk": 0,
+   "b": 2,
+   "sup": true,
+   "dec": false,
+   "tg": 2,
+   "ext": {
+    "wd": 0,
+    "nb": 0,
+    "lb": 0,
+    "b": 0
+   },
+   "bats": [
+    [
+     "Virat Kohli",
+     3,
+     2,
+     "not out"
+    ]
+   ],
+   "bowl": [
+    [
+     "Matheesha Pathirana",
+     2,
+     3,
+     0
+    ]
+   ]
+  }
+ ],
+ "score": [
+  "54/2 (5.0)",
+  "54/3 (5.0)"
+ ],
+ "res": {
+  "w": 0,
+  "txt": "Royal Challengers Bengaluru won the Super Over",
+  "potm": [
+   "Josh Hazlewood",
+   "2/1"
+  ]
+ },
+ "timeUp": false,
+ "comm": "da6a8e24",
+ "next": 0.43269172264263034
+}

@@ -1,0 +1,131 @@
+{
+ "id": "m20-cpl-TKRvGAW-1ov-med",
+ "cond": {
+  "v": 31,
+  "pitch": "nat",
+  "dn": "day",
+  "wx": {
+   "condition": "overcast"
+  }
+ },
+ "toss": 0,
+ "xi": [
+  [
+   "Colin Munro",
+   "Nicholas Pooran",
+   "Keacy Carty",
+   "Kieron Pollard*",
+   "Andre Russell",
+   "Sunil Narine",
+   "Terrance Hinds",
+   "Akeal Hosein",
+   "Ali Khan",
+   "Usman Tariq",
+   "Waqar Salamkheil"
+  ],
+  [
+   "Rahmanullah Gurbaz",
+   "Shai Hope",
+   "Shimron Hetmyer",
+   "Ben McDermott",
+   "Moeen Ali",
+   "Romario Shepherd",
+   "Dwaine Pretorius",
+   "Keemo Paul",
+   "Imran Tahir*",
+   "Gudakesh Motie",
+   "Shamar Joseph"
+  ]
+ ],
+ "inns": [
+  {
+   "bat": "TKR",
+   "runs": 16,
+   "wk": 0,
+   "b": 6,
+   "sup": false,
+   "dec": false,
+   "tg": null,
+   "ext": {
+    "wd": 0,
+    "nb": 0,
+    "lb": 0,
+    "b": 0
+   },
+   "bats": [
+    [
+     "Colin Munro",
+     5,
+     3,
+     "not out"
+    ],
+    [
+     "Nicholas Pooran",
+     11,
+     3,
+     "not out"
+    ]
+   ],
+   "bowl": [
+    [
+     "Imran Tahir",
+     6,
+     16,
+     0
+    ]
+   ]
+  },
+  {
+   "bat": "GAW",
+   "runs": 10,
+   "wk": 1,
+   "b": 6,
+   "sup": false,
+   "dec": false,
+   "tg": 17,
+   "ext": {
+    "wd": 0,
+    "nb": 0,
+    "lb": 0,
+    "b": 0
+   },
+   "bats": [
+    [
+     "Rahmanullah Gurbaz",
+     7,
+     4,
+     "st †Nicholas Pooran b Akeal Hosein"
+    ],
+    [
+     "Shai Hope",
+     3,
+     2,
+     "not out"
+    ]
+   ],
+   "bowl": [
+    [
+     "Akeal Hosein",
+     6,
+     10,
+     1
+    ]
+   ]
+  }
+ ],
+ "score": [
+  "16/0 (1.0)",
+  "10/1 (1.0)"
+ ],
+ "res": {
+  "w": 0,
+  "txt": "Trinbago Knight Riders won by 6 runs",
+  "potm": [
+   "Akeal Hosein",
+   "1/10"
+  ]
+ },
+ "timeUp": false,
+ "comm": "ecd867b8",
+ "next": 0.5901865684427321
+}

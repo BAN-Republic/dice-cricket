@@ -1,0 +1,143 @@
+{
+ "id": "m25-ipl-CSKvMI-2ov-hard",
+ "cond": {
+  "v": 5,
+  "pitch": "nat",
+  "dn": "day",
+  "wx": {
+   "condition": "cloudy"
+  }
+ },
+ "toss": 1,
+ "xi": [
+  [
+   "Ruturaj Gaikwad*",
+   "Sanju Samson",
+   "Ayush Mhatre",
+   "Dewald Brevis",
+   "Shivam Dube",
+   "MS Dhoni",
+   "Jamie Overton",
+   "Noor Ahmad",
+   "Khaleel Ahmed",
+   "Anshul Kamboj",
+   "Matt Henry"
+  ],
+  [
+   "Rohit Sharma",
+   "Ryan Rickelton",
+   "Suryakumar Yadav",
+   "Tilak Varma",
+   "Hardik Pandya*",
+   "Quinton de Kock",
+   "Will Jacks",
+   "Naman Dhir",
+   "Mitchell Santner",
+   "Trent Boult",
+   "Jasprit Bumrah"
+  ]
+ ],
+ "inns": [
+  {
+   "bat": "CSK",
+   "runs": 10,
+   "wk": 0,
+   "b": 12,
+   "sup": false,
+   "dec": false,
+   "tg": null,
+   "ext": {
+    "wd": 1,
+    "nb": 0,
+    "lb": 0,
+    "b": 0
+   },
+   "bats": [
+    [
+     "Ruturaj Gaikwad",
+     8,
+     6,
+     "not out"
+    ],
+    [
+     "Sanju Samson",
+     1,
+     6,
+     "not out"
+    ]
+   ],
+   "bowl": [
+    [
+     "Mitchell Santner",
+     6,
+     6,
+     0
+    ],
+    [
+     "Jasprit Bumrah",
+     6,
+     4,
+     0
+    ]
+   ]
+  },
+  {
+   "bat": "MI",
+   "runs": 12,
+   "wk": 0,
+   "b": 8,
+   "sup": false,
+   "dec": false,
+   "tg": 11,
+   "ext": {
+    "wd": 0,
+    "nb": 0,
+    "lb": 0,
+    "b": 0
+   },
+   "bats": [
+    [
+     "Rohit Sharma",
+     7,
+     5,
+     "not out"
+    ],
+    [
+     "Ryan Rickelton",
+     5,
+     3,
+     "not out"
+    ]
+   ],
+   "bowl": [
+    [
+     "Noor Ahmad",
+     6,
+     9,
+     0
+    ],
+    [
+     "Matt Henry",
+     2,
+     3,
+     0
+    ]
+   ]
+  }
+ ],
+ "score": [
+  "10/0 (2.0)",
+  "12/0 (1.2)"
+ ],
+ "res": {
+  "w": 1,
+  "txt": "Mumbai Indians won by 10 wickets (4 balls left)",
+  "potm": [
+   "Rohit Sharma",
+   "7* (5)"
+  ]
+ },
+ "timeUp": false,
+ "comm": "0723ff1c",
+ "next": 0.8033131305128336
+}

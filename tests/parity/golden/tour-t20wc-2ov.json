@@ -1,0 +1,539 @@
+{
+ "id": "tour-t20wc-2ov",
+ "stage": "done",
+ "champ": "IND",
+ "sum": "India are champions!",
+ "groups": [
+  [
+   "IND",
+   "WI",
+   "AFG",
+   "NEP"
+  ],
+  [
+   "AUS",
+   "SL",
+   "BAN",
+   "USA"
+  ],
+  [
+   "ENG",
+   "PAK",
+   "IRE",
+   "SCO"
+  ],
+  [
+   "SA",
+   "NZ",
+   "ZIM",
+   "NED"
+  ]
+ ],
+ "tab": {
+  "IND": {
+   "p": 3,
+   "w": 2,
+   "l": 1,
+   "t": 0,
+   "d": 0,
+   "pts": 4,
+   "rf": 68,
+   "bf": 36,
+   "ra": 57,
+   "bb": 36
+  },
+  "AUS": {
+   "p": 3,
+   "w": 2,
+   "l": 1,
+   "t": 0,
+   "d": 0,
+   "pts": 4,
+   "rf": 52,
+   "bf": 32,
+   "ra": 46,
+   "bb": 36
+  },
+  "ENG": {
+   "p": 3,
+   "w": 2,
+   "l": 1,
+   "t": 0,
+   "d": 0,
+   "pts": 4,
+   "rf": 83,
+   "bf": 36,
+   "ra": 78,
+   "bb": 36
+  },
+  "SA": {
+   "p": 3,
+   "w": 1,
+   "l": 2,
+   "t": 0,
+   "d": 0,
+   "pts": 2,
+   "rf": 46,
+   "bf": 33,
+   "ra": 47,
+   "bb": 29
+  },
+  "NZ": {
+   "p": 3,
+   "w": 1,
+   "l": 2,
+   "t": 0,
+   "d": 0,
+   "pts": 2,
+   "rf": 54,
+   "bf": 30,
+   "ra": 59,
+   "bb": 27
+  },
+  "PAK": {
+   "p": 3,
+   "w": 0,
+   "l": 3,
+   "t": 0,
+   "d": 0,
+   "pts": 0,
+   "rf": 70,
+   "bf": 36,
+   "ra": 88,
+   "bb": 32
+  },
+  "SL": {
+   "p": 3,
+   "w": 1,
+   "l": 2,
+   "t": 0,
+   "d": 0,
+   "pts": 2,
+   "rf": 48,
+   "bf": 35,
+   "ra": 60,
+   "bb": 36
+  },
+  "WI": {
+   "p": 3,
+   "w": 1,
+   "l": 2,
+   "t": 0,
+   "d": 0,
+   "pts": 2,
+   "rf": 68,
+   "bf": 36,
+   "ra": 66,
+   "bb": 30
+  },
+  "AFG": {
+   "p": 3,
+   "w": 2,
+   "l": 1,
+   "t": 0,
+   "d": 0,
+   "pts": 4,
+   "rf": 53,
+   "bf": 30,
+   "ra": 51,
+   "bb": 32
+  },
+  "BAN": {
+   "p": 3,
+   "w": 2,
+   "l": 1,
+   "t": 0,
+   "d": 0,
+   "pts": 4,
+   "rf": 51,
+   "bf": 35,
+   "ra": 52,
+   "bb": 32
+  },
+  "IRE": {
+   "p": 3,
+   "w": 2,
+   "l": 1,
+   "t": 0,
+   "d": 0,
+   "pts": 4,
+   "rf": 108,
+   "bf": 36,
+   "ra": 95,
+   "bb": 36
+  },
+  "ZIM": {
+   "p": 3,
+   "w": 2,
+   "l": 1,
+   "t": 0,
+   "d": 0,
+   "pts": 4,
+   "rf": 55,
+   "bf": 27,
+   "ra": 48,
+   "bb": 33
+  },
+  "NED": {
+   "p": 3,
+   "w": 2,
+   "l": 1,
+   "t": 0,
+   "d": 0,
+   "pts": 4,
+   "rf": 77,
+   "bf": 35,
+   "ra": 78,
+   "bb": 36
+  },
+  "SCO": {
+   "p": 3,
+   "w": 2,
+   "l": 1,
+   "t": 0,
+   "d": 0,
+   "pts": 4,
+   "rf": 81,
+   "bf": 32,
+   "ra": 81,
+   "bb": 36
+  },
+  "USA": {
+   "p": 3,
+   "w": 1,
+   "l": 2,
+   "t": 0,
+   "d": 0,
+   "pts": 2,
+   "rf": 67,
+   "bf": 36,
+   "ra": 60,
+   "bb": 34
+  },
+  "NEP": {
+   "p": 3,
+   "w": 1,
+   "l": 2,
+   "t": 0,
+   "d": 0,
+   "pts": 2,
+   "rf": 52,
+   "bf": 32,
+   "ra": 67,
+   "bb": 36
+  }
+ },
+ "fx": [
+  [
+   "Group A",
+   "IND",
+   "NEP",
+   "IND",
+   "India won by 10 runs",
+   "IND 26/3 (2.0)",
+   "NEP 16/5 (2.0)",
+   "Arshdeep Singh"
+  ],
+  [
+   "Group A",
+   "WI",
+   "AFG",
+   "AFG",
+   "Afghanistan won by 10 wickets (6 balls left)",
+   "WI 18/4 (2.0)",
+   "AFG 21/0 (1.0)",
+   "Rashid Khan"
+  ],
+  [
+   "Group B",
+   "AUS",
+   "USA",
+   "USA",
+   "USA won by 10 runs",
+   "AUS 9/4 (2.0)",
+   "USA 19/3 (2.0)",
+   "Harmeet Singh"
+  ],
+  [
+   "Group B",
+   "SL",
+   "BAN",
+   "BAN",
+   "Bangladesh won by 1 run",
+   "SL 10/4 (2.0)",
+   "BAN 11/4 (2.0)",
+   "Wanindu Hasaranga"
+  ],
+  [
+   "Group C",
+   "ENG",
+   "SCO",
+   "ENG",
+   "England won by 5 runs",
+   "ENG 24/4 (2.0)",
+   "SCO 19/2 (2.0)",
+   "Mark Watt"
+  ],
+  [
+   "Group C",
+   "PAK",
+   "IRE",
+   "IRE",
+   "Ireland won by 4 runs",
+   "PAK 29/6 (2.0)",
+   "IRE 33/1 (2.0)",
+   "Josh Little"
+  ],
+  [
+   "Group D",
+   "SA",
+   "NED",
+   "NED",
+   "Netherlands won by 7 wickets (1 ball left)",
+   "SA 21/4 (2.0)",
+   "NED 22/3 (1.5)",
+   "Paul van Meekeren"
+  ],
+  [
+   "Group D",
+   "NZ",
+   "ZIM",
+   "ZIM",
+   "Zimbabwe won by 10 wickets (9 balls left)",
+   "NZ 13/2 (2.0)",
+   "ZIM 14/0 (0.3)",
+   "Richard Ngarava"
+  ],
+  [
+   "Group A",
+   "AFG",
+   "IND",
+   "AFG",
+   "Afghanistan won by 8 wickets",
+   "AFG 15/2 (2.0)",
+   "IND 14/5 (2.0)",
+   "Rashid Khan"
+  ],
+  [
+   "Group A",
+   "WI",
+   "NEP",
+   "WI",
+   "West Indies won by 7 runs",
+   "WI 24/6 (2.0)",
+   "NEP 17/2 (2.0)",
+   "Sandeep Lamichhane"
+  ],
+  [
+   "Group B",
+   "BAN",
+   "AUS",
+   "AUS",
+   "Australia won by 8 wickets (4 balls left)",
+   "BAN 11/4 (2.0)",
+   "AUS 15/2 (1.2)",
+   "Nathan Lyon"
+  ],
+  [
+   "Group B",
+   "SL",
+   "USA",
+   "SL",
+   "Sri Lanka won by 7 wickets (1 ball left)",
+   "SL 22/3 (1.5)",
+   "USA 21/5 (2.0)",
+   "Wanindu Hasaranga"
+  ],
+  [
+   "Group C",
+   "IRE",
+   "ENG",
+   "IRE",
+   "Ireland won by 10 runs",
+   "IRE 36/2 (2.0)",
+   "ENG 26/4 (2.0)",
+   "Mark Adair"
+  ],
+  [
+   "Group C",
+   "PAK",
+   "SCO",
+   "SCO",
+   "Scotland won by 9 wickets (4 balls left)",
+   "PAK 18/5 (2.0)",
+   "SCO 22/1 (1.2)",
+   "Mark Watt"
+  ],
+  [
+   "Group D",
+   "ZIM",
+   "SA",
+   "SA",
+   "South Africa won by 8 wickets (3 balls left)",
+   "ZIM 8/7 (2.0)",
+   "SA 9/2 (1.3)",
+   "Kagiso Rabada"
+  ],
+  [
+   "Group D",
+   "NZ",
+   "NED",
+   "NED",
+   "Netherlands won by 5 runs",
+   "NZ 24/5 (2.0)",
+   "NED 29/2 (2.0)",
+   "Logan van Beek"
+  ],
+  [
+   "Group A",
+   "IND",
+   "WI",
+   "IND",
+   "India won by 8 wickets",
+   "IND 28/2 (2.0)",
+   "WI 26/2 (2.0)",
+   "Alzarri Joseph"
+  ],
+  [
+   "Group A",
+   "AFG",
+   "NEP",
+   "NEP",
+   "Nepal won by 9 wickets (4 balls left)",
+   "AFG 17/5 (2.0)",
+   "NEP 19/1 (1.2)",
+   "Sandeep Lamichhane"
+  ],
+  [
+   "Group B",
+   "AUS",
+   "SL",
+   "AUS",
+   "Australia won by 12 runs",
+   "AUS 28/3 (2.0)",
+   "SL 16/4 (2.0)",
+   "Josh Hazlewood"
+  ],
+  [
+   "Group B",
+   "BAN",
+   "USA",
+   "BAN",
+   "Bangladesh won by 7 wickets (1 ball left)",
+   "BAN 29/3 (1.5)",
+   "USA 27/3 (2.0)",
+   "Mustafizur Rahman"
+  ],
+  [
+   "Group C",
+   "ENG",
+   "PAK",
+   "ENG",
+   "England won by 10 runs",
+   "ENG 33/1 (2.0)",
+   "PAK 23/5 (2.0)",
+   "Adil Rashid"
+  ],
+  [
+   "Group C",
+   "IRE",
+   "SCO",
+   "SCO",
+   "Scotland won by 1 run",
+   "IRE 39/3 (2.0)",
+   "SCO 40/0 (2.0)",
+   "Michael Jones"
+  ],
+  [
+   "Group D",
+   "SA",
+   "NZ",
+   "NZ",
+   "New Zealand won by 10 wickets (6 balls left)",
+   "SA 16/5 (2.0)",
+   "NZ 17/0 (1.0)",
+   "Matt Henry"
+  ],
+  [
+   "Group D",
+   "ZIM",
+   "NED",
+   "ZIM",
+   "Zimbabwe won by 7 runs",
+   "ZIM 33/3 (2.0)",
+   "NED 26/2 (2.0)",
+   "Blessing Muzarabani"
+  ],
+  [
+   "Quarter-final 1",
+   "IND",
+   "BAN",
+   "IND",
+   "India won the Super Over",
+   "IND 26/3 (2.0)",
+   "BAN 26/1 (2.0)",
+   "Jasprit Bumrah"
+  ],
+  [
+   "Quarter-final 2",
+   "AUS",
+   "AFG",
+   "AFG",
+   "Afghanistan won by 11 runs",
+   "AUS 13/4 (2.0)",
+   "AFG 24/3 (2.0)",
+   "Fazalhaq Farooqi"
+  ],
+  [
+   "Quarter-final 3",
+   "IRE",
+   "NED",
+   "IRE",
+   "Ireland won the Super Over",
+   "IRE 8/6 (2.0)",
+   "NED 8/6 (2.0)",
+   "Mark Adair"
+  ],
+  [
+   "Quarter-final 4",
+   "ZIM",
+   "SCO",
+   "ZIM",
+   "Zimbabwe won by 18 runs",
+   "ZIM 40/1 (2.0)",
+   "SCO 22/2 (2.0)",
+   "Blessing Muzarabani"
+  ],
+  [
+   "Semi-final 1",
+   "IND",
+   "AFG",
+   "IND",
+   "India won by 14 runs",
+   "IND 23/5 (2.0)",
+   "AFG 9/5 (2.0)",
+   "Jasprit Bumrah"
+  ],
+  [
+   "Semi-final 2",
+   "IRE",
+   "ZIM",
+   "ZIM",
+   "Zimbabwe won by 5 wickets (1 ball left)",
+   "IRE 22/0 (2.0)",
+   "ZIM 23/5 (1.5)",
+   "Mark Adair"
+  ],
+  [
+   "Final",
+   "IND",
+   "ZIM",
+   "IND",
+   "India won by 7 wickets (5 balls left)",
+   "IND 16/3 (1.1)",
+   "ZIM 13/5 (2.0)",
+   "Jasprit Bumrah"
+  ]
+ ],
+ "next": 0.20493097743019462
+}

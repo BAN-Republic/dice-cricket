@@ -1,0 +1,293 @@
+{
+ "id": "o3-intl-NZvBAN-10ov-odi-ext",
+ "cond": {
+  "v": 22,
+  "pitch": "nat",
+  "dn": "day",
+  "wx": {
+   "condition": "overcast"
+  }
+ },
+ "toss": 1,
+ "xi": [
+  [
+   "Tim Seifert",
+   "Finn Allen",
+   "Rachin Ravindra",
+   "Glenn Phillips",
+   "Daryl Mitchell",
+   "Mitchell Santner*",
+   "Jimmy Neesham",
+   "Matt Henry",
+   "Lockie Ferguson",
+   "Will O'Rourke",
+   "Kyle Jamieson"
+  ],
+  [
+   "Litton Das*",
+   "Mushfiqur Rahim",
+   "Towhid Hridoy",
+   "Mehidy Hasan Miraz",
+   "Soumya Sarkar",
+   "Shamim Hossain",
+   "Mahedi Hasan",
+   "Taskin Ahmed",
+   "Mustafizur Rahman",
+   "Tanzim Hasan Sakib",
+   "Nahid Rana"
+  ]
+ ],
+ "inns": [
+  {
+   "bat": "NZ",
+   "runs": 84,
+   "wk": 10,
+   "b": 52,
+   "sup": false,
+   "dec": false,
+   "tg": null,
+   "ext": {
+    "wd": 2,
+    "nb": 3,
+    "lb": 1,
+    "b": 0
+   },
+   "bats": [
+    [
+     "Tim Seifert",
+     0,
+     1,
+     "run out (Mahedi Hasan)"
+    ],
+    [
+     "Finn Allen",
+     28,
+     9,
+     "b Mustafizur Rahman"
+    ],
+    [
+     "Rachin Ravindra",
+     4,
+     5,
+     "b Mustafizur Rahman"
+    ],
+    [
+     "Glenn Phillips",
+     13,
+     9,
+     "c Shamim Hossain b Mehidy Hasan Miraz"
+    ],
+    [
+     "Daryl Mitchell",
+     9,
+     4,
+     "c Mustafizur Rahman b Taskin Ahmed"
+    ],
+    [
+     "Mitchell Santner",
+     0,
+     1,
+     "c Towhid Hridoy b Mehidy Hasan Miraz"
+    ],
+    [
+     "Jimmy Neesham",
+     10,
+     4,
+     "c Tanzim Hasan Sakib b Taskin Ahmed"
+    ],
+    [
+     "Matt Henry",
+     0,
+     3,
+     "run out (Soumya Sarkar)"
+    ],
+    [
+     "Lockie Ferguson",
+     3,
+     9,
+     "lbw b Soumya Sarkar"
+    ],
+    [
+     "Will O'Rourke",
+     2,
+     5,
+     "not out"
+    ],
+    [
+     "Kyle Jamieson",
+     9,
+     5,
+     "b Nahid Rana"
+    ]
+   ],
+   "bowl": [
+    [
+     "Mehidy Hasan Miraz",
+     12,
+     33,
+     2
+    ],
+    [
+     "Soumya Sarkar",
+     6,
+     11,
+     1
+    ],
+    [
+     "Mahedi Hasan",
+     6,
+     1,
+     0
+    ],
+    [
+     "Taskin Ahmed",
+     12,
+     15,
+     2
+    ],
+    [
+     "Mustafizur Rahman",
+     12,
+     21,
+     2
+    ],
+    [
+     "Nahid Rana",
+     4,
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "bat": "BAN",
+   "runs": 79,
+   "wk": 8,
+   "b": 60,
+   "sup": false,
+   "dec": false,
+   "tg": 85,
+   "ext": {
+    "wd": 3,
+    "nb": 4,
+    "lb": 1,
+    "b": 1
+   },
+   "bats": [
+    [
+     "Litton Das",
+     4,
+     6,
+     "c Kyle Jamieson b Matt Henry"
+    ],
+    [
+     "Mushfiqur Rahim",
+     16,
+     12,
+     "c & b Will O'Rourke"
+    ],
+    [
+     "Towhid Hridoy",
+     0,
+     1,
+     "run out (Glenn Phillips)"
+    ],
+    [
+     "Mehidy Hasan Miraz",
+     17,
+     16,
+     "b Will O'Rourke"
+    ],
+    [
+     "Soumya Sarkar",
+     11,
+     5,
+     "lbw b Lockie Ferguson"
+    ],
+    [
+     "Shamim Hossain",
+     2,
+     4,
+     "lbw b Matt Henry"
+    ],
+    [
+     "Mahedi Hasan",
+     16,
+     9,
+     "c Finn Allen b Jimmy Neesham"
+    ],
+    [
+     "Taskin Ahmed",
+     2,
+     2,
+     "lbw b Kyle Jamieson"
+    ],
+    [
+     "Mustafizur Rahman",
+     2,
+     8,
+     "not out"
+    ],
+    [
+     "Tanzim Hasan Sakib",
+     0,
+     1,
+     "not out"
+    ]
+   ],
+   "bowl": [
+    [
+     "Mitchell Santner",
+     12,
+     29,
+     0
+    ],
+    [
+     "Jimmy Neesham",
+     6,
+     2,
+     1
+    ],
+    [
+     "Matt Henry",
+     12,
+     11,
+     2
+    ],
+    [
+     "Lockie Ferguson",
+     12,
+     13,
+     1
+    ],
+    [
+     "Will O'Rourke",
+     12,
+     13,
+     2
+    ],
+    [
+     "Kyle Jamieson",
+     6,
+     9,
+     1
+    ]
+   ]
+  }
+ ],
+ "score": [
+  "84 (8.4)",
+  "79/8 (10.0)"
+ ],
+ "res": {
+  "w": 0,
+  "txt": "New Zealand won by 5 runs",
+  "potm": [
+   "Matt Henry",
+   "2/11"
+  ]
+ },
+ "timeUp": false,
+ "comm": "4188f304",
+ "next": 0.45451807882636786
+}

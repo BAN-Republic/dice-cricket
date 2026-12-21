@@ -1,0 +1,41 @@
+{
+ "id": "tour-ashes-3tests",
+ "stage": "done",
+ "champ": "ENG",
+ "sum": "England win 2-1",
+ "groups": [],
+ "tab": {},
+ "fx": [
+  [
+   "1st Test",
+   "ENG",
+   "AUS",
+   "ENG",
+   "England won by 8 wickets",
+   "ENG 212 & 43/2",
+   "AUS 140 & 111",
+   "Ollie Pope"
+  ],
+  [
+   "2nd Test",
+   "AUS",
+   "ENG",
+   "AUS",
+   "Australia won by an innings and 11 runs",
+   "AUS 228",
+   "ENG 144 & 73",
+   "Josh Hazlewood"
+  ],
+  [
+   "3rd Test",
+   "ENG",
+   "AUS",
+   "ENG",
+   "England won by 9 wickets",
+   "ENG 174 & 37/1",
+   "AUS 120 & 85",
+   "Jofra Archer"
+  ]
+ ],
+ "next": 0.030903711449354887
+}

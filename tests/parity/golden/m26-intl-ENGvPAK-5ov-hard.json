@@ -1,0 +1,191 @@
+{
+ "id": "m26-intl-ENGvPAK-5ov-hard",
+ "cond": {
+  "v": 12,
+  "pitch": "nat",
+  "dn": "day",
+  "wx": {
+   "condition": "overcast"
+  }
+ },
+ "toss": 1,
+ "xi": [
+  [
+   "Phil Salt",
+   "Jos Buttler",
+   "Jacob Bethell",
+   "Harry Brook*",
+   "Tom Banton",
+   "Sam Curran",
+   "Will Jacks",
+   "Jamie Overton",
+   "Liam Dawson",
+   "Jofra Archer",
+   "Adil Rashid"
+  ],
+  [
+   "Sahibzada Farhan*",
+   "Saim Ayub",
+   "Fakhar Zaman",
+   "Hasan Nawaz",
+   "Khawaja Nafay",
+   "Abdul Samad",
+   "Shadab Khan",
+   "Sufiyan Moqim",
+   "Naseem Shah",
+   "Abrar Ahmed",
+   "Salman Mirza"
+  ]
+ ],
+ "inns": [
+  {
+   "bat": "ENG",
+   "runs": 46,
+   "wk": 2,
+   "b": 30,
+   "sup": false,
+   "dec": false,
+   "tg": null,
+   "ext": {
+    "wd": 2,
+    "nb": 0,
+    "lb": 0,
+    "b": 0
+   },
+   "bats": [
+    [
+     "Phil Salt",
+     25,
+     17,
+     "lbw b Salman Mirza"
+    ],
+    [
+     "Jos Buttler",
+     8,
+     7,
+     "not out"
+    ],
+    [
+     "Jacob Bethell",
+     3,
+     4,
+     "lbw b Shadab Khan"
+    ],
+    [
+     "Harry Brook",
+     8,
+     2,
+     "not out"
+    ]
+   ],
+   "bowl": [
+    [
+     "Shadab Khan",
+     6,
+     13,
+     1
+    ],
+    [
+     "Sufiyan Moqim",
+     6,
+     11,
+     0
+    ],
+    [
+     "Naseem Shah",
+     6,
+     7,
+     0
+    ],
+    [
+     "Abrar Ahmed",
+     6,
+     10,
+     0
+    ],
+    [
+     "Salman Mirza",
+     6,
+     5,
+     1
+    ]
+   ]
+  },
+  {
+   "bat": "PAK",
+   "runs": 47,
+   "wk": 0,
+   "b": 25,
+   "sup": false,
+   "dec": false,
+   "tg": 47,
+   "ext": {
+    "wd": 1,
+    "nb": 19,
+    "lb": 0,
+    "b": 0
+   },
+   "bats": [
+    [
+     "Sahibzada Farhan",
+     14,
+     21,
+     "not out"
+    ],
+    [
+     "Saim Ayub",
+     13,
+     23,
+     "not out"
+    ]
+   ],
+   "bowl": [
+    [
+     "Sam Curran",
+     1,
+     2,
+     0
+    ],
+    [
+     "Jamie Overton",
+     6,
+     5,
+     0
+    ],
+    [
+     "Liam Dawson",
+     6,
+     5,
+     0
+    ],
+    [
+     "Jofra Archer",
+     6,
+     32,
+     0
+    ],
+    [
+     "Adil Rashid",
+     6,
+     3,
+     0
+    ]
+   ]
+  }
+ ],
+ "score": [
+  "46/2 (5.0)",
+  "47/0 (4.1)"
+ ],
+ "res": {
+  "w": 1,
+  "txt": "Pakistan won by 10 wickets (5 balls left)",
+  "potm": [
+   "Salman Mirza",
+   "1/5"
+  ]
+ },
+ "timeUp": false,
+ "comm": "b4b785e3",
+ "next": 0.4397697278764099
+}

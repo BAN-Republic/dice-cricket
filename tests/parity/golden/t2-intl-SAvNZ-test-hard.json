@@ -1,0 +1,487 @@
+{
+ "id": "t2-intl-SAvNZ-test-hard",
+ "cond": {
+  "v": 19,
+  "pitch": "nat",
+  "dn": "day",
+  "wx": {
+   "condition": "humid"
+  }
+ },
+ "toss": 1,
+ "xi": [
+  [
+   "Aiden Markram",
+   "Ryan Rickelton",
+   "Wiaan Mulder",
+   "Temba Bavuma*",
+   "Tristan Stubbs",
+   "Kyle Verreynne",
+   "Marco Jansen",
+   "Simon Harmer",
+   "Keshav Maharaj",
+   "Kagiso Rabada",
+   "Lungi Ngidi"
+  ],
+  [
+   "Tom Latham*",
+   "Devon Conway",
+   "Will Young",
+   "Rachin Ravindra",
+   "Daryl Mitchell",
+   "Glenn Phillips",
+   "Tom Blundell",
+   "Mitchell Santner",
+   "Matt Henry",
+   "Jacob Duffy",
+   "Will O'Rourke"
+  ]
+ ],
+ "inns": [
+  {
+   "bat": "NZ",
+   "runs": 161,
+   "wk": 10,
+   "b": 266,
+   "sup": false,
+   "dec": false,
+   "tg": null,
+   "ext": {
+    "wd": 4,
+    "nb": 9,
+    "lb": 5,
+    "b": 3
+   },
+   "bats": [
+    [
+     "Tom Latham",
+     10,
+     14,
+     "b Kagiso Rabada"
+    ],
+    [
+     "Devon Conway",
+     10,
+     38,
+     "run out (Tristan Stubbs)"
+    ],
+    [
+     "Will Young",
+     32,
+     54,
+     "lbw b Simon Harmer"
+    ],
+    [
+     "Rachin Ravindra",
+     22,
+     23,
+     "run out (Temba Bavuma)"
+    ],
+    [
+     "Daryl Mitchell",
+     17,
+     27,
+     "c Simon Harmer b Kagiso Rabada"
+    ],
+    [
+     "Glenn Phillips",
+     2,
+     13,
+     "b Simon Harmer"
+    ],
+    [
+     "Tom Blundell",
+     11,
+     35,
+     "run out (Marco Jansen)"
+    ],
+    [
+     "Mitchell Santner",
+     25,
+     46,
+     "run out (Wiaan Mulder)"
+    ],
+    [
+     "Matt Henry",
+     4,
+     13,
+     "lbw b Kagiso Rabada"
+    ],
+    [
+     "Jacob Duffy",
+     5,
+     5,
+     "not out"
+    ],
+    [
+     "Will O'Rourke",
+     2,
+     7,
+     "run out (Tristan Stubbs)"
+    ]
+   ],
+   "bowl": [
+    [
+     "Marco Jansen",
+     18,
+     16,
+     0
+    ],
+    [
+     "Simon Harmer",
+     102,
+     57,
+     2
+    ],
+    [
+     "Keshav Maharaj",
+     6,
+     10,
+     0
+    ],
+    [
+     "Kagiso Rabada",
+     134,
+     65,
+     3
+    ],
+    [
+     "Lungi Ngidi",
+     6,
+     5,
+     0
+    ]
+   ]
+  },
+  {
+   "bat": "SA",
+   "runs": 211,
+   "wk": 10,
+   "b": 284,
+   "sup": false,
+   "dec": false,
+   "tg": null,
+   "ext": {
+    "wd": 17,
+    "nb": 5,
+    "lb": 7,
+    "b": 8
+   },
+   "bats": [
+    [
+     "Aiden Markram",
+     87,
+     123,
+     "b Will O'Rourke"
+    ],
+    [
+     "Ryan Rickelton",
+     22,
+     30,
+     "run out (Glenn Phillips)"
+    ],
+    [
+     "Wiaan Mulder",
+     6,
+     22,
+     "lbw b Will O'Rourke"
+    ],
+    [
+     "Temba Bavuma",
+     0,
+     1,
+     "run out (Glenn Phillips)"
+    ],
+    [
+     "Tristan Stubbs",
+     8,
+     12,
+     "lbw b Matt Henry"
+    ],
+    [
+     "Kyle Verreynne",
+     7,
+     12,
+     "c Will O'Rourke b Matt Henry"
+    ],
+    [
+     "Marco Jansen",
+     12,
+     16,
+     "c & b Will O'Rourke"
+    ],
+    [
+     "Simon Harmer",
+     24,
+     58,
+     "not out"
+    ],
+    [
+     "Keshav Maharaj",
+     2,
+     7,
+     "lbw b Matt Henry"
+    ],
+    [
+     "Kagiso Rabada",
+     4,
+     6,
+     "lbw b Matt Henry"
+    ],
+    [
+     "Lungi Ngidi",
+     2,
+     2,
+     "lbw b Will O'Rourke"
+    ]
+   ],
+   "bowl": [
+    [
+     "Mitchell Santner",
+     6,
+     8,
+     0
+    ],
+    [
+     "Matt Henry",
+     144,
+     80,
+     4
+    ],
+    [
+     "Jacob Duffy",
+     12,
+     16,
+     0
+    ],
+    [
+     "Will O'Rourke",
+     122,
+     92,
+     4
+    ]
+   ]
+  },
+  {
+   "bat": "NZ",
+   "runs": 304,
+   "wk": 10,
+   "b": 265,
+   "sup": false,
+   "dec": false,
+   "tg": null,
+   "ext": {
+    "wd": 10,
+    "nb": 135,
+    "lb": 3,
+    "b": 4
+   },
+   "bats": [
+    [
+     "Tom Latham",
+     1,
+     5,
+     "run out (Keshav Maharaj)"
+    ],
+    [
+     "Devon Conway",
+     33,
+     151,
+     "lbw b Keshav Maharaj"
+    ],
+    [
+     "Will Young",
+     30,
+     70,
+     "c †Kyle Verreynne b Kagiso Rabada"
+    ],
+    [
+     "Rachin Ravindra",
+     9,
+     14,
+     "c Wiaan Mulder b Kagiso Rabada"
+    ],
+    [
+     "Daryl Mitchell",
+     8,
+     24,
+     "lbw b Kagiso Rabada"
+    ],
+    [
+     "Glenn Phillips",
+     10,
+     33,
+     "lbw b Kagiso Rabada"
+    ],
+    [
+     "Tom Blundell",
+     2,
+     3,
+     "st †Kyle Verreynne b Keshav Maharaj"
+    ],
+    [
+     "Mitchell Santner",
+     32,
+     39,
+     "run out (Marco Jansen)"
+    ],
+    [
+     "Matt Henry",
+     5,
+     10,
+     "c Aiden Markram b Keshav Maharaj"
+    ],
+    [
+     "Jacob Duffy",
+     8,
+     30,
+     "lbw b Kagiso Rabada"
+    ],
+    [
+     "Will O'Rourke",
+     14,
+     21,
+     "not out"
+    ]
+   ],
+   "bowl": [
+    [
+     "Marco Jansen",
+     24,
+     157,
+     0
+    ],
+    [
+     "Keshav Maharaj",
+     96,
+     58,
+     3
+    ],
+    [
+     "Kagiso Rabada",
+     133,
+     72,
+     5
+    ],
+    [
+     "Lungi Ngidi",
+     12,
+     10,
+     0
+    ]
+   ]
+  },
+  {
+   "bat": "SA",
+   "runs": 117,
+   "wk": 10,
+   "b": 194,
+   "sup": false,
+   "dec": false,
+   "tg": 255,
+   "ext": {
+    "wd": 9,
+    "nb": 4,
+    "lb": 1,
+    "b": 0
+   },
+   "bats": [
+    [
+     "Aiden Markram",
+     11,
+     21,
+     "lbw b Matt Henry"
+    ],
+    [
+     "Ryan Rickelton",
+     1,
+     11,
+     "lbw b Matt Henry"
+    ],
+    [
+     "Wiaan Mulder",
+     50,
+     70,
+     "not out"
+    ],
+    [
+     "Temba Bavuma",
+     2,
+     4,
+     "lbw b Matt Henry"
+    ],
+    [
+     "Tristan Stubbs",
+     12,
+     11,
+     "lbw b Matt Henry"
+    ],
+    [
+     "Kyle Verreynne",
+     10,
+     20,
+     "c Matt Henry b Will O'Rourke"
+    ],
+    [
+     "Marco Jansen",
+     1,
+     4,
+     "lbw b Will O'Rourke"
+    ],
+    [
+     "Simon Harmer",
+     1,
+     6,
+     "lbw b Matt Henry"
+    ],
+    [
+     "Keshav Maharaj",
+     11,
+     38,
+     "run out (Tom Latham)"
+    ],
+    [
+     "Kagiso Rabada",
+     4,
+     7,
+     "lbw b Will O'Rourke"
+    ],
+    [
+     "Lungi Ngidi",
+     0,
+     6,
+     "lbw b Matt Henry"
+    ]
+   ],
+   "bowl": [
+    [
+     "Matt Henry",
+     98,
+     57,
+     6
+    ],
+    [
+     "Will O'Rourke",
+     96,
+     59,
+     3
+    ]
+   ]
+  }
+ ],
+ "score": [
+  "211 & 117",
+  "161 & 304"
+ ],
+ "res": {
+  "w": 1,
+  "txt": "New Zealand won by 137 runs",
+  "potm": [
+   "Matt Henry",
+   "6/57"
+  ]
+ },
+ "timeUp": false,
+ "comm": "a55074da",
+ "next": 0.49655309692025185
+}

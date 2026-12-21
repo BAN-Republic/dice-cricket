@@ -1,0 +1,251 @@
+{
+ "id": "o2-intl-SAvSL-10ov-odi-hard",
+ "cond": {
+  "v": 18,
+  "pitch": "nat",
+  "dn": "night",
+  "wx": {
+   "condition": "clear"
+  }
+ },
+ "toss": 0,
+ "xi": [
+  [
+   "Quinton de Kock",
+   "Ryan Rickelton",
+   "Aiden Markram*",
+   "Dewald Brevis",
+   "Tristan Stubbs",
+   "David Miller",
+   "Marco Jansen",
+   "Corbin Bosch",
+   "Kagiso Rabada",
+   "Keshav Maharaj",
+   "Lungi Ngidi"
+  ],
+  [
+   "Pathum Nissanka",
+   "Kusal Mendis*",
+   "Kamil Mishara",
+   "Kusal Perera",
+   "Kamindu Mendis",
+   "Charith Asalanka",
+   "Dasun Shanaka",
+   "Wanindu Hasaranga",
+   "Maheesh Theekshana",
+   "Dushmantha Chameera",
+   "Matheesha Pathirana"
+  ]
+ ],
+ "inns": [
+  {
+   "bat": "SL",
+   "runs": 1219,
+   "wk": 3,
+   "b": 60,
+   "sup": false,
+   "dec": false,
+   "tg": null,
+   "ext": {
+    "wd": 16,
+    "nb": 1107,
+    "lb": 2,
+    "b": 0
+   },
+   "bats": [
+    [
+     "Pathum Nissanka",
+     24,
+     599,
+     "c Corbin Bosch b Lungi Ngidi"
+    ],
+    [
+     "Kusal Mendis",
+     25,
+     21,
+     "st †Quinton de Kock b Keshav Maharaj"
+    ],
+    [
+     "Kamil Mishara",
+     30,
+     131,
+     "not out"
+    ],
+    [
+     "Kusal Perera",
+     2,
+     3,
+     "c Marco Jansen b Lungi Ngidi"
+    ],
+    [
+     "Kamindu Mendis",
+     13,
+     413,
+     "not out"
+    ]
+   ],
+   "bowl": [
+    [
+     "Aiden Markram",
+     6,
+     24,
+     0
+    ],
+    [
+     "Marco Jansen",
+     12,
+     1144,
+     0
+    ],
+    [
+     "Corbin Bosch",
+     6,
+     16,
+     0
+    ],
+    [
+     "Kagiso Rabada",
+     12,
+     6,
+     0
+    ],
+    [
+     "Keshav Maharaj",
+     12,
+     10,
+     1
+    ],
+    [
+     "Lungi Ngidi",
+     12,
+     17,
+     2
+    ]
+   ]
+  },
+  {
+   "bat": "SA",
+   "runs": 41,
+   "wk": 10,
+   "b": 32,
+   "sup": false,
+   "dec": false,
+   "tg": 1220,
+   "ext": {
+    "wd": 4,
+    "nb": 1,
+    "lb": 0,
+    "b": 0
+   },
+   "bats": [
+    [
+     "Quinton de Kock",
+     6,
+     4,
+     "c Pathum Nissanka b Dushmantha Chameera"
+    ],
+    [
+     "Ryan Rickelton",
+     4,
+     4,
+     "lbw b Matheesha Pathirana"
+    ],
+    [
+     "Aiden Markram",
+     0,
+     1,
+     "b Dushmantha Chameera"
+    ],
+    [
+     "Dewald Brevis",
+     4,
+     2,
+     "c Pathum Nissanka b Dushmantha Chameera"
+    ],
+    [
+     "Tristan Stubbs",
+     3,
+     3,
+     "c Dasun Shanaka b Matheesha Pathirana"
+    ],
+    [
+     "David Miller",
+     0,
+     2,
+     "c †Kusal Mendis b Matheesha Pathirana"
+    ],
+    [
+     "Marco Jansen",
+     2,
+     3,
+     "b Wanindu Hasaranga"
+    ],
+    [
+     "Corbin Bosch",
+     0,
+     2,
+     "c & b Dushmantha Chameera"
+    ],
+    [
+     "Kagiso Rabada",
+     0,
+     2,
+     "c Dasun Shanaka b Dushmantha Chameera"
+    ],
+    [
+     "Keshav Maharaj",
+     10,
+     5,
+     "not out"
+    ],
+    [
+     "Lungi Ngidi",
+     7,
+     5,
+     "c Kusal Perera b Maheesh Theekshana"
+    ]
+   ],
+   "bowl": [
+    [
+     "Wanindu Hasaranga",
+     6,
+     15,
+     1
+    ],
+    [
+     "Maheesh Theekshana",
+     2,
+     1,
+     1
+    ],
+    [
+     "Dushmantha Chameera",
+     12,
+     12,
+     5
+    ],
+    [
+     "Matheesha Pathirana",
+     12,
+     13,
+     3
+    ]
+   ]
+  }
+ ],
+ "score": [
+  "41 (5.2)",
+  "1219/3 (10.0)"
+ ],
+ "res": {
+  "w": 1,
+  "txt": "Sri Lanka won by 1178 runs",
+  "potm": [
+   "Dushmantha Chameera",
+   "5/12"
+  ]
+ },
+ "timeUp": false,
+ "comm": "1814ae41",
+ "next": 0.3307864214293659
+}

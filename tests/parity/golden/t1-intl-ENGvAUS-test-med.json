@@ -1,0 +1,384 @@
+{
+ "id": "t1-intl-ENGvAUS-test-med",
+ "cond": {
+  "v": 14,
+  "pitch": "nat",
+  "dn": "day",
+  "wx": {
+   "condition": "clear"
+  }
+ },
+ "toss": 0,
+ "xi": [
+  [
+   "Zak Crawley",
+   "Ben Duckett",
+   "Ollie Pope",
+   "Joe Root*",
+   "Harry Brook",
+   "Jacob Bethell",
+   "Jamie Smith",
+   "Gus Atkinson",
+   "Brydon Carse",
+   "Jofra Archer",
+   "Shoaib Bashir"
+  ],
+  [
+   "Travis Head",
+   "Steve Smith",
+   "Mitchell Marsh*",
+   "Josh Inglis",
+   "Cameron Green",
+   "Marcus Stoinis",
+   "Sean Abbott",
+   "Pat Cummins*",
+   "Mitchell Starc",
+   "Nathan Lyon",
+   "Josh Hazlewood"
+  ]
+ ],
+ "inns": [
+  {
+   "bat": "ENG",
+   "runs": 148,
+   "wk": 10,
+   "b": 148,
+   "sup": false,
+   "dec": false,
+   "tg": null,
+   "ext": {
+    "wd": 4,
+    "nb": 3,
+    "lb": 2,
+    "b": 5
+   },
+   "bats": [
+    [
+     "Zak Crawley",
+     6,
+     10,
+     "c Nathan Lyon b Pat Cummins"
+    ],
+    [
+     "Ben Duckett",
+     27,
+     34,
+     "run out (Mitchell Marsh)"
+    ],
+    [
+     "Ollie Pope",
+     10,
+     10,
+     "c Cameron Green b Josh Hazlewood"
+    ],
+    [
+     "Joe Root",
+     30,
+     29,
+     "c Cameron Green b Pat Cummins"
+    ],
+    [
+     "Harry Brook",
+     4,
+     7,
+     "run out (Sean Abbott)"
+    ],
+    [
+     "Jacob Bethell",
+     5,
+     9,
+     "run out (Nathan Lyon)"
+    ],
+    [
+     "Jamie Smith",
+     21,
+     17,
+     "c Pat Cummins b Josh Hazlewood"
+    ],
+    [
+     "Gus Atkinson",
+     13,
+     15,
+     "lbw b Josh Hazlewood"
+    ],
+    [
+     "Brydon Carse",
+     18,
+     18,
+     "not out"
+    ],
+    [
+     "Jofra Archer",
+     0,
+     1,
+     "c †Josh Inglis b Josh Hazlewood"
+    ],
+    [
+     "Shoaib Bashir",
+     0,
+     1,
+     "lbw b Josh Hazlewood"
+    ]
+   ],
+   "bowl": [
+    [
+     "Pat Cummins",
+     54,
+     43,
+     2
+    ],
+    [
+     "Mitchell Starc",
+     24,
+     20,
+     0
+    ],
+    [
+     "Nathan Lyon",
+     18,
+     18,
+     0
+    ],
+    [
+     "Josh Hazlewood",
+     52,
+     60,
+     5
+    ]
+   ]
+  },
+  {
+   "bat": "AUS",
+   "runs": 391,
+   "wk": 10,
+   "b": 274,
+   "sup": false,
+   "dec": false,
+   "tg": null,
+   "ext": {
+    "wd": 15,
+    "nb": 7,
+    "lb": 4,
+    "b": 1
+   },
+   "bats": [
+    [
+     "Travis Head",
+     4,
+     3,
+     "run out (Joe Root)"
+    ],
+    [
+     "Steve Smith",
+     128,
+     79,
+     "run out (Brydon Carse)"
+    ],
+    [
+     "Mitchell Marsh",
+     9,
+     8,
+     "c Ben Duckett b Gus Atkinson"
+    ],
+    [
+     "Josh Inglis",
+     21,
+     28,
+     "b Jofra Archer"
+    ],
+    [
+     "Cameron Green",
+     47,
+     24,
+     "c Jofra Archer b Shoaib Bashir"
+    ],
+    [
+     "Marcus Stoinis",
+     26,
+     25,
+     "c Joe Root b Jofra Archer"
+    ],
+    [
+     "Sean Abbott",
+     85,
+     45,
+     "b Gus Atkinson"
+    ],
+    [
+     "Pat Cummins",
+     14,
+     8,
+     "run out (Shoaib Bashir)"
+    ],
+    [
+     "Mitchell Starc",
+     10,
+     25,
+     "not out"
+    ],
+    [
+     "Nathan Lyon",
+     7,
+     12,
+     "c Joe Root b Gus Atkinson"
+    ],
+    [
+     "Josh Hazlewood",
+     13,
+     24,
+     "c & b Gus Atkinson"
+    ]
+   ],
+   "bowl": [
+    [
+     "Gus Atkinson",
+     82,
+     125,
+     4
+    ],
+    [
+     "Brydon Carse",
+     72,
+     92,
+     0
+    ],
+    [
+     "Jofra Archer",
+     84,
+     119,
+     2
+    ],
+    [
+     "Shoaib Bashir",
+     36,
+     50,
+     1
+    ]
+   ]
+  },
+  {
+   "bat": "ENG",
+   "runs": 89,
+   "wk": 10,
+   "b": 125,
+   "sup": false,
+   "dec": false,
+   "tg": null,
+   "ext": {
+    "wd": 0,
+    "nb": 4,
+    "lb": 1,
+    "b": 1
+   },
+   "bats": [
+    [
+     "Zak Crawley",
+     10,
+     12,
+     "b Mitchell Starc"
+    ],
+    [
+     "Ben Duckett",
+     17,
+     13,
+     "c Travis Head b Mitchell Starc"
+    ],
+    [
+     "Ollie Pope",
+     1,
+     2,
+     "c Sean Abbott b Pat Cummins"
+    ],
+    [
+     "Joe Root",
+     7,
+     12,
+     "lbw b Mitchell Starc"
+    ],
+    [
+     "Harry Brook",
+     0,
+     2,
+     "c Cameron Green b Mitchell Starc"
+    ],
+    [
+     "Jacob Bethell",
+     0,
+     1,
+     "c †Josh Inglis b Mitchell Starc"
+    ],
+    [
+     "Jamie Smith",
+     14,
+     20,
+     "c Travis Head b Pat Cummins"
+    ],
+    [
+     "Gus Atkinson",
+     0,
+     3,
+     "lbw b Josh Hazlewood"
+    ],
+    [
+     "Brydon Carse",
+     29,
+     34,
+     "not out"
+    ],
+    [
+     "Jofra Archer",
+     2,
+     19,
+     "lbw b Josh Hazlewood"
+    ],
+    [
+     "Shoaib Bashir",
+     3,
+     11,
+     "lbw b Mitchell Starc"
+    ]
+   ],
+   "bowl": [
+    [
+     "Pat Cummins",
+     42,
+     27,
+     2
+    ],
+    [
+     "Mitchell Starc",
+     41,
+     28,
+     6
+    ],
+    [
+     "Nathan Lyon",
+     12,
+     11,
+     0
+    ],
+    [
+     "Josh Hazlewood",
+     30,
+     21,
+     2
+    ]
+   ]
+  }
+ ],
+ "score": [
+  "148 & 89",
+  "391"
+ ],
+ "res": {
+  "w": 1,
+  "txt": "Australia won by an innings and 154 runs",
+  "potm": [
+   "Steve Smith",
+   "128 (79)"
+  ]
+ },
+ "timeUp": false,
+ "comm": "26513c53",
+ "next": 0.5006073720287532
+}

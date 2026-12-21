@@ -1,0 +1,161 @@
+{
+ "id": "m13-ipl-CSKvMI-2ov-ext",
+ "cond": {
+  "v": 0,
+  "pitch": "nat",
+  "dn": "night",
+  "wx": {
+   "condition": "humid"
+  }
+ },
+ "toss": 1,
+ "xi": [
+  [
+   "Ruturaj Gaikwad*",
+   "Sanju Samson",
+   "Ayush Mhatre",
+   "Dewald Brevis",
+   "Shivam Dube",
+   "MS Dhoni",
+   "Jamie Overton",
+   "Noor Ahmad",
+   "Khaleel Ahmed",
+   "Anshul Kamboj",
+   "Matt Henry"
+  ],
+  [
+   "Rohit Sharma",
+   "Ryan Rickelton",
+   "Suryakumar Yadav",
+   "Tilak Varma",
+   "Hardik Pandya*",
+   "Quinton de Kock",
+   "Will Jacks",
+   "Mitchell Santner",
+   "Corbin Bosch",
+   "Trent Boult",
+   "Jasprit Bumrah"
+  ]
+ ],
+ "inns": [
+  {
+   "bat": "CSK",
+   "runs": 13,
+   "wk": 1,
+   "b": 12,
+   "sup": false,
+   "dec": false,
+   "tg": null,
+   "ext": {
+    "wd": 0,
+    "nb": 0,
+    "lb": 0,
+    "b": 1
+   },
+   "bats": [
+    [
+     "Ruturaj Gaikwad",
+     9,
+     7,
+     "not out"
+    ],
+    [
+     "Sanju Samson",
+     2,
+     4,
+     "lbw b Trent Boult"
+    ],
+    [
+     "Ayush Mhatre",
+     1,
+     1,
+     "not out"
+    ]
+   ],
+   "bowl": [
+    [
+     "Trent Boult",
+     6,
+     5,
+     1
+    ],
+    [
+     "Jasprit Bumrah",
+     6,
+     7,
+     0
+    ]
+   ]
+  },
+  {
+   "bat": "MI",
+   "runs": 8,
+   "wk": 2,
+   "b": 12,
+   "sup": false,
+   "dec": false,
+   "tg": 14,
+   "ext": {
+    "wd": 0,
+    "nb": 0,
+    "lb": 4,
+    "b": 0
+   },
+   "bats": [
+    [
+     "Rohit Sharma",
+     2,
+     5,
+     "b Noor Ahmad"
+    ],
+    [
+     "Ryan Rickelton",
+     0,
+     4,
+     "c Dewald Brevis b Matt Henry"
+    ],
+    [
+     "Suryakumar Yadav",
+     1,
+     1,
+     "not out"
+    ],
+    [
+     "Tilak Varma",
+     1,
+     2,
+     "not out"
+    ]
+   ],
+   "bowl": [
+    [
+     "Noor Ahmad",
+     6,
+     3,
+     1
+    ],
+    [
+     "Matt Henry",
+     6,
+     1,
+     1
+    ]
+   ]
+  }
+ ],
+ "score": [
+  "13/1 (2.0)",
+  "8/2 (2.0)"
+ ],
+ "res": {
+  "w": 0,
+  "txt": "Chennai Super Kings won by 5 runs",
+  "potm": [
+   "Matt Henry",
+   "1/1"
+  ]
+ },
+ "timeUp": false,
+ "comm": "207f95fa",
+ "next": 0.2677623911295086
+}

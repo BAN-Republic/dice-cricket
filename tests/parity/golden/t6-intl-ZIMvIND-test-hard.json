@@ -1,0 +1,445 @@
+{
+ "id": "t6-intl-ZIMvIND-test-hard",
+ "cond": {
+  "v": 37,
+  "pitch": "nat",
+  "dn": "day",
+  "wx": {
+   "condition": "clear"
+  }
+ },
+ "toss": 1,
+ "xi": [
+  [
+   "Brian Bennett",
+   "Tadiwanashe Marumani",
+   "Ryan Burl",
+   "Ben Curran",
+   "Nick Welch",
+   "Craig Ervine*",
+   "Sean Williams",
+   "Sikandar Raza",
+   "Clive Madande",
+   "Blessing Muzarabani",
+   "Richard Ngarava"
+  ],
+  [
+   "Abhishek Sharma",
+   "Yashasvi Jaiswal",
+   "Shubman Gill*",
+   "Sanju Samson",
+   "Suryakumar Yadav*",
+   "Rishabh Pant",
+   "Hardik Pandya",
+   "Ravindra Jadeja",
+   "Axar Patel",
+   "Washington Sundar",
+   "Jasprit Bumrah"
+  ]
+ ],
+ "inns": [
+  {
+   "bat": "ZIM",
+   "runs": 329,
+   "wk": 10,
+   "b": 264,
+   "sup": false,
+   "dec": false,
+   "tg": null,
+   "ext": {
+    "wd": 1,
+    "nb": 2,
+    "lb": 3,
+    "b": 1
+   },
+   "bats": [
+    [
+     "Brian Bennett",
+     42,
+     35,
+     "lbw b Ravindra Jadeja"
+    ],
+    [
+     "Tadiwanashe Marumani",
+     18,
+     13,
+     "lbw b Axar Patel"
+    ],
+    [
+     "Ryan Burl",
+     89,
+     75,
+     "c †Sanju Samson b Jasprit Bumrah"
+    ],
+    [
+     "Ben Curran",
+     65,
+     42,
+     "c Shubman Gill b Ravindra Jadeja"
+    ],
+    [
+     "Nick Welch",
+     0,
+     2,
+     "lbw b Ravindra Jadeja"
+    ],
+    [
+     "Craig Ervine",
+     73,
+     51,
+     "not out"
+    ],
+    [
+     "Sean Williams",
+     0,
+     4,
+     "c Yashasvi Jaiswal b Ravindra Jadeja"
+    ],
+    [
+     "Sikandar Raza",
+     12,
+     11,
+     "lbw b Jasprit Bumrah"
+    ],
+    [
+     "Clive Madande",
+     0,
+     1,
+     "lbw b Jasprit Bumrah"
+    ],
+    [
+     "Blessing Muzarabani",
+     11,
+     16,
+     "run out (Suryakumar Yadav)"
+    ],
+    [
+     "Richard Ngarava",
+     12,
+     16,
+     "run out (Abhishek Sharma)"
+    ]
+   ],
+   "bowl": [
+    [
+     "Ravindra Jadeja",
+     72,
+     57,
+     4
+    ],
+    [
+     "Axar Patel",
+     54,
+     67,
+     1
+    ],
+    [
+     "Washington Sundar",
+     30,
+     63,
+     0
+    ],
+    [
+     "Jasprit Bumrah",
+     108,
+     138,
+     3
+    ]
+   ]
+  },
+  {
+   "bat": "IND",
+   "runs": 494,
+   "wk": 10,
+   "b": 255,
+   "sup": false,
+   "dec": false,
+   "tg": null,
+   "ext": {
+    "wd": 5,
+    "nb": 4,
+    "lb": 0,
+    "b": 4
+   },
+   "bats": [
+    [
+     "Abhishek Sharma",
+     20,
+     8,
+     "lbw b Blessing Muzarabani"
+    ],
+    [
+     "Yashasvi Jaiswal",
+     160,
+     74,
+     "lbw b Sikandar Raza"
+    ],
+    [
+     "Shubman Gill",
+     15,
+     11,
+     "b Blessing Muzarabani"
+    ],
+    [
+     "Sanju Samson",
+     59,
+     45,
+     "b Richard Ngarava"
+    ],
+    [
+     "Suryakumar Yadav",
+     9,
+     9,
+     "run out (Sikandar Raza)"
+    ],
+    [
+     "Rishabh Pant",
+     65,
+     38,
+     "run out (Ryan Burl)"
+    ],
+    [
+     "Hardik Pandya",
+     0,
+     1,
+     "lbw b Sikandar Raza"
+    ],
+    [
+     "Ravindra Jadeja",
+     88,
+     37,
+     "lbw b Sikandar Raza"
+    ],
+    [
+     "Axar Patel",
+     14,
+     11,
+     "c Brian Bennett b Blessing Muzarabani"
+    ],
+    [
+     "Washington Sundar",
+     37,
+     12,
+     "not out"
+    ],
+    [
+     "Jasprit Bumrah",
+     14,
+     13,
+     "st †Clive Madande b Sikandar Raza"
+    ]
+   ],
+   "bowl": [
+    [
+     "Ryan Burl",
+     36,
+     86,
+     0
+    ],
+    [
+     "Sikandar Raza",
+     81,
+     153,
+     4
+    ],
+    [
+     "Blessing Muzarabani",
+     84,
+     129,
+     3
+    ],
+    [
+     "Richard Ngarava",
+     54,
+     122,
+     1
+    ]
+   ]
+  },
+  {
+   "bat": "ZIM",
+   "runs": 212,
+   "wk": 10,
+   "b": 192,
+   "sup": false,
+   "dec": false,
+   "tg": null,
+   "ext": {
+    "wd": 3,
+    "nb": 2,
+    "lb": 1,
+    "b": 1
+   },
+   "bats": [
+    [
+     "Brian Bennett",
+     15,
+     24,
+     "c Abhishek Sharma b Washington Sundar"
+    ],
+    [
+     "Tadiwanashe Marumani",
+     19,
+     17,
+     "b Ravindra Jadeja"
+    ],
+    [
+     "Ryan Burl",
+     53,
+     39,
+     "c Shubman Gill b Washington Sundar"
+    ],
+    [
+     "Ben Curran",
+     50,
+     43,
+     "b Jasprit Bumrah"
+    ],
+    [
+     "Nick Welch",
+     0,
+     3,
+     "lbw b Jasprit Bumrah"
+    ],
+    [
+     "Craig Ervine",
+     19,
+     16,
+     "lbw b Axar Patel"
+    ],
+    [
+     "Sean Williams",
+     35,
+     31,
+     "run out (Jasprit Bumrah)"
+    ],
+    [
+     "Sikandar Raza",
+     1,
+     3,
+     "c Suryakumar Yadav b Jasprit Bumrah"
+    ],
+    [
+     "Clive Madande",
+     0,
+     5,
+     "c Yashasvi Jaiswal b Ravindra Jadeja"
+    ],
+    [
+     "Blessing Muzarabani",
+     13,
+     13,
+     "lbw b Washington Sundar"
+    ]
+   ],
+   "bowl": [
+    [
+     "Ravindra Jadeja",
+     54,
+     63,
+     2
+    ],
+    [
+     "Axar Patel",
+     18,
+     22,
+     1
+    ],
+    [
+     "Washington Sundar",
+     54,
+     77,
+     3
+    ],
+    [
+     "Jasprit Bumrah",
+     66,
+     48,
+     3
+    ]
+   ]
+  },
+  {
+   "bat": "IND",
+   "runs": 48,
+   "wk": 3,
+   "b": 32,
+   "sup": false,
+   "dec": false,
+   "tg": 48,
+   "ext": {
+    "wd": 2,
+    "nb": 1,
+    "lb": 2,
+    "b": 0
+   },
+   "bats": [
+    [
+     "Abhishek Sharma",
+     4,
+     7,
+     "b Blessing Muzarabani"
+    ],
+    [
+     "Yashasvi Jaiswal",
+     0,
+     2,
+     "c Sean Williams b Richard Ngarava"
+    ],
+    [
+     "Shubman Gill",
+     23,
+     13,
+     "not out"
+    ],
+    [
+     "Sanju Samson",
+     9,
+     7,
+     "run out (Ryan Burl)"
+    ],
+    [
+     "Suryakumar Yadav",
+     7,
+     4,
+     "not out"
+    ]
+   ],
+   "bowl": [
+    [
+     "Ryan Burl",
+     8,
+     20,
+     0
+    ],
+    [
+     "Blessing Muzarabani",
+     18,
+     18,
+     1
+    ],
+    [
+     "Richard Ngarava",
+     6,
+     8,
+     1
+    ]
+   ]
+  }
+ ],
+ "score": [
+  "329 & 212",
+  "494 & 48/3"
+ ],
+ "res": {
+  "w": 1,
+  "txt": "India won by 7 wickets",
+  "potm": [
+   "Yashasvi Jaiswal",
+   "160 (74)"
+  ]
+ },
+ "timeUp": false,
+ "comm": "1e60122b",
+ "next": 0.49151784484274685
+}

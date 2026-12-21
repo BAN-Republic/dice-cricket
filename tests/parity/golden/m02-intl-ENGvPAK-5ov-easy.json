@@ -1,0 +1,233 @@
+{
+ "id": "m02-intl-ENGvPAK-5ov-easy",
+ "cond": {
+  "v": 13,
+  "pitch": "nat",
+  "dn": "day",
+  "wx": {
+   "condition": "cloudy"
+  }
+ },
+ "toss": 0,
+ "xi": [
+  [
+   "Phil Salt",
+   "Jos Buttler",
+   "Jacob Bethell",
+   "Harry Brook*",
+   "Tom Banton",
+   "Sam Curran",
+   "Will Jacks",
+   "Jamie Overton",
+   "Liam Dawson",
+   "Jofra Archer",
+   "Adil Rashid"
+  ],
+  [
+   "Sahibzada Farhan*",
+   "Saim Ayub",
+   "Fakhar Zaman",
+   "Hasan Nawaz",
+   "Khawaja Nafay",
+   "Abdul Samad",
+   "Shadab Khan",
+   "Sufiyan Moqim",
+   "Naseem Shah",
+   "Abrar Ahmed",
+   "Salman Mirza"
+  ]
+ ],
+ "inns": [
+  {
+   "bat": "ENG",
+   "runs": 35,
+   "wk": 6,
+   "b": 30,
+   "sup": false,
+   "dec": false,
+   "tg": null,
+   "ext": {
+    "wd": 6,
+    "nb": 0,
+    "lb": 0,
+    "b": 0
+   },
+   "bats": [
+    [
+     "Phil Salt",
+     2,
+     3,
+     "c Fakhar Zaman b Naseem Shah"
+    ],
+    [
+     "Jos Buttler",
+     1,
+     2,
+     "c Saim Ayub b Naseem Shah"
+    ],
+    [
+     "Jacob Bethell",
+     5,
+     8,
+     "st †Khawaja Nafay b Shadab Khan"
+    ],
+    [
+     "Harry Brook",
+     5,
+     6,
+     "lbw b Salman Mirza"
+    ],
+    [
+     "Tom Banton",
+     0,
+     2,
+     "lbw b Shadab Khan"
+    ],
+    [
+     "Sam Curran",
+     13,
+     4,
+     "not out"
+    ],
+    [
+     "Will Jacks",
+     0,
+     1,
+     "c Saim Ayub b Salman Mirza"
+    ],
+    [
+     "Jamie Overton",
+     3,
+     4,
+     "not out"
+    ]
+   ],
+   "bowl": [
+    [
+     "Saim Ayub",
+     6,
+     13,
+     0
+    ],
+    [
+     "Shadab Khan",
+     6,
+     5,
+     2
+    ],
+    [
+     "Naseem Shah",
+     6,
+     9,
+     2
+    ],
+    [
+     "Abrar Ahmed",
+     6,
+     3,
+     0
+    ],
+    [
+     "Salman Mirza",
+     6,
+     5,
+     2
+    ]
+   ]
+  },
+  {
+   "bat": "PAK",
+   "runs": 36,
+   "wk": 4,
+   "b": 19,
+   "sup": false,
+   "dec": false,
+   "tg": 36,
+   "ext": {
+    "wd": 2,
+    "nb": 0,
+    "lb": 0,
+    "b": 0
+   },
+   "bats": [
+    [
+     "Sahibzada Farhan",
+     15,
+     6,
+     "c Phil Salt b Liam Dawson"
+    ],
+    [
+     "Saim Ayub",
+     0,
+     1,
+     "c Harry Brook b Sam Curran"
+    ],
+    [
+     "Fakhar Zaman",
+     0,
+     1,
+     "c †Jos Buttler b Sam Curran"
+    ],
+    [
+     "Hasan Nawaz",
+     3,
+     4,
+     "lbw b Will Jacks"
+    ],
+    [
+     "Khawaja Nafay",
+     3,
+     2,
+     "not out"
+    ],
+    [
+     "Abdul Samad",
+     13,
+     5,
+     "not out"
+    ]
+   ],
+   "bowl": [
+    [
+     "Sam Curran",
+     6,
+     7,
+     2
+    ],
+    [
+     "Will Jacks",
+     6,
+     11,
+     1
+    ],
+    [
+     "Jamie Overton",
+     1,
+     2,
+     0
+    ],
+    [
+     "Liam Dawson",
+     6,
+     16,
+     1
+    ]
+   ]
+  }
+ ],
+ "score": [
+  "35/6 (5.0)",
+  "36/4 (3.1)"
+ ],
+ "res": {
+  "w": 1,
+  "txt": "Pakistan won by 6 wickets (11 balls left)",
+  "potm": [
+   "Shadab Khan",
+   "2/5"
+  ]
+ },
+ "timeUp": false,
+ "comm": "4113ca4c",
+ "next": 0.20887762331403792
+}

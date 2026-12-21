@@ -1,0 +1,221 @@
+{
+ "id": "m11-intl-NEDvSCO-10ov-hard",
+ "cond": {
+  "v": 39,
+  "pitch": "nat",
+  "dn": "day",
+  "wx": {
+   "condition": "clear"
+  }
+ },
+ "toss": 1,
+ "xi": [
+  [
+   "Max O'Dowd",
+   "Michael Levitt",
+   "Vikramjit Singh",
+   "Bas de Leede",
+   "Scott Edwards*",
+   "Teja Nidamanuru",
+   "Logan van Beek",
+   "Roelof van der Merwe",
+   "Aryan Dutt",
+   "Paul van Meekeren",
+   "Fred Klaassen"
+  ],
+  [
+   "George Munsey",
+   "Michael Jones",
+   "Brandon McMullen",
+   "Richie Berrington*",
+   "Matthew Cross",
+   "Michael Leask",
+   "Chris Greaves",
+   "Mark Watt",
+   "Brad Wheal",
+   "Safyaan Sharif",
+   "Brad Currie"
+  ]
+ ],
+ "inns": [
+  {
+   "bat": "NED",
+   "runs": 90,
+   "wk": 3,
+   "b": 60,
+   "sup": false,
+   "dec": false,
+   "tg": null,
+   "ext": {
+    "wd": 11,
+    "nb": 1,
+    "lb": 1,
+    "b": 0
+   },
+   "bats": [
+    [
+     "Max O'Dowd",
+     23,
+     22,
+     "c Michael Jones b Brandon McMullen"
+    ],
+    [
+     "Michael Levitt",
+     9,
+     13,
+     "b Brad Wheal"
+    ],
+    [
+     "Vikramjit Singh",
+     26,
+     14,
+     "not out"
+    ],
+    [
+     "Bas de Leede",
+     10,
+     6,
+     "c & b Brad Currie"
+    ],
+    [
+     "Scott Edwards",
+     9,
+     6,
+     "not out"
+    ]
+   ],
+   "bowl": [
+    [
+     "Brandon McMullen",
+     6,
+     16,
+     1
+    ],
+    [
+     "Chris Greaves",
+     12,
+     20,
+     0
+    ],
+    [
+     "Mark Watt",
+     6,
+     12,
+     0
+    ],
+    [
+     "Brad Wheal",
+     12,
+     9,
+     1
+    ],
+    [
+     "Safyaan Sharif",
+     12,
+     12,
+     0
+    ],
+    [
+     "Brad Currie",
+     12,
+     20,
+     1
+    ]
+   ]
+  },
+  {
+   "bat": "SCO",
+   "runs": 93,
+   "wk": 2,
+   "b": 55,
+   "sup": false,
+   "dec": false,
+   "tg": 91,
+   "ext": {
+    "wd": 11,
+    "nb": 1,
+    "lb": 6,
+    "b": 4
+   },
+   "bats": [
+    [
+     "George Munsey",
+     12,
+     14,
+     "lbw b Bas de Leede"
+    ],
+    [
+     "Michael Jones",
+     4,
+     4,
+     "lbw b Logan van Beek"
+    ],
+    [
+     "Brandon McMullen",
+     29,
+     22,
+     "not out"
+    ],
+    [
+     "Richie Berrington",
+     26,
+     16,
+     "not out"
+    ]
+   ],
+   "bowl": [
+    [
+     "Bas de Leede",
+     12,
+     20,
+     1
+    ],
+    [
+     "Logan van Beek",
+     12,
+     14,
+     1
+    ],
+    [
+     "Roelof van der Merwe",
+     12,
+     11,
+     0
+    ],
+    [
+     "Aryan Dutt",
+     6,
+     13,
+     0
+    ],
+    [
+     "Paul van Meekeren",
+     7,
+     11,
+     0
+    ],
+    [
+     "Fred Klaassen",
+     6,
+     14,
+     0
+    ]
+   ]
+  }
+ ],
+ "score": [
+  "90/3 (10.0)",
+  "93/2 (9.1)"
+ ],
+ "res": {
+  "w": 1,
+  "txt": "Scotland won by 8 wickets (5 balls left)",
+  "potm": [
+   "Brandon McMullen",
+   "29* (22)"
+  ]
+ },
+ "timeUp": false,
+ "comm": "8bbad953",
+ "next": 0.8206565356813371
+}

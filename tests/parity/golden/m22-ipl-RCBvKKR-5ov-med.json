@@ -1,0 +1,269 @@
+{
+ "id": "m22-ipl-RCBvKKR-5ov-med",
+ "cond": {
+  "v": 5,
+  "pitch": "nat",
+  "dn": "night",
+  "wx": {
+   "condition": "overcast"
+  }
+ },
+ "toss": 1,
+ "xi": [
+  [
+   "Phil Salt",
+   "Virat Kohli",
+   "Rajat Patidar*",
+   "Venkatesh Iyer",
+   "Jitesh Sharma",
+   "Tim David",
+   "Krunal Pandya",
+   "Bhuvneshwar Kumar",
+   "Josh Hazlewood",
+   "Rasikh Salam Dar",
+   "Suyash Sharma"
+  ],
+  [
+   "Tim Seifert",
+   "Sunil Narine",
+   "Finn Allen",
+   "Ajinkya Rahane*",
+   "Cameron Green",
+   "Rinku Singh",
+   "Rovman Powell",
+   "Ramandeep Singh",
+   "Varun Chakaravarthy",
+   "Harshit Rana",
+   "Matheesha Pathirana"
+  ]
+ ],
+ "inns": [
+  {
+   "bat": "KKR",
+   "runs": 28,
+   "wk": 8,
+   "b": 30,
+   "sup": false,
+   "dec": false,
+   "tg": null,
+   "ext": {
+    "wd": 1,
+    "nb": 1,
+    "lb": 0,
+    "b": 0
+   },
+   "bats": [
+    [
+     "Tim Seifert",
+     4,
+     4,
+     "c †Jitesh Sharma b Bhuvneshwar Kumar"
+    ],
+    [
+     "Sunil Narine",
+     5,
+     7,
+     "c & b Krunal Pandya"
+    ],
+    [
+     "Finn Allen",
+     0,
+     1,
+     "c Suyash Sharma b Bhuvneshwar Kumar"
+    ],
+    [
+     "Ajinkya Rahane",
+     0,
+     1,
+     "c Rajat Patidar b Bhuvneshwar Kumar"
+    ],
+    [
+     "Cameron Green",
+     0,
+     2,
+     "b Josh Hazlewood"
+    ],
+    [
+     "Rinku Singh",
+     0,
+     1,
+     "lbw b Josh Hazlewood"
+    ],
+    [
+     "Rovman Powell",
+     10,
+     5,
+     "not out"
+    ],
+    [
+     "Ramandeep Singh",
+     4,
+     2,
+     "c †Jitesh Sharma b Rasikh Salam Dar"
+    ],
+    [
+     "Varun Chakaravarthy",
+     1,
+     4,
+     "run out (Rasikh Salam Dar)"
+    ],
+    [
+     "Harshit Rana",
+     2,
+     4,
+     "not out"
+    ]
+   ],
+   "bowl": [
+    [
+     "Krunal Pandya",
+     6,
+     10,
+     1
+    ],
+    [
+     "Bhuvneshwar Kumar",
+     6,
+     4,
+     3
+    ],
+    [
+     "Josh Hazlewood",
+     6,
+     3,
+     2
+    ],
+    [
+     "Rasikh Salam Dar",
+     6,
+     6,
+     1
+    ],
+    [
+     "Suyash Sharma",
+     6,
+     5,
+     0
+    ]
+   ]
+  },
+  {
+   "bat": "RCB",
+   "runs": 31,
+   "wk": 7,
+   "b": 29,
+   "sup": false,
+   "dec": false,
+   "tg": 29,
+   "ext": {
+    "wd": 0,
+    "nb": 1,
+    "lb": 0,
+    "b": 0
+   },
+   "bats": [
+    [
+     "Phil Salt",
+     0,
+     2,
+     "lbw b Sunil Narine"
+    ],
+    [
+     "Virat Kohli",
+     0,
+     1,
+     "c Cameron Green b Sunil Narine"
+    ],
+    [
+     "Rajat Patidar",
+     5,
+     6,
+     "c & b Cameron Green"
+    ],
+    [
+     "Venkatesh Iyer",
+     1,
+     2,
+     "run out (Finn Allen)"
+    ],
+    [
+     "Jitesh Sharma",
+     0,
+     2,
+     "c Ajinkya Rahane b Harshit Rana"
+    ],
+    [
+     "Tim David",
+     12,
+     6,
+     "not out"
+    ],
+    [
+     "Krunal Pandya",
+     4,
+     7,
+     "c Sunil Narine b Ramandeep Singh"
+    ],
+    [
+     "Bhuvneshwar Kumar",
+     2,
+     2,
+     "c Cameron Green b Ramandeep Singh"
+    ],
+    [
+     "Josh Hazlewood",
+     6,
+     2,
+     "not out"
+    ]
+   ],
+   "bowl": [
+    [
+     "Sunil Narine",
+     6,
+     3,
+     2
+    ],
+    [
+     "Cameron Green",
+     6,
+     7,
+     1
+    ],
+    [
+     "Ramandeep Singh",
+     5,
+     9,
+     2
+    ],
+    [
+     "Varun Chakaravarthy",
+     6,
+     9,
+     0
+    ],
+    [
+     "Harshit Rana",
+     6,
+     3,
+     1
+    ]
+   ]
+  }
+ ],
+ "score": [
+  "31/7 (4.5)",
+  "28/8 (5.0)"
+ ],
+ "res": {
+  "w": 0,
+  "txt": "Royal Challengers Bengaluru won by 3 wickets (1 ball left)",
+  "potm": [
+   "Bhuvneshwar Kumar",
+   "3/4"
+  ]
+ },
+ "timeUp": false,
+ "comm": "d2c557ce",
+ "next": 0.7503443306777626
+}

@@ -1,0 +1,87 @@
+{
+ "id": "m14-intl-ENGvPAK-5ov-ext",
+ "cond": {
+  "v": 11,
+  "pitch": "nat",
+  "dn": "day",
+  "wx": {
+   "condition": "clear"
+  }
+ },
+ "toss": 1,
+ "xi": [
+  [
+   "Phil Salt",
+   "Jos Buttler",
+   "Jacob Bethell",
+   "Harry Brook*",
+   "Tom Banton",
+   "Sam Curran",
+   "Will Jacks",
+   "Jamie Overton",
+   "Liam Dawson",
+   "Jofra Archer",
+   "Adil Rashid"
+  ],
+  [
+   "Sahibzada Farhan*",
+   "Saim Ayub",
+   "Fakhar Zaman",
+   "Hasan Nawaz",
+   "Khawaja Nafay",
+   "Abdul Samad",
+   "Shadab Khan",
+   "Sufiyan Moqim",
+   "Naseem Shah",
+   "Abrar Ahmed",
+   "Salman Mirza"
+  ]
+ ],
+ "inns": [
+  {
+   "bat": "PAK",
+   "runs": 20000,
+   "wk": 0,
+   "b": 1,
+   "sup": false,
+   "dec": false,
+   "tg": null,
+   "ext": {
+    "wd": 0,
+    "nb": 19999,
+    "lb": 1,
+    "b": 0
+   },
+   "bats": [
+    [
+     "Sahibzada Farhan",
+     0,
+     1,
+     "not out"
+    ],
+    [
+     "Saim Ayub",
+     0,
+     19999,
+     "not out"
+    ]
+   ],
+   "bowl": [
+    [
+     "Jofra Archer",
+     1,
+     19999,
+     0
+    ]
+   ]
+  }
+ ],
+ "score": [
+  "Yet to bat",
+  "20000/0 (0.1)"
+ ],
+ "res": null,
+ "timeUp": false,
+ "comm": "7c7e8603",
+ "next": 0.3107761279679835
+}

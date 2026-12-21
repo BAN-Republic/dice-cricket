@@ -1,0 +1,221 @@
+{
+ "id": "o1-intl-AUSvENG-10ov-odi-med",
+ "cond": {
+  "v": 6,
+  "pitch": "nat",
+  "dn": "night",
+  "wx": {
+   "condition": "humid"
+  }
+ },
+ "toss": 1,
+ "xi": [
+  [
+   "Travis Head",
+   "Mitchell Marsh*",
+   "Marnus Labuschagne",
+   "Cameron Green",
+   "Josh Inglis",
+   "Alex Carey",
+   "Aaron Hardie",
+   "Pat Cummins",
+   "Mitchell Starc",
+   "Adam Zampa",
+   "Josh Hazlewood"
+  ],
+  [
+   "Phil Salt",
+   "Jamie Smith",
+   "Joe Root",
+   "Harry Brook*",
+   "Jacob Bethell",
+   "Will Jacks",
+   "Sam Curran",
+   "Jamie Overton",
+   "Liam Dawson",
+   "Jofra Archer",
+   "Gus Atkinson"
+  ]
+ ],
+ "inns": [
+  {
+   "bat": "ENG",
+   "runs": 51,
+   "wk": 10,
+   "b": 32,
+   "sup": false,
+   "dec": false,
+   "tg": null,
+   "ext": {
+    "wd": 2,
+    "nb": 0,
+    "lb": 0,
+    "b": 0
+   },
+   "bats": [
+    [
+     "Phil Salt",
+     5,
+     4,
+     "run out (Alex Carey)"
+    ],
+    [
+     "Jamie Smith",
+     3,
+     2,
+     "run out (Josh Hazlewood)"
+    ],
+    [
+     "Joe Root",
+     4,
+     2,
+     "b Pat Cummins"
+    ],
+    [
+     "Harry Brook",
+     0,
+     1,
+     "lbw b Mitchell Starc"
+    ],
+    [
+     "Jacob Bethell",
+     14,
+     6,
+     "b Pat Cummins"
+    ],
+    [
+     "Will Jacks",
+     0,
+     1,
+     "lbw b Pat Cummins"
+    ],
+    [
+     "Sam Curran",
+     17,
+     8,
+     "lbw b Josh Hazlewood"
+    ],
+    [
+     "Jamie Overton",
+     2,
+     3,
+     "c Mitchell Marsh b Adam Zampa"
+    ],
+    [
+     "Liam Dawson",
+     0,
+     2,
+     "c †Josh Inglis b Mitchell Starc"
+    ],
+    [
+     "Jofra Archer",
+     0,
+     2,
+     "lbw b Adam Zampa"
+    ],
+    [
+     "Gus Atkinson",
+     4,
+     1,
+     "not out"
+    ]
+   ],
+   "bowl": [
+    [
+     "Pat Cummins",
+     12,
+     19,
+     3
+    ],
+    [
+     "Mitchell Starc",
+     8,
+     16,
+     2
+    ],
+    [
+     "Adam Zampa",
+     6,
+     6,
+     2
+    ],
+    [
+     "Josh Hazlewood",
+     6,
+     10,
+     1
+    ]
+   ]
+  },
+  {
+   "bat": "AUS",
+   "runs": 53,
+   "wk": 1,
+   "b": 27,
+   "sup": false,
+   "dec": false,
+   "tg": 52,
+   "ext": {
+    "wd": 2,
+    "nb": 4,
+    "lb": 1,
+    "b": 0
+   },
+   "bats": [
+    [
+     "Travis Head",
+     15,
+     9,
+     "c †Jamie Smith b Jofra Archer"
+    ],
+    [
+     "Mitchell Marsh",
+     26,
+     17,
+     "not out"
+    ],
+    [
+     "Marnus Labuschagne",
+     5,
+     5,
+     "not out"
+    ]
+   ],
+   "bowl": [
+    [
+     "Liam Dawson",
+     6,
+     13,
+     0
+    ],
+    [
+     "Jofra Archer",
+     9,
+     12,
+     1
+    ],
+    [
+     "Gus Atkinson",
+     12,
+     27,
+     0
+    ]
+   ]
+  }
+ ],
+ "score": [
+  "53/1 (4.3)",
+  "51 (5.2)"
+ ],
+ "res": {
+  "w": 0,
+  "txt": "Australia won by 9 wickets (33 balls left)",
+  "potm": [
+   "Pat Cummins",
+   "3/19"
+  ]
+ },
+ "timeUp": false,
+ "comm": "cdcd2f16",
+ "next": 0.324788425816223
+}

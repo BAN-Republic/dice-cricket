@@ -1,0 +1,185 @@
+{
+ "id": "m09-intl-AFGvWI-2ov-hard",
+ "cond": {
+  "v": 36,
+  "pitch": "nat",
+  "dn": "day",
+  "wx": {
+   "condition": "cloudy"
+  }
+ },
+ "toss": 0,
+ "xi": [
+  [
+   "Rahmanullah Gurbaz",
+   "Ibrahim Zadran",
+   "Hashmatullah Shahidi*",
+   "Sediqullah Atal",
+   "Azmatullah Omarzai",
+   "Rahmat Shah",
+   "Mohammad Nabi",
+   "Gulbadin Naib",
+   "Rashid Khan*",
+   "Noor Ahmad",
+   "Fazalhaq Farooqi"
+  ],
+  [
+   "Shai Hope*",
+   "Shimron Hetmyer",
+   "Kyle Mayers",
+   "Jason Holder",
+   "Roston Chase*",
+   "Romario Shepherd",
+   "Justin Greaves",
+   "Akeal Hosein",
+   "Alzarri Joseph",
+   "Jayden Seales",
+   "Shamar Joseph"
+  ]
+ ],
+ "inns": [
+  {
+   "bat": "WI",
+   "runs": 32,
+   "wk": 3,
+   "b": 12,
+   "sup": false,
+   "dec": false,
+   "tg": null,
+   "ext": {
+    "wd": 0,
+    "nb": 0,
+    "lb": 0,
+    "b": 0
+   },
+   "bats": [
+    [
+     "Shai Hope",
+     0,
+     1,
+     "lbw b Rashid Khan"
+    ],
+    [
+     "Shimron Hetmyer",
+     0,
+     1,
+     "b Rashid Khan"
+    ],
+    [
+     "Kyle Mayers",
+     13,
+     4,
+     "not out"
+    ],
+    [
+     "Jason Holder",
+     7,
+     4,
+     "lbw b Noor Ahmad"
+    ],
+    [
+     "Roston Chase",
+     12,
+     2,
+     "not out"
+    ]
+   ],
+   "bowl": [
+    [
+     "Rashid Khan",
+     6,
+     7,
+     2
+    ],
+    [
+     "Noor Ahmad",
+     6,
+     25,
+     1
+    ]
+   ]
+  },
+  {
+   "bat": "AFG",
+   "runs": 20,
+   "wk": 4,
+   "b": 12,
+   "sup": false,
+   "dec": false,
+   "tg": 33,
+   "ext": {
+    "wd": 0,
+    "nb": 0,
+    "lb": 0,
+    "b": 0
+   },
+   "bats": [
+    [
+     "Rahmanullah Gurbaz",
+     6,
+     4,
+     "b Shamar Joseph"
+    ],
+    [
+     "Ibrahim Zadran",
+     0,
+     1,
+     "run out (Jason Holder)"
+    ],
+    [
+     "Hashmatullah Shahidi",
+     3,
+     2,
+     "c Akeal Hosein b Alzarri Joseph"
+    ],
+    [
+     "Sediqullah Atal",
+     2,
+     1,
+     "not out"
+    ],
+    [
+     "Azmatullah Omarzai",
+     8,
+     3,
+     "b Alzarri Joseph"
+    ],
+    [
+     "Rahmat Shah",
+     1,
+     1,
+     "not out"
+    ]
+   ],
+   "bowl": [
+    [
+     "Alzarri Joseph",
+     6,
+     11,
+     2
+    ],
+    [
+     "Shamar Joseph",
+     6,
+     9,
+     1
+    ]
+   ]
+  }
+ ],
+ "score": [
+  "20/4 (2.0)",
+  "32/3 (2.0)"
+ ],
+ "res": {
+  "w": 1,
+  "txt": "West Indies won by 12 runs",
+  "potm": [
+   "Alzarri Joseph",
+   "2/11"
+  ]
+ },
+ "timeUp": false,
+ "comm": "f3f2ac4d",
+ "next": 0.15146262967027724
+}

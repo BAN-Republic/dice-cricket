@@ -10,3 +10,6 @@ coverage/
 playwright-report/
 test-results/
 package-lock.json
+
+# generated parity goldens — byte-exact output of record-legacy.ts
+tests/parity/golden/

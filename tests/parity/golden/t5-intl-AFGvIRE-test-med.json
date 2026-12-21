@@ -1,0 +1,384 @@
+{
+ "id": "t5-intl-AFGvIRE-test-med",
+ "cond": {
+  "v": 35,
+  "pitch": "nat",
+  "dn": "night",
+  "wx": {
+   "condition": "cloudy"
+  }
+ },
+ "toss": 1,
+ "xi": [
+  [
+   "Ibrahim Zadran",
+   "Sediqullah Atal",
+   "Rahmat Shah",
+   "Hashmatullah Shahidi*",
+   "Afsar Zazai",
+   "Ismat Alam",
+   "Azmatullah Omarzai",
+   "Rashid Khan",
+   "Zia-ur-Rehman",
+   "Naveed Zadran",
+   "Yamin Ahmadzai"
+  ],
+  [
+   "Andrew Balbirnie*",
+   "Peter Moor",
+   "Paul Stirling",
+   "Harry Tector",
+   "Lorcan Tucker",
+   "Curtis Campher",
+   "Andy McBrine",
+   "Mark Adair",
+   "Barry McCarthy",
+   "Matthew Humphreys",
+   "Craig Young"
+  ]
+ ],
+ "inns": [
+  {
+   "bat": "AFG",
+   "runs": 93,
+   "wk": 10,
+   "b": 90,
+   "sup": false,
+   "dec": false,
+   "tg": null,
+   "ext": {
+    "wd": 2,
+    "nb": 0,
+    "lb": 0,
+    "b": 1
+   },
+   "bats": [
+    [
+     "Ibrahim Zadran",
+     2,
+     3,
+     "lbw b Mark Adair"
+    ],
+    [
+     "Sediqullah Atal",
+     3,
+     6,
+     "c Andrew Balbirnie b Craig Young"
+    ],
+    [
+     "Rahmat Shah",
+     0,
+     2,
+     "b Mark Adair"
+    ],
+    [
+     "Hashmatullah Shahidi",
+     3,
+     7,
+     "c Paul Stirling b Andy McBrine"
+    ],
+    [
+     "Afsar Zazai",
+     24,
+     15,
+     "b Andy McBrine"
+    ],
+    [
+     "Ismat Alam",
+     38,
+     21,
+     "st †Lorcan Tucker b Andy McBrine"
+    ],
+    [
+     "Azmatullah Omarzai",
+     0,
+     2,
+     "c Andrew Balbirnie b Andy McBrine"
+    ],
+    [
+     "Rashid Khan",
+     14,
+     16,
+     "lbw b Andy McBrine"
+    ],
+    [
+     "Zia-ur-Rehman",
+     1,
+     4,
+     "c †Lorcan Tucker b Craig Young"
+    ],
+    [
+     "Naveed Zadran",
+     2,
+     6,
+     "not out"
+    ],
+    [
+     "Yamin Ahmadzai",
+     3,
+     8,
+     "c & b Mark Adair"
+    ]
+   ],
+   "bowl": [
+    [
+     "Andy McBrine",
+     42,
+     51,
+     5
+    ],
+    [
+     "Mark Adair",
+     24,
+     21,
+     3
+    ],
+    [
+     "Barry McCarthy",
+     6,
+     10,
+     0
+    ],
+    [
+     "Craig Young",
+     18,
+     10,
+     2
+    ]
+   ]
+  },
+  {
+   "bat": "IRE",
+   "runs": 398,
+   "wk": 10,
+   "b": 255,
+   "sup": false,
+   "dec": false,
+   "tg": null,
+   "ext": {
+    "wd": 6,
+    "nb": 1,
+    "lb": 2,
+    "b": 0
+   },
+   "bats": [
+    [
+     "Andrew Balbirnie",
+     44,
+     27,
+     "c Ismat Alam b Rashid Khan"
+    ],
+    [
+     "Peter Moor",
+     5,
+     5,
+     "b Rashid Khan"
+    ],
+    [
+     "Paul Stirling",
+     96,
+     50,
+     "c Ismat Alam b Zia-ur-Rehman"
+    ],
+    [
+     "Harry Tector",
+     38,
+     23,
+     "c & b Zia-ur-Rehman"
+    ],
+    [
+     "Lorcan Tucker",
+     41,
+     16,
+     "c Sediqullah Atal b Yamin Ahmadzai"
+    ],
+    [
+     "Curtis Campher",
+     14,
+     17,
+     "c Hashmatullah Shahidi b Rashid Khan"
+    ],
+    [
+     "Andy McBrine",
+     8,
+     6,
+     "c Sediqullah Atal b Rashid Khan"
+    ],
+    [
+     "Mark Adair",
+     23,
+     9,
+     "c Hashmatullah Shahidi b Zia-ur-Rehman"
+    ],
+    [
+     "Barry McCarthy",
+     6,
+     6,
+     "lbw b Rashid Khan"
+    ],
+    [
+     "Matthew Humphreys",
+     38,
+     48,
+     "c Rahmat Shah b Yamin Ahmadzai"
+    ],
+    [
+     "Craig Young",
+     76,
+     49,
+     "not out"
+    ]
+   ],
+   "bowl": [
+    [
+     "Azmatullah Omarzai",
+     78,
+     163,
+     0
+    ],
+    [
+     "Rashid Khan",
+     96,
+     83,
+     5
+    ],
+    [
+     "Zia-ur-Rehman",
+     48,
+     97,
+     3
+    ],
+    [
+     "Yamin Ahmadzai",
+     33,
+     53,
+     2
+    ]
+   ]
+  },
+  {
+   "bat": "AFG",
+   "runs": 154,
+   "wk": 10,
+   "b": 116,
+   "sup": false,
+   "dec": false,
+   "tg": null,
+   "ext": {
+    "wd": 7,
+    "nb": 2,
+    "lb": 6,
+    "b": 4
+   },
+   "bats": [
+    [
+     "Ibrahim Zadran",
+     16,
+     16,
+     "c Peter Moor b Craig Young"
+    ],
+    [
+     "Sediqullah Atal",
+     1,
+     2,
+     "b Andy McBrine"
+    ],
+    [
+     "Rahmat Shah",
+     21,
+     16,
+     "c Barry McCarthy b Andy McBrine"
+    ],
+    [
+     "Hashmatullah Shahidi",
+     0,
+     1,
+     "b Craig Young"
+    ],
+    [
+     "Afsar Zazai",
+     13,
+     8,
+     "b Mark Adair"
+    ],
+    [
+     "Ismat Alam",
+     21,
+     15,
+     "c Andy McBrine b Barry McCarthy"
+    ],
+    [
+     "Azmatullah Omarzai",
+     0,
+     1,
+     "c Craig Young b Mark Adair"
+    ],
+    [
+     "Rashid Khan",
+     39,
+     29,
+     "lbw b Mark Adair"
+    ],
+    [
+     "Zia-ur-Rehman",
+     10,
+     13,
+     "run out (Barry McCarthy)"
+    ],
+    [
+     "Naveed Zadran",
+     14,
+     15,
+     "lbw b Mark Adair"
+    ],
+    [
+     "Yamin Ahmadzai",
+     0,
+     2,
+     "not out"
+    ]
+   ],
+   "bowl": [
+    [
+     "Andy McBrine",
+     48,
+     67,
+     2
+    ],
+    [
+     "Mark Adair",
+     32,
+     25,
+     4
+    ],
+    [
+     "Barry McCarthy",
+     18,
+     14,
+     1
+    ],
+    [
+     "Craig Young",
+     18,
+     38,
+     2
+    ]
+   ]
+  }
+ ],
+ "score": [
+  "93 & 154",
+  "398"
+ ],
+ "res": {
+  "w": 1,
+  "txt": "Ireland won by an innings and 151 runs",
+  "potm": [
+   "Paul Stirling",
+   "96 (50)"
+  ]
+ },
+ "timeUp": false,
+ "comm": "d621d6ae",
+ "next": 0.6322684604674578
+}

@@ -1,0 +1,269 @@
+{
+ "id": "m19-hundred-MILvSB-10ov-easy",
+ "cond": {
+  "v": 11,
+  "pitch": "nat",
+  "dn": "day",
+  "wx": {
+   "condition": "humid"
+  }
+ },
+ "toss": 0,
+ "xi": [
+  [
+   "Will Jacks",
+   "Jordan Cox",
+   "Sam Billings*",
+   "Donovan Ferreira",
+   "Sam Curran",
+   "Tom Curran",
+   "Danny Lamb",
+   "Rashid Khan",
+   "Saqib Mahmood",
+   "Gus Atkinson",
+   "Nathan Sowter"
+  ],
+  [
+   "James Vince*",
+   "Finn Allen",
+   "Laurie Evans",
+   "Leus du Plooy",
+   "Michael Bracewell",
+   "Chris Jordan",
+   "Craig Overton",
+   "Rehan Ahmed",
+   "Jofra Archer",
+   "Tymal Mills",
+   "Danny Briggs"
+  ]
+ ],
+ "inns": [
+  {
+   "bat": "MIL",
+   "runs": 89,
+   "wk": 8,
+   "b": 60,
+   "sup": false,
+   "dec": false,
+   "tg": null,
+   "ext": {
+    "wd": 5,
+    "nb": 1,
+    "lb": 4,
+    "b": 4
+   },
+   "bats": [
+    [
+     "Will Jacks",
+     5,
+     4,
+     "c Chris Jordan b Jofra Archer"
+    ],
+    [
+     "Jordan Cox",
+     36,
+     25,
+     "c Michael Bracewell b Tymal Mills"
+    ],
+    [
+     "Sam Billings",
+     8,
+     6,
+     "b Rehan Ahmed"
+    ],
+    [
+     "Donovan Ferreira",
+     7,
+     5,
+     "b Rehan Ahmed"
+    ],
+    [
+     "Sam Curran",
+     6,
+     5,
+     "c & b Danny Briggs"
+    ],
+    [
+     "Tom Curran",
+     0,
+     1,
+     "c Finn Allen b Danny Briggs"
+    ],
+    [
+     "Danny Lamb",
+     2,
+     3,
+     "b Craig Overton"
+    ],
+    [
+     "Rashid Khan",
+     1,
+     4,
+     "c Tymal Mills b Craig Overton"
+    ],
+    [
+     "Saqib Mahmood",
+     6,
+     4,
+     "not out"
+    ],
+    [
+     "Gus Atkinson",
+     4,
+     4,
+     "not out"
+    ]
+   ],
+   "bowl": [
+    [
+     "Craig Overton",
+     12,
+     13,
+     2
+    ],
+    [
+     "Rehan Ahmed",
+     12,
+     26,
+     2
+    ],
+    [
+     "Jofra Archer",
+     12,
+     12,
+     1
+    ],
+    [
+     "Tymal Mills",
+     12,
+     17,
+     1
+    ],
+    [
+     "Danny Briggs",
+     12,
+     13,
+     2
+    ]
+   ]
+  },
+  {
+   "bat": "SB",
+   "runs": 90,
+   "wk": 7,
+   "b": 53,
+   "sup": false,
+   "dec": false,
+   "tg": 90,
+   "ext": {
+    "wd": 3,
+    "nb": 1,
+    "lb": 4,
+    "b": 0
+   },
+   "bats": [
+    [
+     "James Vince",
+     44,
+     25,
+     "st †Jordan Cox b Nathan Sowter"
+    ],
+    [
+     "Finn Allen",
+     1,
+     2,
+     "run out (Sam Billings)"
+    ],
+    [
+     "Laurie Evans",
+     2,
+     3,
+     "c Sam Billings b Rashid Khan"
+    ],
+    [
+     "Leus du Plooy",
+     16,
+     10,
+     "c †Jordan Cox b Gus Atkinson"
+    ],
+    [
+     "Michael Bracewell",
+     5,
+     4,
+     "b Sam Curran"
+    ],
+    [
+     "Chris Jordan",
+     8,
+     5,
+     "not out"
+    ],
+    [
+     "Craig Overton",
+     4,
+     2,
+     "lbw b Nathan Sowter"
+    ],
+    [
+     "Rehan Ahmed",
+     1,
+     2,
+     "c Donovan Ferreira b Tom Curran"
+    ],
+    [
+     "Jofra Archer",
+     1,
+     1,
+     "not out"
+    ]
+   ],
+   "bowl": [
+    [
+     "Sam Curran",
+     12,
+     24,
+     1
+    ],
+    [
+     "Tom Curran",
+     11,
+     28,
+     1
+    ],
+    [
+     "Rashid Khan",
+     6,
+     4,
+     1
+    ],
+    [
+     "Gus Atkinson",
+     12,
+     10,
+     1
+    ],
+    [
+     "Nathan Sowter",
+     12,
+     20,
+     2
+    ]
+   ]
+  }
+ ],
+ "score": [
+  "89/8 (10.0)",
+  "90/7 (8.5)"
+ ],
+ "res": {
+  "w": 1,
+  "txt": "Southern Brave won by 3 wickets (7 balls left)",
+  "potm": [
+   "James Vince",
+   "44 (25)"
+  ]
+ },
+ "timeUp": false,
+ "comm": "9a076d7c",
+ "next": 0.6079145374242216
+}

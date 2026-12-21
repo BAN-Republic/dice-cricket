@@ -1,0 +1,125 @@
+{
+ "id": "m16-psl-LQvIU-1ov-easy",
+ "cond": {
+  "v": 25,
+  "pitch": "nat",
+  "dn": "day",
+  "wx": {
+   "condition": "sunny"
+  }
+ },
+ "toss": 0,
+ "xi": [
+  [
+   "Fakhar Zaman",
+   "Abdullah Shafique",
+   "Mohammad Naeem",
+   "Sam Billings",
+   "Sikandar Raza",
+   "Asif Ali",
+   "Shaheen Shah Afridi*",
+   "Haris Rauf",
+   "Zaman Khan",
+   "Rishad Hossain",
+   "Salman Mirza"
+  ],
+  [
+   "Shadab Khan*",
+   "Andries Gous",
+   "Sahibzada Farhan",
+   "Colin Munro",
+   "Haider Ali",
+   "Imad Wasim",
+   "Jason Holder",
+   "Faheem Ashraf",
+   "Naseem Shah",
+   "Ben Dwarshuis",
+   "Salman Irshad"
+  ]
+ ],
+ "inns": [
+  {
+   "bat": "LQ",
+   "runs": 22,
+   "wk": 0,
+   "b": 6,
+   "sup": false,
+   "dec": false,
+   "tg": null,
+   "ext": {
+    "wd": 2,
+    "nb": 0,
+    "lb": 0,
+    "b": 0
+   },
+   "bats": [
+    [
+     "Fakhar Zaman",
+     19,
+     5,
+     "not out"
+    ],
+    [
+     "Abdullah Shafique",
+     1,
+     1,
+     "not out"
+    ]
+   ],
+   "bowl": [
+    [
+     "Salman Irshad",
+     6,
+     22,
+     0
+    ]
+   ]
+  },
+  {
+   "bat": "IU",
+   "runs": 23,
+   "wk": 0,
+   "b": 5,
+   "sup": false,
+   "dec": false,
+   "tg": 23,
+   "ext": {
+    "wd": 1,
+    "nb": 0,
+    "lb": 0,
+    "b": 0
+   },
+   "bats": [
+    [
+     "Shadab Khan",
+     22,
+     5,
+     "not out"
+    ]
+   ],
+   "bowl": [
+    [
+     "Zaman Khan",
+     5,
+     23,
+     0
+    ]
+   ]
+  }
+ ],
+ "score": [
+  "22/0 (1.0)",
+  "23/0 (0.5)"
+ ],
+ "res": {
+  "w": 1,
+  "txt": "Islamabad United won by 10 wickets (1 ball left)",
+  "potm": [
+   "Shadab Khan",
+   "22* (5)"
+  ]
+ },
+ "timeUp": false,
+ "comm": "ee418a12",
+ "next": 0.31683540833182633
+}

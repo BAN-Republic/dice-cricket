@@ -1,0 +1,178 @@
+{
+ "id": "t7-intl-NZvENG-test-ext",
+ "cond": {
+  "v": 21,
+  "pitch": "nat",
+  "dn": "day",
+  "wx": {
+   "condition": "humid"
+  }
+ },
+ "toss": 1,
+ "xi": [
+  [
+   "Tom Latham*",
+   "Devon Conway",
+   "Will Young",
+   "Rachin Ravindra",
+   "Daryl Mitchell",
+   "Glenn Phillips",
+   "Tom Blundell",
+   "Mitchell Santner",
+   "Matt Henry",
+   "Jacob Duffy",
+   "Will O'Rourke"
+  ],
+  [
+   "Joe Root*",
+   "Harry Brook",
+   "Jos Buttler",
+   "Phil Salt",
+   "Will Jacks",
+   "Jacob Bethell",
+   "Sam Curran",
+   "Jamie Overton",
+   "Gus Atkinson",
+   "Jofra Archer",
+   "Adil Rashid"
+  ]
+ ],
+ "inns": [
+  {
+   "bat": "ENG",
+   "runs": 381,
+   "wk": 4,
+   "b": 432,
+   "sup": false,
+   "dec": true,
+   "tg": null,
+   "ext": {
+    "wd": 26,
+    "nb": 7,
+    "lb": 5,
+    "b": 3
+   },
+   "bats": [
+    [
+     "Joe Root",
+     139,
+     195,
+     "b Jacob Duffy"
+    ],
+    [
+     "Harry Brook",
+     9,
+     7,
+     "run out (Daryl Mitchell)"
+    ],
+    [
+     "Jos Buttler",
+     106,
+     132,
+     "c Rachin Ravindra b Glenn Phillips"
+    ],
+    [
+     "Phil Salt",
+     62,
+     64,
+     "c Rachin Ravindra b Will O'Rourke"
+    ],
+    [
+     "Will Jacks",
+     20,
+     34,
+     "not out"
+    ],
+    [
+     "Jacob Bethell",
+     4,
+     7,
+     "not out"
+    ]
+   ],
+   "bowl": [
+    [
+     "Rachin Ravindra",
+     6,
+     5,
+     0
+    ],
+    [
+     "Glenn Phillips",
+     18,
+     23,
+     1
+    ],
+    [
+     "Mitchell Santner",
+     30,
+     38,
+     0
+    ],
+    [
+     "Matt Henry",
+     216,
+     132,
+     0
+    ],
+    [
+     "Jacob Duffy",
+     48,
+     63,
+     1
+    ],
+    [
+     "Will O'Rourke",
+     114,
+     112,
+     1
+    ]
+   ]
+  },
+  {
+   "bat": "NZ",
+   "runs": 19533,
+   "wk": 0,
+   "b": 2,
+   "sup": false,
+   "dec": false,
+   "tg": null,
+   "ext": {
+    "wd": 0,
+    "nb": 19532,
+    "lb": 0,
+    "b": 0
+   },
+   "bats": [
+    [
+     "Tom Latham",
+     1,
+     2,
+     "not out"
+    ],
+    [
+     "Devon Conway",
+     0,
+     19532,
+     "not out"
+    ]
+   ],
+   "bowl": [
+    [
+     "Jofra Archer",
+     2,
+     19533,
+     0
+    ]
+   ]
+  }
+ ],
+ "score": [
+  "19533/0",
+  "381/4d"
+ ],
+ "res": null,
+ "timeUp": false,
+ "comm": "f8b59a9e",
+ "next": 0.8246580243576318
+}

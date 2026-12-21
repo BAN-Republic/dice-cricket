@@ -1,0 +1,625 @@
+{
+ "id": "tour-ipl-5ov",
+ "stage": "done",
+ "champ": "MI",
+ "sum": "Mumbai Indians are champions!",
+ "groups": [
+  [
+   "CSK",
+   "MI",
+   "RCB",
+   "GT",
+   "RR",
+   "KKR",
+   "SRH",
+   "DC",
+   "PBKS",
+   "LSG"
+  ]
+ ],
+ "tab": {
+  "CSK": {
+   "p": 9,
+   "w": 3,
+   "l": 6,
+   "t": 0,
+   "d": 0,
+   "pts": 6,
+   "rf": 446,
+   "bf": 255,
+   "ra": 553,
+   "bb": 254
+  },
+  "MI": {
+   "p": 9,
+   "w": 5,
+   "l": 4,
+   "t": 0,
+   "d": 0,
+   "pts": 10,
+   "rf": 594,
+   "bf": 247,
+   "ra": 602,
+   "bb": 265
+  },
+  "RCB": {
+   "p": 9,
+   "w": 4,
+   "l": 5,
+   "t": 0,
+   "d": 0,
+   "pts": 8,
+   "rf": 552,
+   "bf": 261,
+   "ra": 576,
+   "bb": 253
+  },
+  "GT": {
+   "p": 9,
+   "w": 8,
+   "l": 1,
+   "t": 0,
+   "d": 0,
+   "pts": 16,
+   "rf": 574,
+   "bf": 246,
+   "ra": 474,
+   "bb": 267
+  },
+  "RR": {
+   "p": 9,
+   "w": 2,
+   "l": 7,
+   "t": 0,
+   "d": 0,
+   "pts": 4,
+   "rf": 511,
+   "bf": 265,
+   "ra": 605,
+   "bb": 236
+  },
+  "KKR": {
+   "p": 9,
+   "w": 3,
+   "l": 6,
+   "t": 0,
+   "d": 0,
+   "pts": 6,
+   "rf": 504,
+   "bf": 252,
+   "ra": 472,
+   "bb": 255
+  },
+  "SRH": {
+   "p": 9,
+   "w": 3,
+   "l": 6,
+   "t": 0,
+   "d": 0,
+   "pts": 6,
+   "rf": 564,
+   "bf": 264,
+   "ra": 531,
+   "bb": 247
+  },
+  "DC": {
+   "p": 9,
+   "w": 8,
+   "l": 1,
+   "t": 0,
+   "d": 0,
+   "pts": 16,
+   "rf": 572,
+   "bf": 246,
+   "ra": 507,
+   "bb": 270
+  },
+  "PBKS": {
+   "p": 9,
+   "w": 6,
+   "l": 3,
+   "t": 0,
+   "d": 0,
+   "pts": 12,
+   "rf": 522,
+   "bf": 255,
+   "ra": 449,
+   "bb": 266
+  },
+  "LSG": {
+   "p": 9,
+   "w": 3,
+   "l": 6,
+   "t": 0,
+   "d": 0,
+   "pts": 6,
+   "rf": 477,
+   "bf": 264,
+   "ra": 547,
+   "bb": 242
+  }
+ },
+ "fx": [
+  [
+   "League",
+   "CSK",
+   "LSG",
+   "CSK",
+   "Chennai Super Kings won by 8 wickets (11 balls left)",
+   "CSK 46/2 (3.1)",
+   "LSG 43/9 (5.0)",
+   "Prashant Veer"
+  ],
+  [
+   "League",
+   "MI",
+   "PBKS",
+   "PBKS",
+   "Punjab Kings won by 31 runs",
+   "MI 29 (4.4)",
+   "PBKS 60/6 (5.0)",
+   "Azmatullah Omarzai"
+  ],
+  [
+   "League",
+   "RCB",
+   "DC",
+   "DC",
+   "Delhi Capitals won by 4 wickets (7 balls left)",
+   "RCB 57/8 (5.0)",
+   "DC 59/6 (3.5)",
+   "Axar Patel"
+  ],
+  [
+   "League",
+   "GT",
+   "SRH",
+   "SRH",
+   "Sunrisers Hyderabad won by 4 wickets (3 balls left)",
+   "GT 50/9 (5.0)",
+   "SRH 54/6 (4.3)",
+   "Brydon Carse"
+  ],
+  [
+   "League",
+   "RR",
+   "KKR",
+   "KKR",
+   "Kolkata Knight Riders won by 7 wickets (12 balls left)",
+   "RR 42/9 (5.0)",
+   "KKR 43/3 (3.0)",
+   "Matheesha Pathirana"
+  ],
+  [
+   "League",
+   "PBKS",
+   "CSK",
+   "PBKS",
+   "Punjab Kings won by 26 runs",
+   "PBKS 75/6 (5.0)",
+   "CSK 49/8 (5.0)",
+   "Arshdeep Singh"
+  ],
+  [
+   "League",
+   "DC",
+   "LSG",
+   "DC",
+   "Delhi Capitals won by 32 runs",
+   "DC 68/5 (5.0)",
+   "LSG 36 (4.0)",
+   "Kuldeep Yadav"
+  ],
+  [
+   "League",
+   "SRH",
+   "MI",
+   "MI",
+   "Mumbai Indians won by 2 wickets (7 balls left)",
+   "SRH 54/9 (5.0)",
+   "MI 56/8 (3.5)",
+   "Harshal Patel"
+  ],
+  [
+   "League",
+   "KKR",
+   "RCB",
+   "RCB",
+   "Royal Challengers Bengaluru won by 4 wickets (1 ball left)",
+   "KKR 62/8 (5.0)",
+   "RCB 64/6 (4.5)",
+   "Bhuvneshwar Kumar"
+  ],
+  [
+   "League",
+   "RR",
+   "GT",
+   "GT",
+   "Gujarat Titans won by 46 runs",
+   "RR 31 (3.4)",
+   "GT 77/3 (5.0)",
+   "Washington Sundar"
+  ],
+  [
+   "League",
+   "CSK",
+   "DC",
+   "DC",
+   "Delhi Capitals won by 21 runs",
+   "CSK 62/9 (5.0)",
+   "DC 83/4 (5.0)",
+   "Axar Patel"
+  ],
+  [
+   "League",
+   "PBKS",
+   "SRH",
+   "SRH",
+   "Sunrisers Hyderabad won by 6 wickets (3 balls left)",
+   "PBKS 64/7 (5.0)",
+   "SRH 66/4 (4.3)",
+   "Harshal Patel"
+  ],
+  [
+   "League",
+   "LSG",
+   "KKR",
+   "LSG",
+   "Lucknow Super Giants won by 7 runs",
+   "LSG 66/6 (5.0)",
+   "KKR 59/5 (5.0)",
+   "Rishabh Pant"
+  ],
+  [
+   "League",
+   "MI",
+   "RR",
+   "MI",
+   "Mumbai Indians won by 34 runs",
+   "MI 98/5 (5.0)",
+   "RR 64/7 (5.0)",
+   "Hardik Pandya"
+  ],
+  [
+   "League",
+   "RCB",
+   "GT",
+   "GT",
+   "Gujarat Titans won by 3 wickets (2 balls left)",
+   "RCB 54/7 (5.0)",
+   "GT 55/7 (4.4)",
+   "Bhuvneshwar Kumar"
+  ],
+  [
+   "League",
+   "SRH",
+   "CSK",
+   "CSK",
+   "Chennai Super Kings won by 2 wickets (1 ball left)",
+   "SRH 50/8 (5.0)",
+   "CSK 51/8 (4.5)",
+   "Pat Cummins"
+  ],
+  [
+   "League",
+   "KKR",
+   "DC",
+   "DC",
+   "Delhi Capitals won by 6 wickets (8 balls left)",
+   "KKR 49/6 (5.0)",
+   "DC 53/4 (3.4)",
+   "T Natarajan"
+  ],
+  [
+   "League",
+   "RR",
+   "PBKS",
+   "PBKS",
+   "Punjab Kings won by 5 wickets (3 balls left)",
+   "RR 47 (4.4)",
+   "PBKS 50/5 (4.3)",
+   "Arshdeep Singh"
+  ],
+  [
+   "League",
+   "GT",
+   "LSG",
+   "GT",
+   "Gujarat Titans won by 4 wickets (8 balls left)",
+   "GT 44/6 (3.4)",
+   "LSG 43/6 (5.0)",
+   "Digvesh Rathi"
+  ],
+  [
+   "League",
+   "RCB",
+   "MI",
+   "MI",
+   "Mumbai Indians won by 4 wickets (5 balls left)",
+   "RCB 71/8 (5.0)",
+   "MI 72/6 (4.1)",
+   "Jasprit Bumrah"
+  ],
+  [
+   "League",
+   "CSK",
+   "KKR",
+   "KKR",
+   "Kolkata Knight Riders won by 60 runs",
+   "CSK 23 (3.3)",
+   "KKR 83/5 (5.0)",
+   "Sunil Narine"
+  ],
+  [
+   "League",
+   "SRH",
+   "RR",
+   "RR",
+   "Rajasthan Royals won by 6 wickets (5 balls left)",
+   "SRH 78/7 (5.0)",
+   "RR 79/4 (4.1)",
+   "Ravindra Jadeja"
+  ],
+  [
+   "League",
+   "DC",
+   "GT",
+   "GT",
+   "Gujarat Titans won by 38 runs",
+   "DC 30 (4.0)",
+   "GT 68/7 (5.0)",
+   "Jason Holder"
+  ],
+  [
+   "League",
+   "PBKS",
+   "RCB",
+   "PBKS",
+   "Punjab Kings won by 31 runs",
+   "PBKS 75/5 (5.0)",
+   "RCB 44 (3.5)",
+   "Marco Jansen"
+  ],
+  [
+   "League",
+   "LSG",
+   "MI",
+   "LSG",
+   "Lucknow Super Giants won by 17 runs",
+   "LSG 84/5 (5.0)",
+   "MI 67 (4.2)",
+   "Wanindu Hasaranga"
+  ],
+  [
+   "League",
+   "RR",
+   "CSK",
+   "RR",
+   "Rajasthan Royals won by 5 wickets",
+   "RR 65/5 (5.0)",
+   "CSK 64/6 (5.0)",
+   "Noor Ahmad"
+  ],
+  [
+   "League",
+   "GT",
+   "KKR",
+   "GT",
+   "Gujarat Titans won by 11 runs",
+   "GT 71/6 (5.0)",
+   "KKR 60 (4.2)",
+   "Jason Holder"
+  ],
+  [
+   "League",
+   "RCB",
+   "SRH",
+   "RCB",
+   "Royal Challengers Bengaluru won by 5 wickets (4 balls left)",
+   "RCB 73/5 (4.2)",
+   "SRH 72/6 (5.0)",
+   "Venkatesh Iyer"
+  ],
+  [
+   "League",
+   "MI",
+   "DC",
+   "DC",
+   "Delhi Capitals won by 2 runs",
+   "MI 73/8 (5.0)",
+   "DC 75/5 (5.0)",
+   "Mitchell Starc"
+  ],
+  [
+   "League",
+   "LSG",
+   "PBKS",
+   "PBKS",
+   "Punjab Kings won by 5 wickets (9 balls left)",
+   "LSG 38/7 (5.0)",
+   "PBKS 41/5 (3.3)",
+   "Lockie Ferguson"
+  ],
+  [
+   "League",
+   "CSK",
+   "GT",
+   "GT",
+   "Gujarat Titans won by 5 wickets (8 balls left)",
+   "CSK 45/8 (5.0)",
+   "GT 48/5 (3.4)",
+   "Kagiso Rabada"
+  ],
+  [
+   "League",
+   "RR",
+   "RCB",
+   "RCB",
+   "Royal Challengers Bengaluru won by 6 wickets (4 balls left)",
+   "RR 56/6 (5.0)",
+   "RCB 62/4 (4.2)",
+   "Bhuvneshwar Kumar"
+  ],
+  [
+   "League",
+   "KKR",
+   "MI",
+   "MI",
+   "Mumbai Indians won by 4 wickets (3 balls left)",
+   "KKR 51/6 (5.0)",
+   "MI 56/6 (4.3)",
+   "Jasprit Bumrah"
+  ],
+  [
+   "League",
+   "SRH",
+   "LSG",
+   "SRH",
+   "Sunrisers Hyderabad won by 57 runs",
+   "SRH 74/3 (5.0)",
+   "LSG 17 (3.1)",
+   "Pat Cummins"
+  ],
+  [
+   "League",
+   "DC",
+   "PBKS",
+   "DC",
+   "Delhi Capitals won by 17 runs",
+   "DC 55/7 (5.0)",
+   "PBKS 38 (4.1)",
+   "Kuldeep Yadav"
+  ],
+  [
+   "League",
+   "RCB",
+   "CSK",
+   "CSK",
+   "Chennai Super Kings won by 4 wickets (3 balls left)",
+   "RCB 48/6 (5.0)",
+   "CSK 49/6 (4.3)",
+   "Noor Ahmad"
+  ],
+  [
+   "League",
+   "MI",
+   "GT",
+   "GT",
+   "Gujarat Titans won by 9 wickets (5 balls left)",
+   "MI 85/7 (5.0)",
+   "GT 86/1 (4.1)",
+   "Sai Sudharsan"
+  ],
+  [
+   "League",
+   "LSG",
+   "RR",
+   "LSG",
+   "Lucknow Super Giants won by 7 wickets (6 balls left)",
+   "LSG 74/3 (4.0)",
+   "RR 69/4 (5.0)",
+   "Shahbaz Ahmed"
+  ],
+  [
+   "League",
+   "PBKS",
+   "KKR",
+   "PBKS",
+   "Punjab Kings won by 3 wickets (3 balls left)",
+   "PBKS 47/7 (4.3)",
+   "KKR 46/8 (5.0)",
+   "Yuzvendra Chahal"
+  ],
+  [
+   "League",
+   "DC",
+   "SRH",
+   "DC",
+   "Delhi Capitals won by 24 runs",
+   "DC 90/4 (5.0)",
+   "SRH 66/8 (5.0)",
+   "KL Rahul"
+  ],
+  [
+   "League",
+   "CSK",
+   "MI",
+   "MI",
+   "Mumbai Indians won by 7 wickets (8 balls left)",
+   "CSK 57/8 (5.0)",
+   "MI 58/3 (3.4)",
+   "Trent Boult"
+  ],
+  [
+   "League",
+   "RCB",
+   "LSG",
+   "RCB",
+   "Royal Challengers Bengaluru won by 3 runs",
+   "RCB 79/8 (5.0)",
+   "LSG 76/8 (5.0)",
+   "Bhuvneshwar Kumar"
+  ],
+  [
+   "League",
+   "GT",
+   "PBKS",
+   "GT",
+   "Gujarat Titans won by 5 wickets (1 ball left)",
+   "GT 75/5 (4.5)",
+   "PBKS 72/8 (5.0)",
+   "Jason Holder"
+  ],
+  [
+   "League",
+   "RR",
+   "DC",
+   "DC",
+   "Delhi Capitals won by 6 wickets (9 balls left)",
+   "RR 58/8 (5.0)",
+   "DC 59/4 (3.3)",
+   "Axar Patel"
+  ],
+  [
+   "League",
+   "KKR",
+   "SRH",
+   "KKR",
+   "Kolkata Knight Riders won by 6 wickets (6 balls left)",
+   "KKR 51/4 (4.0)",
+   "SRH 50/8 (5.0)",
+   "Varun Chakaravarthy"
+  ],
+  [
+   "Semi-final 1",
+   "GT",
+   "MI",
+   "MI",
+   "Mumbai Indians won by 7 runs",
+   "GT 42/8 (5.0)",
+   "MI 49/7 (5.0)",
+   "Trent Boult"
+  ],
+  [
+   "Semi-final 2",
+   "DC",
+   "PBKS",
+   "DC",
+   "Delhi Capitals won by 4 wickets (1 ball left)",
+   "DC 68/6 (4.5)",
+   "PBKS 65/7 (5.0)",
+   "Axar Patel"
+  ],
+  [
+   "Final",
+   "MI",
+   "DC",
+   "MI",
+   "Mumbai Indians won by 16 runs",
+   "MI 37/8 (5.0)",
+   "DC 21 (3.5)",
+   "Jasprit Bumrah"
+  ]
+ ],
+ "next": 0.9095123324077576
+}

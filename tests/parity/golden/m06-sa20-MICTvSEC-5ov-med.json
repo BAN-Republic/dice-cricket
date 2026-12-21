@@ -1,0 +1,239 @@
+{
+ "id": "m06-sa20-MICTvSEC-5ov-med",
+ "cond": {
+  "v": 17,
+  "pitch": "nat",
+  "dn": "night",
+  "wx": {
+   "condition": "clear"
+  }
+ },
+ "toss": 1,
+ "xi": [
+  [
+   "Ryan Rickelton",
+   "Kieron Pollard",
+   "Reeza Hendricks",
+   "Rassie van der Dussen",
+   "George Linde",
+   "Corbin Bosch",
+   "Azmatullah Omarzai",
+   "Rashid Khan*",
+   "Delano Potgieter",
+   "Kagiso Rabada",
+   "Trent Boult"
+  ],
+  [
+   "Tristan Stubbs*",
+   "Jordan Hermann",
+   "Matthew Breetzke",
+   "David Bedingham",
+   "Zak Crawley",
+   "Marco Jansen",
+   "Liam Dawson",
+   "Patrick Kruger",
+   "Beyers Swanepoel",
+   "Andile Simelane",
+   "Anrich Nortje"
+  ]
+ ],
+ "inns": [
+  {
+   "bat": "SEC",
+   "runs": 62,
+   "wk": 7,
+   "b": 30,
+   "sup": false,
+   "dec": false,
+   "tg": null,
+   "ext": {
+    "wd": 3,
+    "nb": 2,
+    "lb": 0,
+    "b": 0
+   },
+   "bats": [
+    [
+     "Tristan Stubbs",
+     9,
+     6,
+     "lbw b Kagiso Rabada"
+    ],
+    [
+     "Jordan Hermann",
+     0,
+     1,
+     "c Delano Potgieter b Trent Boult"
+    ],
+    [
+     "Matthew Breetzke",
+     9,
+     3,
+     "lbw b Trent Boult"
+    ],
+    [
+     "David Bedingham",
+     0,
+     2,
+     "lbw b Rashid Khan"
+    ],
+    [
+     "Zak Crawley",
+     2,
+     4,
+     "b Corbin Bosch"
+    ],
+    [
+     "Marco Jansen",
+     0,
+     1,
+     "c & b Kagiso Rabada"
+    ],
+    [
+     "Liam Dawson",
+     17,
+     6,
+     "not out"
+    ],
+    [
+     "Patrick Kruger",
+     2,
+     2,
+     "lbw b Corbin Bosch"
+    ],
+    [
+     "Beyers Swanepoel",
+     18,
+     7,
+     "not out"
+    ]
+   ],
+   "bowl": [
+    [
+     "Corbin Bosch",
+     6,
+     17,
+     2
+    ],
+    [
+     "Azmatullah Omarzai",
+     6,
+     21,
+     0
+    ],
+    [
+     "Rashid Khan",
+     6,
+     5,
+     1
+    ],
+    [
+     "Kagiso Rabada",
+     6,
+     6,
+     2
+    ],
+    [
+     "Trent Boult",
+     6,
+     13,
+     2
+    ]
+   ]
+  },
+  {
+   "bat": "MICT",
+   "runs": 63,
+   "wk": 5,
+   "b": 23,
+   "sup": false,
+   "dec": false,
+   "tg": 63,
+   "ext": {
+    "wd": 1,
+    "nb": 8,
+    "lb": 0,
+    "b": 0
+   },
+   "bats": [
+    [
+     "Ryan Rickelton",
+     17,
+     7,
+     "b Anrich Nortje"
+    ],
+    [
+     "Kieron Pollard",
+     6,
+     3,
+     "b Liam Dawson"
+    ],
+    [
+     "Reeza Hendricks",
+     0,
+     1,
+     "lbw b Anrich Nortje"
+    ],
+    [
+     "Rassie van der Dussen",
+     14,
+     11,
+     "c Jordan Hermann b Liam Dawson"
+    ],
+    [
+     "George Linde",
+     15,
+     8,
+     "lbw b Andile Simelane"
+    ],
+    [
+     "Azmatullah Omarzai",
+     2,
+     1,
+     "not out"
+    ]
+   ],
+   "bowl": [
+    [
+     "Marco Jansen",
+     6,
+     25,
+     0
+    ],
+    [
+     "Liam Dawson",
+     6,
+     13,
+     2
+    ],
+    [
+     "Andile Simelane",
+     5,
+     4,
+     1
+    ],
+    [
+     "Anrich Nortje",
+     6,
+     21,
+     2
+    ]
+   ]
+  }
+ ],
+ "score": [
+  "63/5 (3.5)",
+  "62/7 (5.0)"
+ ],
+ "res": {
+  "w": 0,
+  "txt": "MI Cape Town won by 5 wickets (7 balls left)",
+  "potm": [
+   "Kagiso Rabada",
+   "2/6"
+  ]
+ },
+ "timeUp": false,
+ "comm": "34f60d94",
+ "next": 0.09911930235102773
+}

@@ -1,0 +1,179 @@
+{
+ "id": "m05-intl-SAvNZ-2ov-med",
+ "cond": {
+  "v": 17,
+  "pitch": "nat",
+  "dn": "day",
+  "wx": {
+   "condition": "overcast"
+  }
+ },
+ "toss": 1,
+ "xi": [
+  [
+   "Quinton de Kock",
+   "Ryan Rickelton",
+   "Aiden Markram*",
+   "Dewald Brevis",
+   "Tristan Stubbs",
+   "David Miller",
+   "Marco Jansen",
+   "Corbin Bosch",
+   "Kagiso Rabada",
+   "Keshav Maharaj",
+   "Lungi Ngidi"
+  ],
+  [
+   "Tim Seifert",
+   "Finn Allen",
+   "Rachin Ravindra",
+   "Glenn Phillips",
+   "Mark Chapman",
+   "Daryl Mitchell",
+   "Mitchell Santner*",
+   "Jimmy Neesham",
+   "Matt Henry",
+   "Lockie Ferguson",
+   "Ish Sodhi"
+  ]
+ ],
+ "inns": [
+  {
+   "bat": "NZ",
+   "runs": 7,
+   "wk": 7,
+   "b": 12,
+   "sup": false,
+   "dec": false,
+   "tg": null,
+   "ext": {
+    "wd": 0,
+    "nb": 0,
+    "lb": 0,
+    "b": 0
+   },
+   "bats": [
+    [
+     "Tim Seifert",
+     2,
+     2,
+     "c Lungi Ngidi b Kagiso Rabada"
+    ],
+    [
+     "Finn Allen",
+     0,
+     1,
+     "c Ryan Rickelton b Marco Jansen"
+    ],
+    [
+     "Rachin Ravindra",
+     0,
+     1,
+     "c Corbin Bosch b Kagiso Rabada"
+    ],
+    [
+     "Glenn Phillips",
+     0,
+     1,
+     "c Marco Jansen b Kagiso Rabada"
+    ],
+    [
+     "Mark Chapman",
+     3,
+     3,
+     "lbw b Marco Jansen"
+    ],
+    [
+     "Daryl Mitchell",
+     0,
+     1,
+     "c Ryan Rickelton b Marco Jansen"
+    ],
+    [
+     "Mitchell Santner",
+     0,
+     1,
+     "c Keshav Maharaj b Marco Jansen"
+    ],
+    [
+     "Jimmy Neesham",
+     1,
+     1,
+     "not out"
+    ],
+    [
+     "Matt Henry",
+     1,
+     1,
+     "not out"
+    ]
+   ],
+   "bowl": [
+    [
+     "Marco Jansen",
+     6,
+     2,
+     4
+    ],
+    [
+     "Kagiso Rabada",
+     6,
+     5,
+     3
+    ]
+   ]
+  },
+  {
+   "bat": "SA",
+   "runs": 8,
+   "wk": 0,
+   "b": 5,
+   "sup": false,
+   "dec": false,
+   "tg": 8,
+   "ext": {
+    "wd": 2,
+    "nb": 1,
+    "lb": 0,
+    "b": 0
+   },
+   "bats": [
+    [
+     "Quinton de Kock",
+     2,
+     2,
+     "not out"
+    ],
+    [
+     "Ryan Rickelton",
+     3,
+     4,
+     "not out"
+    ]
+   ],
+   "bowl": [
+    [
+     "Lockie Ferguson",
+     5,
+     8,
+     0
+    ]
+   ]
+  }
+ ],
+ "score": [
+  "8/0 (0.5)",
+  "7/7 (2.0)"
+ ],
+ "res": {
+  "w": 0,
+  "txt": "South Africa won by 10 wickets (7 balls left)",
+  "potm": [
+   "Marco Jansen",
+   "4/2"
+  ]
+ },
+ "timeUp": false,
+ "comm": "f15f875c",
+ "next": 0.45068013691343367
+}

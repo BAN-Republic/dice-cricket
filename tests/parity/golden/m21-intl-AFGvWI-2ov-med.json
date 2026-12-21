@@ -1,0 +1,173 @@
+{
+ "id": "m21-intl-AFGvWI-2ov-med",
+ "cond": {
+  "v": 36,
+  "pitch": "nat",
+  "dn": "day",
+  "wx": {
+   "condition": "sunny"
+  }
+ },
+ "toss": 1,
+ "xi": [
+  [
+   "Rahmanullah Gurbaz",
+   "Ibrahim Zadran",
+   "Hashmatullah Shahidi*",
+   "Sediqullah Atal",
+   "Azmatullah Omarzai",
+   "Rahmat Shah",
+   "Mohammad Nabi",
+   "Gulbadin Naib",
+   "Rashid Khan*",
+   "Noor Ahmad",
+   "Fazalhaq Farooqi"
+  ],
+  [
+   "Brandon King",
+   "Shai Hope*",
+   "Shimron Hetmyer",
+   "Kyle Mayers",
+   "Jason Holder",
+   "Roston Chase*",
+   "Romario Shepherd",
+   "Justin Greaves",
+   "Matthew Forde",
+   "Akeal Hosein",
+   "Shamar Joseph"
+  ]
+ ],
+ "inns": [
+  {
+   "bat": "WI",
+   "runs": 22,
+   "wk": 6,
+   "b": 12,
+   "sup": false,
+   "dec": false,
+   "tg": null,
+   "ext": {
+    "wd": 1,
+    "nb": 0,
+    "lb": 0,
+    "b": 0
+   },
+   "bats": [
+    [
+     "Brandon King",
+     6,
+     2,
+     "c Mohammad Nabi b Noor Ahmad"
+    ],
+    [
+     "Shai Hope",
+     0,
+     1,
+     "st †Rahmanullah Gurbaz b Rashid Khan"
+    ],
+    [
+     "Shimron Hetmyer",
+     0,
+     1,
+     "c Hashmatullah Shahidi b Noor Ahmad"
+    ],
+    [
+     "Kyle Mayers",
+     0,
+     1,
+     "st †Rahmanullah Gurbaz b Noor Ahmad"
+    ],
+    [
+     "Jason Holder",
+     6,
+     2,
+     "c Hashmatullah Shahidi b Noor Ahmad"
+    ],
+    [
+     "Roston Chase",
+     0,
+     1,
+     "c Noor Ahmad b Rashid Khan"
+    ],
+    [
+     "Romario Shepherd",
+     3,
+     1,
+     "not out"
+    ],
+    [
+     "Justin Greaves",
+     6,
+     3,
+     "not out"
+    ]
+   ],
+   "bowl": [
+    [
+     "Rashid Khan",
+     6,
+     9,
+     2
+    ],
+    [
+     "Noor Ahmad",
+     6,
+     13,
+     4
+    ]
+   ]
+  },
+  {
+   "bat": "AFG",
+   "runs": 23,
+   "wk": 0,
+   "b": 6,
+   "sup": false,
+   "dec": false,
+   "tg": 23,
+   "ext": {
+    "wd": 0,
+    "nb": 0,
+    "lb": 0,
+    "b": 0
+   },
+   "bats": [
+    [
+     "Rahmanullah Gurbaz",
+     17,
+     4,
+     "not out"
+    ],
+    [
+     "Ibrahim Zadran",
+     6,
+     2,
+     "not out"
+    ]
+   ],
+   "bowl": [
+    [
+     "Akeal Hosein",
+     6,
+     23,
+     0
+    ]
+   ]
+  }
+ ],
+ "score": [
+  "23/0 (1.0)",
+  "22/6 (2.0)"
+ ],
+ "res": {
+  "w": 0,
+  "txt": "Afghanistan won by 10 wickets (6 balls left)",
+  "potm": [
+   "Noor Ahmad",
+   "4/13"
+  ]
+ },
+ "timeUp": false,
+ "comm": "b6b583de",
+ "next": 0.8145828563719988
+}

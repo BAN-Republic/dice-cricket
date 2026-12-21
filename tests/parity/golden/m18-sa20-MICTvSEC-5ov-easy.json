@@ -1,0 +1,239 @@
+{
+ "id": "m18-sa20-MICTvSEC-5ov-easy",
+ "cond": {
+  "v": 18,
+  "pitch": "nat",
+  "dn": "day",
+  "wx": {
+   "condition": "cloudy"
+  }
+ },
+ "toss": 1,
+ "xi": [
+  [
+   "Ryan Rickelton",
+   "Reeza Hendricks",
+   "Rassie van der Dussen",
+   "Connor Esterhuizen",
+   "George Linde",
+   "Corbin Bosch",
+   "Azmatullah Omarzai",
+   "Rashid Khan*",
+   "Kagiso Rabada",
+   "Trent Boult",
+   "Nuwan Thushara"
+  ],
+  [
+   "Tristan Stubbs*",
+   "Jordan Hermann",
+   "Matthew Breetzke",
+   "Zak Crawley",
+   "Marco Jansen",
+   "Liam Dawson",
+   "Patrick Kruger",
+   "Ottniel Baartman",
+   "Anrich Nortje",
+   "Lutho Sipamla",
+   "Richard Gleeson"
+  ]
+ ],
+ "inns": [
+  {
+   "bat": "SEC",
+   "runs": 52,
+   "wk": 2,
+   "b": 30,
+   "sup": false,
+   "dec": false,
+   "tg": null,
+   "ext": {
+    "wd": 4,
+    "nb": 2,
+    "lb": 1,
+    "b": 0
+   },
+   "bats": [
+    [
+     "Tristan Stubbs",
+     27,
+     18,
+     "not out"
+    ],
+    [
+     "Jordan Hermann",
+     6,
+     3,
+     "c Corbin Bosch b Kagiso Rabada"
+    ],
+    [
+     "Matthew Breetzke",
+     6,
+     5,
+     "lbw b Azmatullah Omarzai"
+    ],
+    [
+     "Zak Crawley",
+     6,
+     6,
+     "not out"
+    ]
+   ],
+   "bowl": [
+    [
+     "Azmatullah Omarzai",
+     6,
+     8,
+     1
+    ],
+    [
+     "Rashid Khan",
+     6,
+     20,
+     0
+    ],
+    [
+     "Kagiso Rabada",
+     6,
+     7,
+     1
+    ],
+    [
+     "Trent Boult",
+     6,
+     7,
+     0
+    ],
+    [
+     "Nuwan Thushara",
+     6,
+     9,
+     0
+    ]
+   ]
+  },
+  {
+   "bat": "MICT",
+   "runs": 37,
+   "wk": 10,
+   "b": 22,
+   "sup": false,
+   "dec": false,
+   "tg": 53,
+   "ext": {
+    "wd": 5,
+    "nb": 3,
+    "lb": 0,
+    "b": 0
+   },
+   "bats": [
+    [
+     "Ryan Rickelton",
+     9,
+     5,
+     "c & b Anrich Nortje"
+    ],
+    [
+     "Reeza Hendricks",
+     0,
+     1,
+     "c Matthew Breetzke b Marco Jansen"
+    ],
+    [
+     "Rassie van der Dussen",
+     0,
+     1,
+     "b Marco Jansen"
+    ],
+    [
+     "Connor Esterhuizen",
+     1,
+     3,
+     "not out"
+    ],
+    [
+     "George Linde",
+     4,
+     2,
+     "b Anrich Nortje"
+    ],
+    [
+     "Corbin Bosch",
+     0,
+     1,
+     "c Richard Gleeson b Anrich Nortje"
+    ],
+    [
+     "Azmatullah Omarzai",
+     5,
+     5,
+     "c Marco Jansen b Ottniel Baartman"
+    ],
+    [
+     "Rashid Khan",
+     0,
+     1,
+     "c Liam Dawson b Ottniel Baartman"
+    ],
+    [
+     "Kagiso Rabada",
+     0,
+     1,
+     "c Richard Gleeson b Ottniel Baartman"
+    ],
+    [
+     "Trent Boult",
+     4,
+     3,
+     "run out (Tristan Stubbs)"
+    ],
+    [
+     "Nuwan Thushara",
+     6,
+     2,
+     "c Lutho Sipamla b Liam Dawson"
+    ]
+   ],
+   "bowl": [
+    [
+     "Marco Jansen",
+     6,
+     9,
+     2
+    ],
+    [
+     "Liam Dawson",
+     4,
+     7,
+     1
+    ],
+    [
+     "Ottniel Baartman",
+     6,
+     6,
+     3
+    ],
+    [
+     "Anrich Nortje",
+     6,
+     15,
+     3
+    ]
+   ]
+  }
+ ],
+ "score": [
+  "37 (3.4)",
+  "52/2 (5.0)"
+ ],
+ "res": {
+  "w": 1,
+  "txt": "Sunrisers Eastern Cape won by 15 runs",
+  "potm": [
+   "Ottniel Baartman",
+   "3/6"
+  ]
+ },
+ "timeUp": false,
+ "comm": "fc9c57af",
+ "next": 0.8553973915986717
+}

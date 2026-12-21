@@ -1,0 +1,161 @@
+{
+ "id": "m24-intl-INDvAUS-1ov-hard",
+ "cond": {
+  "v": 2,
+  "pitch": "nat",
+  "dn": "night",
+  "wx": {
+   "condition": "humid"
+  }
+ },
+ "toss": 0,
+ "xi": [
+  [
+   "Abhishek Sharma",
+   "Shubman Gill*",
+   "Yashasvi Jaiswal",
+   "Sanju Samson",
+   "Suryakumar Yadav*",
+   "Rishabh Pant",
+   "Hardik Pandya",
+   "Axar Patel",
+   "Jasprit Bumrah",
+   "Arshdeep Singh",
+   "Mohammed Siraj"
+  ],
+  [
+   "Mitchell Marsh*",
+   "Josh Inglis",
+   "Matthew Short",
+   "Cameron Green",
+   "Marcus Stoinis",
+   "Sean Abbott",
+   "Nathan Ellis",
+   "Josh Hazlewood",
+   "Pat Cummins*",
+   "Nathan Lyon",
+   "Scott Boland"
+  ]
+ ],
+ "inns": [
+  {
+   "bat": "AUS",
+   "runs": 9,
+   "wk": 3,
+   "b": 6,
+   "sup": false,
+   "dec": false,
+   "tg": null,
+   "ext": {
+    "wd": 0,
+    "nb": 0,
+    "lb": 0,
+    "b": 0
+   },
+   "bats": [
+    [
+     "Mitchell Marsh",
+     0,
+     1,
+     "c Axar Patel b Jasprit Bumrah"
+    ],
+    [
+     "Josh Inglis",
+     0,
+     1,
+     "c & b Jasprit Bumrah"
+    ],
+    [
+     "Matthew Short",
+     7,
+     2,
+     "not out"
+    ],
+    [
+     "Cameron Green",
+     0,
+     1,
+     "lbw b Jasprit Bumrah"
+    ],
+    [
+     "Marcus Stoinis",
+     2,
+     1,
+     "not out"
+    ]
+   ],
+   "bowl": [
+    [
+     "Jasprit Bumrah",
+     6,
+     9,
+     3
+    ]
+   ]
+  },
+  {
+   "bat": "IND",
+   "runs": 8,
+   "wk": 2,
+   "b": 6,
+   "sup": false,
+   "dec": false,
+   "tg": 10,
+   "ext": {
+    "wd": 0,
+    "nb": 0,
+    "lb": 0,
+    "b": 0
+   },
+   "bats": [
+    [
+     "Abhishek Sharma",
+     3,
+     3,
+     "b Pat Cummins"
+    ],
+    [
+     "Shubman Gill",
+     0,
+     1,
+     "b Pat Cummins"
+    ],
+    [
+     "Yashasvi Jaiswal",
+     3,
+     1,
+     "not out"
+    ],
+    [
+     "Sanju Samson",
+     2,
+     1,
+     "not out"
+    ]
+   ],
+   "bowl": [
+    [
+     "Pat Cummins",
+     6,
+     8,
+     2
+    ]
+   ]
+  }
+ ],
+ "score": [
+  "8/2 (1.0)",
+  "9/3 (1.0)"
+ ],
+ "res": {
+  "w": 1,
+  "txt": "Australia won by 1 run",
+  "potm": [
+   "Jasprit Bumrah",
+   "3/9"
+  ]
+ },
+ "timeUp": false,
+ "comm": "9b4c6bde",
+ "next": 0.8768411916680634
+}

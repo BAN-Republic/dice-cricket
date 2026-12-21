@@ -1,0 +1,373 @@
+{
+ "id": "t3-intl-PAKvSL-test-ext",
+ "cond": {
+  "v": 24,
+  "pitch": "nat",
+  "dn": "day",
+  "wx": {
+   "condition": "sunny"
+  }
+ },
+ "toss": 0,
+ "xi": [
+  [
+   "Babar Azam",
+   "Saud Shakeel",
+   "Sahibzada Farhan*",
+   "Mohammad Rizwan",
+   "Saim Ayub",
+   "Salman Ali Agha",
+   "Shadab Khan",
+   "Mohammad Nawaz",
+   "Noman Ali",
+   "Shaheen Shah Afridi",
+   "Naseem Shah"
+  ],
+  [
+   "Pathum Nissanka",
+   "Kamindu Mendis",
+   "Dhananjaya de Silva*",
+   "Charith Asalanka",
+   "Kusal Mendis",
+   "Dasun Shanaka",
+   "Dunith Wellalage",
+   "Wanindu Hasaranga",
+   "Prabath Jayasuriya",
+   "Dushmantha Chameera",
+   "Matheesha Pathirana"
+  ]
+ ],
+ "inns": [
+  {
+   "bat": "SL",
+   "runs": 385,
+   "wk": 2,
+   "b": 252,
+   "sup": false,
+   "dec": true,
+   "tg": null,
+   "ext": {
+    "wd": 8,
+    "nb": 0,
+    "lb": 8,
+    "b": 0
+   },
+   "bats": [
+    [
+     "Pathum Nissanka",
+     169,
+     117,
+     "not out"
+    ],
+    [
+     "Kamindu Mendis",
+     46,
+     51,
+     "c †Mohammad Rizwan b Shaheen Shah Afridi"
+    ],
+    [
+     "Dhananjaya de Silva",
+     12,
+     6,
+     "b Shadab Khan"
+    ],
+    [
+     "Charith Asalanka",
+     142,
+     78,
+     "not out"
+    ]
+   ],
+   "bowl": [
+    [
+     "Shadab Khan",
+     30,
+     25,
+     1
+    ],
+    [
+     "Noman Ali",
+     90,
+     162,
+     0
+    ],
+    [
+     "Shaheen Shah Afridi",
+     90,
+     133,
+     1
+    ],
+    [
+     "Naseem Shah",
+     42,
+     57,
+     0
+    ]
+   ]
+  },
+  {
+   "bat": "PAK",
+   "runs": 197,
+   "wk": 10,
+   "b": 225,
+   "sup": false,
+   "dec": false,
+   "tg": null,
+   "ext": {
+    "wd": 5,
+    "nb": 1,
+    "lb": 4,
+    "b": 6
+   },
+   "bats": [
+    [
+     "Babar Azam",
+     34,
+     22,
+     "c Wanindu Hasaranga b Prabath Jayasuriya"
+    ],
+    [
+     "Saud Shakeel",
+     13,
+     11,
+     "run out (Kamindu Mendis)"
+    ],
+    [
+     "Sahibzada Farhan",
+     5,
+     12,
+     "lbw b Wanindu Hasaranga"
+    ],
+    [
+     "Mohammad Rizwan",
+     3,
+     8,
+     "c Pathum Nissanka b Wanindu Hasaranga"
+    ],
+    [
+     "Saim Ayub",
+     35,
+     51,
+     "c †Kusal Mendis b Dushmantha Chameera"
+    ],
+    [
+     "Salman Ali Agha",
+     0,
+     2,
+     "lbw b Prabath Jayasuriya"
+    ],
+    [
+     "Shadab Khan",
+     33,
+     51,
+     "lbw b Prabath Jayasuriya"
+    ],
+    [
+     "Mohammad Nawaz",
+     31,
+     29,
+     "not out"
+    ],
+    [
+     "Noman Ali",
+     3,
+     4,
+     "lbw b Wanindu Hasaranga"
+    ],
+    [
+     "Shaheen Shah Afridi",
+     18,
+     28,
+     "lbw b Prabath Jayasuriya"
+    ],
+    [
+     "Naseem Shah",
+     6,
+     8,
+     "run out (Prabath Jayasuriya)"
+    ]
+   ],
+   "bowl": [
+    [
+     "Wanindu Hasaranga",
+     81,
+     42,
+     3
+    ],
+    [
+     "Prabath Jayasuriya",
+     66,
+     64,
+     4
+    ],
+    [
+     "Dushmantha Chameera",
+     30,
+     39,
+     1
+    ],
+    [
+     "Matheesha Pathirana",
+     48,
+     42,
+     0
+    ]
+   ]
+  },
+  {
+   "bat": "PAK",
+   "runs": 196,
+   "wk": 10,
+   "b": 267,
+   "sup": false,
+   "dec": false,
+   "tg": null,
+   "ext": {
+    "wd": 2,
+    "nb": 4,
+    "lb": 2,
+    "b": 1
+   },
+   "bats": [
+    [
+     "Babar Azam",
+     21,
+     14,
+     "c Dunith Wellalage b Matheesha Pathirana"
+    ],
+    [
+     "Saud Shakeel",
+     7,
+     7,
+     "run out (Dhananjaya de Silva)"
+    ],
+    [
+     "Sahibzada Farhan",
+     8,
+     12,
+     "run out (Pathum Nissanka)"
+    ],
+    [
+     "Mohammad Rizwan",
+     3,
+     10,
+     "lbw b Matheesha Pathirana"
+    ],
+    [
+     "Saim Ayub",
+     65,
+     84,
+     "b Prabath Jayasuriya"
+    ],
+    [
+     "Salman Ali Agha",
+     37,
+     30,
+     "b Wanindu Hasaranga"
+    ],
+    [
+     "Shadab Khan",
+     11,
+     16,
+     "st †Kusal Mendis b Prabath Jayasuriya"
+    ],
+    [
+     "Mohammad Nawaz",
+     20,
+     16,
+     "b Prabath Jayasuriya"
+    ],
+    [
+     "Noman Ali",
+     3,
+     35,
+     "lbw b Wanindu Hasaranga"
+    ],
+    [
+     "Shaheen Shah Afridi",
+     6,
+     29,
+     "run out (Dunith Wellalage)"
+    ],
+    [
+     "Naseem Shah",
+     6,
+     18,
+     "not out"
+    ]
+   ],
+   "bowl": [
+    [
+     "Wanindu Hasaranga",
+     96,
+     56,
+     2
+    ],
+    [
+     "Prabath Jayasuriya",
+     93,
+     51,
+     3
+    ],
+    [
+     "Dushmantha Chameera",
+     12,
+     23,
+     0
+    ],
+    [
+     "Matheesha Pathirana",
+     66,
+     63,
+     2
+    ]
+   ]
+  },
+  {
+   "bat": "SL",
+   "runs": 9,
+   "wk": 0,
+   "b": 4,
+   "sup": false,
+   "dec": false,
+   "tg": 9,
+   "ext": {
+    "wd": 0,
+    "nb": 0,
+    "lb": 0,
+    "b": 0
+   },
+   "bats": [
+    [
+     "Pathum Nissanka",
+     9,
+     4,
+     "not out"
+    ]
+   ],
+   "bowl": [
+    [
+     "Shaheen Shah Afridi",
+     4,
+     9,
+     0
+    ]
+   ]
+  }
+ ],
+ "score": [
+  "197 & 196",
+  "385/2d & 9/0"
+ ],
+ "res": {
+  "w": 1,
+  "txt": "Sri Lanka won by 10 wickets",
+  "potm": [
+   "Pathum Nissanka",
+   "169* (117)"
+  ]
+ },
+ "timeUp": false,
+ "comm": "41b9be30",
+ "next": 0.2008434005547315
+}
