@@ -11,6 +11,12 @@ export const MODULES: Record<string, string[]> = {
   'core/util': ['R', 'pick', 'ovs', 'pl', 'wpick', 'clamp', 'ordinal', 'sn'],
   'core/storage': ['store'],
   state: ['S', 'SET', 'saveSet', 'REC', 'saveRec'],
+  // 2.3 data tables
+  'data/pools': ['POOLS', 'TESTN', 'RES', 'LRES', 'RETD'],
+  'data/comps': ['COMPS', 'FMTS', 'TEST_OVERS', 'FOLLOW_ON'],
+  'data/venues': ['VEN', 'HOME', 'PITCH', 'WXE', 'SZ'],
+  'data/bowling': ['SPIN', 'WRIST', 'SPEC', 'EXPRESS', '@1914', '@1915', 'POWER'],
+  'data/text': ['CM', 'CH4', 'CH6', 'OUTL', 'MOM', 'CALLV', 'LEADV', 'FLV', 'PRON', 'POS'],
 };
 
 /** Legacy boot (window.claude.hot snapshot/ready + start) — replaced by render() in modules.gen.ts. */

@@ -4,6 +4,11 @@ import './core/dom';
 import './core/util';
 import './core/storage';
 import './state';
+import './data/pools';
+import './data/comps';
+import './data/venues';
+import './data/bowling';
+import './data/text';
 import './_rest';
 import { render } from './_rest';
 
