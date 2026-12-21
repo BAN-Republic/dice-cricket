@@ -1,0 +1,12 @@
+# byte-exact reference — never reformat
+legacy/
+# hand-written brief with wide tables
+CLAUDE.md
+
+dist/
+.wrangler/
+node_modules/
+coverage/
+playwright-report/
+test-results/
+package-lock.json
