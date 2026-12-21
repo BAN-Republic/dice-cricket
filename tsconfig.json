@@ -1,0 +1,27 @@
+{
+  // Front end + tests. The Worker (worker/) gets its own tsconfig in Phase 4
+  // because it uses Workers types instead of the DOM.
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    // TS 6 defaults `types` to [] — list ambient types explicitly.
+    "types": ["vite/client"],
+
+    // Phase 0–5: loose, so the legacy code can be moved over mechanically.
+    // Phase 6.1 flips this to true (TS 6 defaults it to true, so keep it explicit).
+    "strict": false,
+
+    "noEmit": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "noFallthroughCasesInSwitch": true
+  },
+  "include": ["src", "tests", "vite.config.ts", "vitest.config.ts"],
+  "exclude": ["node_modules", "dist", "legacy"]
+}
