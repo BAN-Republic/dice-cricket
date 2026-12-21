@@ -9,7 +9,9 @@ import { PITCH, SZ, VEN, WXE } from '../../data/venues';
 import { defVenue, pitchKey } from '../../engine/odds';
 import { ov } from '../overlay';
 import { tossFlow } from './toss';
-import { SMP, applyStats, canStats, liveStats, srcLinks } from '../../services/live';
+import { SMP, canStats } from '../../services/live';
+import { applyStats, liveStats } from '../../services/stats';
+import { srcLinks } from '../sources';
 import { liveWeather } from '../../services/weather';
 
 /* ---- conditions screen ---- */
