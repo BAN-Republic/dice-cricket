@@ -1,0 +1,24 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+.wrangler/
+
+# secrets — never commit
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+
+# test output
+playwright-report/
+test-results/
+blob-report/
+coverage/
+
+# editor / OS
+.DS_Store
+*.log
+.vscode/*
+!.vscode/extensions.json
