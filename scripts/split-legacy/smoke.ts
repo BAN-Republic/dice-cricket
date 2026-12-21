@@ -180,6 +180,48 @@ if (shots) {
 console.log(done ? '✓ match reached a result on both pages' : '✗ match did not finish');
 if (!done) bad++;
 
+// ---- tournament: IPL, 2 overs, play my match, back to hub, simulate on ----
+const tap =
+  (sel: string, ms = 600) =>
+  async (p: Page) => {
+    await p.click(sel);
+    await p.waitForTimeout(ms);
+    return sel;
+  };
+await both('tour-setup', async (p) => {
+  // the header nav is hidden on the result screen: fire its click handler directly
+  await p.evaluate(() => (document.querySelector('[data-go="comps"]') as HTMLElement).click());
+  await p.waitForTimeout(300);
+  await p.evaluate(() => (window as any).__reseed(777));
+  await p.click('[data-c="ipl"]');
+  await p.waitForTimeout(300);
+  await p.click('[data-f="2"]');
+  await p.click('[data-id="MI"]');
+  await p.waitForTimeout(150);
+  await p.click('#tgo');
+  await p.waitForTimeout(800);
+  return 'IPL MI 2ov';
+});
+await both('hub-to-mine', tap('#hto', 1500));
+await both('hub-play', tap('#hplay', 3000)); // let blocked live-data requests fail on both pages
+let tdone = false;
+for (let k = 0; k < 40 && !tdone; k++) {
+  let last: string | null = null;
+  if (!(await both(`tmatch#${k}`, async (p) => (last = await pilot(p))))) break;
+  tdone = !last || (await legacy.page.locator('#rb').count()) > 0;
+}
+console.log(
+  tdone ? '✓ tournament match reached a result on both pages' : '✗ tournament match did not finish',
+);
+if (!tdone) bad++;
+await both('back-to-hub', tap('#rb', 1000));
+await both('sim-next-1', tap('#hnext, #hto', 1500));
+await both('sim-next-2', tap('#hnext, #hto', 1500));
+if (shots) {
+  await legacy.page.screenshot({ path: `${shots}/hub-legacy.png` });
+  await fresh.page.screenshot({ path: `${shots}/hub-new.png` });
+}
+
 for (const [n, x] of [
   ['legacy', legacy],
   ['new', fresh],

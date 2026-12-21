@@ -42,7 +42,12 @@ import './services/live';
 import './ui/screens/conditions';
 import './ui/screens/squad';
 import './ui/screens/match';
-import './_rest';
+import './ui/screens/comps';
+import './ui/screens/tsetup';
+import './ui/screens/hub';
+import './ui/screens/records';
+import './ui/screens/players';
+import './ui/screens/how';
 import { render } from './ui/router';
 
 render();

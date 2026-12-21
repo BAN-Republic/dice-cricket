@@ -11,7 +11,12 @@ import { closeOv } from './overlay';
 import { scrHome } from './screens/home';
 import { scrQuick } from './screens/quick';
 import { openConfirmLeave, scrMatch } from './screens/match';
-import { scrComps, scrHow, scrHub, scrPlayers, scrRecords, scrTSetup } from '../_rest';
+import { scrComps } from './screens/comps';
+import { scrTSetup } from './screens/tsetup';
+import { scrHub } from './screens/hub';
+import { scrRecords } from './screens/records';
+import { scrPlayers } from './screens/players';
+import { scrHow } from './screens/how';
 
 /* ================= SCREENS ================= */
 const app=$('#app');
