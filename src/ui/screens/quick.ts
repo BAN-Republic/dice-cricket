@@ -12,7 +12,7 @@ import { findTeam, teamObj } from '../../engine/teams';
 import { DIFF } from '../../engine/ai';
 import { mkMatch } from '../../engine/match';
 import { app } from '../router';
-import { preMatch } from '../../_rest';
+import { preMatch } from './squad';
 
 /* ---- quick match ---- */
 function scrQuick(){const q=S.q,teams=POOLS[q.pool].teams.filter(t=>q.fmt!=='T'||q.pool!=='intl'||t[5]||true);

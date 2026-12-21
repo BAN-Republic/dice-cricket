@@ -38,6 +38,9 @@ import './ui/toggles';
 import './ui/screens/home';
 import './ui/screens/quick';
 import './ui/screens/toss';
+import './services/live';
+import './ui/screens/conditions';
+import './ui/screens/squad';
 import './_rest';
 import { render } from './ui/router';
 

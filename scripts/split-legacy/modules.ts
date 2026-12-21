@@ -55,6 +55,10 @@ export const MODULES: Record<string, string[]> = {
   'ui/screens/home': ['STADIUM', 'HSTAD', 'scrHome', 'oldShow', 'homeTimer'],
   'ui/screens/quick': ['scrQuick'],
   'ui/screens/toss': ['tossFlow', 'pname', 'startMatch'],
+  // 2.12b live data (verbatim; Phase 3 splits into api/weather/stats/player), conditions, squad
+  'services/live': ['today', 'SITE', 'SMP', '@1264', 'LC', 'lcGet', 'lcSet', 'ask', 'canStats', 'CTRY', 'omWeather', 'siteStats', 'safeUrl', 'srcLinks', 'liveWeather', 'liveStats', 'applyStats'],
+  'ui/screens/conditions': ['condFlow'],
+  'ui/screens/squad': ['avatar', 'perfLines', 'tourLine', 'squadFlow', 'preMatch'],
 };
 
 /** Legacy boot (window.claude.hot snapshot/ready + start) — replaced by render() in modules.gen.ts. */
