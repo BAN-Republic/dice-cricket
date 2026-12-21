@@ -2,9 +2,9 @@
 // @ts-nocheck — untyped legacy code, copied verbatim; Phase 6.1 removes this and adds types.
 /* Extracted from legacy/index.html by scripts/split-legacy (Phase 2): statements copied verbatim;
  * only Math.random→rng, shared lets→st.*, and import/export lines were added.
- * Legacy lines: 808, 809, 810, 811, 812, 813, 814, 815, 817, 830, 847, 863, 867, 868, 869, 870, 871, 877, 904, 916, 917, 920, 921, 942, 943, 944, 945, 1001, 1003, 1011, 1023, 1026, 1029, 1030, 1048, 1063, 1064, 1067, 1070, 1076, 1081, 1104, 1118, 1119, 1124, 1129, 1152, 1176, 1183, 1226, 1261, 1263, 1264, 1265, 1266, 1267, 1268, 1269, 1271, 1272, 1281, 1283, 1284, 1285, 1289, 1299, 1305, 1352, 1362, 1973, 1975, 1980, 1984, 2012 */
+ * Legacy lines: 920, 921, 942, 943, 944, 945, 1001, 1003, 1011, 1023, 1026, 1029, 1030, 1048, 1063, 1064, 1067, 1070, 1076, 1081, 1104, 1118, 1119, 1124, 1129, 1152, 1176, 1183, 1226, 1261, 1263, 1264, 1265, 1266, 1267, 1268, 1269, 1271, 1272, 1281, 1283, 1284, 1285, 1289, 1299, 1305, 1352, 1362, 1973, 1975, 1980, 1984, 2012 */
 import { rng } from './core/rng';
-import { $, RM, badge, esc } from './core/dom';
+import { $, badge, esc } from './core/dom';
 import { R, ordinal, ovs, pick, pl, sn } from './core/util';
 import { store } from './core/storage';
 import { REC, S, SET, saveRec, saveSet, st } from './state';
@@ -13,130 +13,30 @@ import { COMPS, FMTS, FOLLOW_ON } from './data/comps';
 import { PITCH, SZ, VEN, WXE } from './data/venues';
 import { SPEC, WRIST } from './data/bowling';
 import { CH4, CH6, OUTL } from './data/text';
-import { findTeam, parseXI, setCap, squadOf, teamObj } from './engine/teams';
+import { findTeam, parseXI, setCap, squadOf } from './engine/teams';
 import { SHOTS, btype, condMods, defVenue, fmtKey, odds, pitchKey, randCond, rateFrom, shotOdds } from './engine/odds';
 import { FIELDS, curField, fhLock, fieldOK, inPP } from './engine/fields';
 import { LENS, LINES, SPEEDS, ballOdds, deliver, dlDef, dlMenu, fixedLen, lenMenu, selOdds, tyName } from './engine/deliveries';
-import { DF, DIFF, aiBowler, aiDelivery, aiShot } from './engine/ai';
+import { DIFF, aiBowler, aiDelivery, aiShot } from './engine/ai';
 import { aiBest, bestXI, fitOf, roleL, specOf, valOf } from './engine/selection';
 import { formOf, tourOf } from './engine/form';
 import { hlr } from './commentary/highlight';
 import { buildUp, liveLine, resLabel, resultCall } from './commentary/calls';
-import { addC, advance, cfCls, cfLab, cur, decideFO, declare, eligible, maxOvers, mkMatch, rhLab, scoreStr, setBowler, startInn, surv, totals } from './engine/match';
+import { advance, cfCls, cfLab, cur, decideFO, declare, eligible, maxOvers, mkMatch, rhLab, scoreStr, setBowler, startInn, surv, totals } from './engine/match';
 import { autoBall, bowlBall, resolve, simToEnd } from './engine/resolve';
 import { afterMatch } from './engine/records';
 import { fxMatch, newTour, nextFx, nrr, recordFx, simFx, standings } from './engine/tournament';
 import { SFX, tone } from './audio/sfx';
 import { bgStart, bgStop } from './audio/band';
-import { BV, TTS, bvLoad, hush, say, sayWait } from './audio/voice';
+import { hush, say, sayWait } from './audio/voice';
 import { burst, celebrate } from './ui/confetti';
 import { closeOv, ov } from './ui/overlay';
-import { DIE, KLAB, dieTumble, faceT, labelFace, rollDie } from './ui/die';
+import { DIE, dieTumble, faceT, labelFace, rollDie } from './ui/die';
 import { animBall, animHit, drawField, drawTrack } from './ui/field-svg';
 import { drsReplay, overSummary } from './ui/tracking';
 import { momentKind, showMoment } from './ui/moments';
-
-/* ================= SCREENS ================= */
-const app=$('#app');
-let NAVH=[];
-function setBack(){const b=$('#backb');if(b)b.hidden=S.scr==='home'||!S.scr}
-function goBack(){const t=NAVH[NAVH.length-1]||'home';if(S.scr==='match'&&S.m&&!S.m.res&&!S.m.done)openConfirmLeave(t);else go(t)}
-function go(s){if(NAVH[NAVH.length-1]===s)NAVH.pop();else if(S.scr&&S.scr!==s&&S.scr!=='match'){NAVH.push(S.scr);if(NAVH.length>20)NAVH.shift()}if(s!=='match')document.body.classList.remove('inmatch');if(s!=='match')hush();if(s!=='match')bgStop();S.scr=s;render();scrollTo(0,0)}
-document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{if(S.scr==='match'&&S.m&&!S.m.res&&!S.m.done){openConfirmLeave(b.dataset.go)}else go(b.dataset.go)}));
-$('#backb').addEventListener('click',goBack);
-function render(){closeOv();setBack();({home:scrHome,quick:scrQuick,comps:scrComps,tsetup:scrTSetup,hub:scrHub,match:scrMatch,records:scrRecords,players:scrPlayers,how:scrHow}[S.scr]||scrHome)()}
-
-const STADIUM=`<svg viewBox="0 0 500 410" aria-hidden="true"><defs>
-<radialGradient id="gr" cx="50%" cy="55%" r="55%"><stop offset="0" stop-color="#2f9a5c"/><stop offset=".7" stop-color="#1a6f3f"/><stop offset="1" stop-color="#0f4a2a"/></radialGradient>
-<radialGradient id="lt" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-<pattern id="cr" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.6" fill="#e9dfc6" opacity=".35"/><circle cx="7.5" cy="7" r="1.4" fill="#e3263f" opacity=".35"/></pattern></defs>
-<ellipse cx="250" cy="230" rx="245" ry="175" fill="#0b2216"/><ellipse cx="250" cy="230" rx="245" ry="175" fill="url(#cr)"/>
-<ellipse cx="250" cy="236" rx="205" ry="140" fill="url(#gr)" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-dasharray="3 5"/>
-${[0,1,2,3,4,5].map(i=>`<ellipse cx="250" cy="236" rx="${190-i*30}" ry="${130-i*20.5}" fill="none" stroke="#fff" stroke-opacity=".05" stroke-width="12"/>`).join('')}
-<ellipse cx="250" cy="236" rx="85" ry="58" fill="none" stroke="#fff" stroke-opacity=".35" stroke-dasharray="4 5"/>
-<rect x="232" y="186" width="36" height="100" rx="3" fill="#c9b27a"/><rect x="232" y="186" width="36" height="100" rx="3" fill="url(#cr)" opacity=".15"/>
-<g stroke="#fff" stroke-width="2"><line x1="226" y1="200" x2="274" y2="200"/><line x1="226" y1="272" x2="274" y2="272"/></g>
-<g fill="#f5f2e9"><rect x="244" y="190" width="2.5" height="10"/><rect x="249" y="190" width="2.5" height="10"/><rect x="254" y="190" width="2.5" height="10"/><rect x="244" y="272" width="2.5" height="10"/><rect x="249" y="272" width="2.5" height="10"/><rect x="254" y="272" width="2.5" height="10"/></g>
-${[[40,40],[460,40],[30,380],[470,380]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="70" fill="url(#lt)" opacity=".35"/><rect x="${x-14}" y="${y-8}" width="28" height="14" rx="2" fill="#fffbe6"/>`).join('')}
-</svg>`;
-function HSTAD(){const fx=Array.from({length:34},()=>{const a=rng()*6.283,t=.8+rng()*.17;return `<circle class="hfx" cx="${(300+Math.cos(a)*300*t).toFixed(1)}" cy="${(200+Math.sin(a)*205*t).toFixed(1)}" r="1.6" fill="#fff" style="animation-delay:${(rng()*2.6).toFixed(2)}s"/>`}).join('');
- return `<svg class="hfld" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="hsg" cx="45%" cy="35%" r="70%"><stop offset="0" stop-color="#66c98a"/><stop offset=".6" stop-color="#36985b"/><stop offset="1" stop-color="#1f6e40"/></radialGradient><linearGradient id="hsp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efdca6"/><stop offset="1" stop-color="#c2a462"/></linearGradient><pattern id="hcr" width="12" height="10" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.7" fill="#e3263f"/><circle cx="9" cy="2.5" r="1.6" fill="#f3c64d"/><circle cx="6" cy="7.5" r="1.7" fill="#58a9ea"/><circle cx="1" cy="8" r="1.5" fill="#f5f2e9"/><circle cx="11" cy="8" r="1.5" fill="#7dd3a0"/></pattern><radialGradient id="hlt" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
-<rect width="600" height="400" fill="url(#hsg)"/>
-
-
-${[0,1,2,3,4,5].map(i=>`<ellipse cx="300" cy="200" rx="${300-i*44}" ry="${(200-i*30).toFixed(0)}" fill="none" stroke="#fff" stroke-opacity=".05" stroke-width="14"/>`).join('')}
-<ellipse cx="300" cy="200" rx="286" ry="182" fill="none" stroke="#f5f2e9" stroke-opacity=".6" stroke-width="3"/><ellipse cx="300" cy="200" rx="132" ry="90" fill="none" stroke="#fff" stroke-opacity=".3" stroke-dasharray="3 6"/>
-<rect x="286" y="138" width="28" height="124" rx="4" fill="url(#hsp)"/><g stroke="#fff" stroke-width="2" opacity=".9"><line x1="280" y1="152" x2="320" y2="152"/><line x1="280" y1="248" x2="320" y2="248"/></g><g fill="#f5f2e9"><rect x="294" y="143" width="3" height="3"/><rect x="299" y="143" width="3" height="3"/><rect x="304" y="143" width="3" height="3"/><rect x="294" y="254" width="3" height="3"/><rect x="299" y="254" width="3" height="3"/><rect x="304" y="254" width="3" height="3"/></g>
-</svg>`}
-
-function scrHome(){clearInterval(homeTimer);const hon=COMPS.filter(c=>c.holder);
- app.innerHTML=`<section class="home1"><div class="hl">
-  <span class="kick">Bat. Bowl. Bluff the toss.</span>
-  <h1>Dice<br><b>Cricket</b></h1>
-  <p class="lede">Real squads, real grounds. Plan the yorker, read the googly.</p>
-  <div class="cta"><button class="btn red big" data-a="quick">Play a match<small>One over to a five-day Test</small></button><button class="btn big" data-a="comps">Tournaments<small>World Cups, Ashes, IPL &amp; more</small></button></div>
-  <div class="links"><button id="setb">${TGI(TI.set)}Settings</button></div>
- </div><div class="drow" aria-hidden="true">${Array.from({length:9},()=>`<div class="hdice">${DIE().replace(' id="die"','')}</div>`).join('')}</div></section>
- <div class="ticker"><span>Holding the silverware</span><div class="shelf">${hon.map(c=>`<div class="tro"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4.5a2.5 2.5 0 0 0 2.6 3.4M17 6h2.5a2.5 2.5 0 0 1-2.6 3.4M12 14v3M8.5 20h7l-1-3h-5z"/></svg><div><b>${esc(c.holder)}</b><i>${esc(c.name)}</i></div></div>`).join('')}</div></div>`;
- app.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>go(b.dataset.a));
- $('#setb').onclick=()=>{ov(`<h2>Settings</h2><p class="muted" style="margin-top:2px">Tweak it your way. We won't judge. Much.</p><div class="toggles" style="flex-direction:column;align-items:stretch">${tgl('band','Trumpet band')}${tgl('voice','Voice commentary')}${!TTS&&window.speechSynthesis&&BV.list.length?`<label class="vsel">Commentator voice <select id="vname">${BV.list.map(v=>`<option value="${esc(v.name)}" ${BV.v&&BV.v.name===v.name?'selected':''}>${esc(v.name.replace(/^Microsoft |^Google /,''))} (${esc(v.lang)})</option>`).join('')}</select></label>`:''}${tgl('snd','Sound effects')}${tgl('pro','Pro mode: the computer can use DRS too')}${tgl('auto','Auto-pick my bowlers (I trust the captain)')}${tgl('pure','Pure luck: ignore every stat')}</div><div style="margin-top:14px"><button class="btn red" id="setok">Done</button></div>`);
-  $('#md').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const k=b.dataset.t;SET[k]=!SET[k];saveSet();if(k==='voice'){SET.voice?say('Voice commentary on.'):hush()}b.classList.toggle('on',SET[k]);b.setAttribute('aria-pressed',SET[k])});const vn=$('#vname');if(vn)vn.onchange=()=>{SET.vname=vn.value;saveSet();bvLoad();const o=SET.voice;SET.voice=true;say('Oh, what a shot! That is out of here!');SET.voice=o};$('#setok').onclick=closeOv};
- const KS=['six','bowled','four','caught','lbw','r2','stumped','wide','runout','dot','notout'],TT=POOLS.intl.teams;let i=0;
- const show=()=>{const ds=[...app.querySelectorAll('.drow .hdice')];if(S.scr!=='home'||!ds.length)return clearInterval(homeTimer);st.spinN++;
-  ds.forEach((w,j)=>{const kk=KS[i++%KS.length],f=1+R(6),lb=KLAB[kk]||['DOT',''],d=w.querySelector('.die');
-   setTimeout(()=>{if(!w.isConnected)return;labelFace(f,lb[0],lb[1],d);w.style.opacity=1;d.style.transform=faceT(f,st.spinN*3+j);if(!RM())try{w.animate([{transform:'translateY(-70px)',opacity:0},{opacity:1,offset:.2},{transform:'translateY(0)',offset:.6},{transform:'translateY(-12px)',offset:.8},{transform:'translateY(0)'}],{duration:1000,easing:'ease-out'})}catch(e){}},j*140)})};show();homeTimer=setInterval(show,3600)}
- function oldShow(){const HS=[[34,36],[64,34],[48,62],[28,66],[70,64],[50,28],[40,48],[62,50]];const ds=[],hr=app,W=0,H=0,sl=HS;
-  ds.forEach((w,j)=>{const kk=KS[i++%KS.length],f=1+R(6),lb=KLAB[kk]||['DOT',''],d=w.querySelector('.die'),a=rng()*Math.PI*2,D=Math.max(W,H)*.9,dx=Math.cos(a)*D,dy=Math.sin(a)*D-H*.25;
-   setTimeout(()=>{if(!w.isConnected)return;labelFace(f,lb[0],lb[1],d);w.style.left=sl[j][0]+'%';w.style.top=sl[j][1]+'%';w.style.opacity=1;d.style.transform=faceT(f,st.spinN*3+j);try{w.animate([{transform:`translate(${dx}px,${dy}px)`,opacity:0},{opacity:1,offset:.15},{transform:'translate(0,0)',offset:.62},{transform:`translate(${(-dx*.05).toFixed(1)}px,${(-dy*.05).toFixed(1)}px)`,offset:.8},{transform:'translate(0,0)'}],{duration:1100,easing:'cubic-bezier(.25,.7,.35,1)'})}catch(e){}if(!RM()){const rg=document.createElement('i');rg.className='hring';rg.style.left=sl[j][0]+'%';rg.style.top=`calc(${sl[j][1]}% + 16px)`;hr.appendChild(rg);setTimeout(()=>rg.remove(),1500)}},j*220)});if(!RM())setTimeout(()=>{if(hr.isConnected)try{hr.animate([{transform:'translate(0,0)'},{transform:'translate(-3px,2px)'},{transform:'translate(3px,-1px)'},{transform:'translate(-1px,1px)'},{transform:'translate(0,0)'}],{duration:300})}catch(e){}},2*220+690)}
-
-let homeTimer=0;
-const TI={band:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',voice:'<path d="M4 9h4l5-4v14l-5-4H4zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>',snd:'<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/>',pro:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 21h8M12 16v5"/>',auto:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3-6.5 7-6.8M15 18l2 2 4-4"/>',pure:'<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2"/><circle cx="15" cy="15" r="1.2"/><circle cx="12" cy="12" r="1.2"/>',players:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',trophy:'<path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4.5a2.5 2.5 0 0 0 2.6 3.4M17 6h2.5a2.5 2.5 0 0 1-2.6 3.4M12 14v3M8.5 20h7l-1-3h-5z"/>',how:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/>',set:'<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>'};
-const TGI=p=>`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
-function tgl(k,l){return `<button class="tg ${SET[k]?'on':''}" data-t="${k}" aria-pressed="${!!SET[k]}"><span class="sw"></span>${TI[k]?TGI(TI[k]):''}${l}</button>`}
-function bindTgl(){app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const k=b.dataset.t;SET[k]=!SET[k];saveSet();if(k==='voice'){SET.voice?say('Voice commentary on.'):hush()}b.classList.toggle('on',SET[k]);b.setAttribute('aria-pressed',SET[k])})}
-
-/* ---- quick match ---- */
-function scrQuick(){const q=S.q,teams=POOLS[q.pool].teams.filter(t=>q.fmt!=='T'||q.pool!=='intl'||t[5]||true);
- const testOk=q.pool==='intl';if(q.fmt==='T'&&!testOk)q.fmt=5;
- const sl=(id,n)=>{if(!id)return `<span class="bd" style="--a:#24402f;--b:#24402f">?</span><div><b>${n===1?(q.mode==='ai'?'Your team':'Player 1'):(q.mode==='ai'?'AI opponent':'Player 2')}</b><div class="muted" style="font-size:13px">Tap a team above</div></div>`;const t=findTeam(q.pool,id);return `${badge(t)}<div><b>${esc(t[1])}</b><div class="muted" style="font-size:13px">${n===1?(q.mode==='ai'?'You':'Player 1'):(q.mode==='ai'?'Computer':'Player 2')}</div></div>`};
- const tsc=(app.querySelector('.qk .teams')||{}).scrollTop||0;
- const tcol=id=>{if(!id)return '';const t=findTeam(q.pool,id);return `--a:${t[2]};--b:${t[3]}`};
- app.innerHTML=`<section class="qk"><h2 class="sec">Pick your battle</h2>
- <div class="qset"><label class="qsel"><span>Players</span><select data-q="mode"><option value="ai" ${q.mode==='ai'?'selected':''}>1 Player vs AI</option><option value="2p" ${q.mode==='2p'?'selected':''}>2 Players</option></select></label><label class="qsel"><span>Difficulty</span><select data-q="df">${Object.entries(DIFF).map(([k,d])=>`<option value="${k}" ${SET.diff===k?'selected':''}>${esc(d.l)}</option>`).join('')}</select></label>
- <label class="qsel"><span>Format</span><select data-q="fmt">${FMTS.map(f=>`<option value="${f.k}" ${q.fmt===f.k?'selected':''} ${f.k==='T'&&!testOk?'disabled':''}>${esc(f.l)}${f.k==='T'&&!testOk?' (internationals only)':''}</option>`).join('')}</select></label>
- <label class="qsel"><span>Squads</span><select data-q="pool">${Object.entries(POOLS).map(([k,p])=>`<option value="${k}" ${q.pool===k?'selected':''}>${esc(p.name)}</option>`).join('')}</select></label></div>
- <div class="qtl">${q.t1?'Now pick the opponent':'Pick your team'}</div>
- <div class="teams">${teams.map(t=>`<button class="tcard ${q.t1===t[0]?'s1':q.t2===t[0]?'s2':''}" data-id="${t[0]}" style="--a:${t[2]};--b:${t[3]}">${q.t1===t[0]?'<span class="pk">'+(q.mode==='ai'?'You':'P1')+'</span>':q.t2===t[0]?'<span class="pk">'+(q.mode==='ai'?'AI':'P2')+'</span>':''}${badge(t)}<span>${esc(t[1])}</span></button>`).join('')}</div>
- <div class="qbar"><div class="vs"><div class="slot${q.t1?' on':''}" style="${tcol(q.t1)}">${sl(q.t1,1)}</div><b class="v">VS</b><div class="slot r${q.t2?' on':''}" style="${tcol(q.t2)}">${sl(q.t2,2)}</div></div><div class="qbtn"><button class="btn red" id="qs" ${q.t1&&q.t2?'':'disabled'}>Next</button><button class="btn" id="qr">Surprise me</button></div></div></section>`;
- {const k=app.querySelector('.qk');k.style.setProperty('--qt',(k.getBoundingClientRect().top+scrollY)+'px');const tl=k.querySelector('.teams');if(tl)tl.scrollTop=tsc}
- app.querySelectorAll('select[data-q]').forEach(s=>s.onchange=()=>{const v=s.value,k=s.dataset.q;if(k==='mode')q.mode=v;else if(k==='df'){SET.diff=v;saveSet()}else if(k==='fmt')q.fmt=v==='T'?'T':+v;else{q.pool=v;q.t1=q.t2=null}scrQuick()});app.querySelectorAll('[data-df]').forEach(b=>b.onclick=()=>{SET.diff=b.dataset.df;saveSet();scrQuick()});
- app.querySelectorAll('[data-fmt]').forEach(b=>b.onclick=()=>{if(b.disabled)return;q.fmt=b.dataset.fmt==='T'?'T':+b.dataset.fmt;scrQuick()});
- app.querySelectorAll('[data-pool]').forEach(b=>b.onclick=()=>{q.pool=b.dataset.pool;q.t1=q.t2=null;scrQuick()});
- const paint=()=>{app.querySelectorAll('.tcard[data-id]').forEach(c=>{const id=c.dataset.id,a=q.t1===id,b2=q.t2===id;c.classList.toggle('s1',a);c.classList.toggle('s2',b2);const p=c.querySelector('.pk');if(p)p.remove();if(a||b2)c.insertAdjacentHTML('afterbegin',`<span class="pk">${a?(q.mode==='ai'?'You':'P1'):(q.mode==='ai'?'AI':'P2')}</span>`)});
-  const tl=app.querySelector('.qtl');if(tl)tl.textContent=q.t1&&q.t2?'Ready. Tap Next':q.t1?'Now pick the opponent':'Pick your team';
-  const vs=app.querySelector('.qbar .vs');if(vs)vs.innerHTML=`<div class="slot${q.t1?' on':''}" style="${tcol(q.t1)}">${sl(q.t1,1)}</div><b class="v">VS</b><div class="slot r${q.t2?' on':''}" style="${tcol(q.t2)}">${sl(q.t2,2)}</div>`;
-  $('#qs').disabled=!(q.t1&&q.t2)};
- app.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{const id=b.dataset.id;if(q.t1===id)q.t1=null;else if(q.t2===id)q.t2=null;else if(!q.t1)q.t1=id;else q.t2=id;paint()});
- $('#qr').onclick=()=>{const ids=POOLS[q.pool].teams.map(t=>t[0]);q.t1=pick(ids);do{q.t2=pick(ids)}while(q.t2===q.t1);paint()};
- $('#qs').onclick=()=>{const test=q.fmt==='T',xk=test?'test':'t20';
-  const m=mkMatch(teamObj(q.pool,q.t1,xk,1),teamObj(q.pool,q.t2,xk,q.mode==='2p'?2:0),{ov:test?null:q.fmt,test,pro:SET.pro,diff:SET.diff,label:test?'Test match':`${q.fmt}-over match`});
-  S.m=m;S.ctx='quick';preMatch()}}
-
-/* ---- toss ---- */
-function tossFlow(){const m=S.m,[A,B]=m.t;const caller=A.h?0:B.h?1:0;const who=m.t[caller];
- const isHuman=!!who.h;
- ov(`<h2>The toss</h2><p class="muted">${esc(m.cfg.label)} · ${esc(A.n)} vs ${esc(B.n)}${m.cfg.pro?' · Pro mode':''} · ${esc(DF(m).l)} difficulty</p>
- <div class="cstage"><div class="ctilt"><div class="coin3" id="coin">${Array.from({length:9},(_,i)=>`<div class="ce" style="transform:translateZ(${i-4}px)"></div>`).join('')}<div class="cf ch" style="transform:translateZ(5px)"><svg viewBox="0 0 100 100"><g fill="#8a6510" stroke="#fff3c4" stroke-width="1.2"><path d="M22 58 L28 30 L40 46 L50 24 L60 46 L72 30 L78 58 Z"/><rect x="22" y="60" width="56" height="9" rx="2"/></g><circle cx="50" cy="20" r="4" fill="#8a6510"/><text x="50" y="88" text-anchor="middle" font-family="Teko,sans-serif" font-size="17" font-weight="700" fill="#7a5a0c">HEADS</text></svg></div><div class="cf ct" style="transform:rotateX(180deg) translateZ(5px)"><svg viewBox="0 0 100 100"><g fill="#8a6510" stroke="#fff3c4" stroke-width="1.2"><g transform="rotate(-35 50 46)"><rect x="45" y="14" width="10" height="44" rx="5"/><rect x="47.5" y="56" width="5" height="16" rx="2"/></g><g transform="rotate(35 50 46)"><rect x="45" y="14" width="10" height="44" rx="5"/><rect x="47.5" y="56" width="5" height="16" rx="2"/></g></g><circle cx="50" cy="30" r="7" fill="#b3263a" stroke="#fff3c4" stroke-width="1.2"/><text x="50" y="92" text-anchor="middle" font-family="Teko,sans-serif" font-size="17" font-weight="700" fill="#7a5a0c">TAILS</text></svg></div></div></div><div class="cshadow" id="cshad"></div></div><div class="tres" id="tres"></div>
- <p style="text-align:center" id="tmsg">${isHuman?`${esc(pname(who))}, heads or tails? No pressure. Only the whole match.`:`${esc(who.n)} are calling it…`}</p>
- <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap" id="tbtn">${isHuman?`<button class="btn gold" data-c="H">Heads</button><button class="btn gold" data-c="T">Tails</button>`:`<button class="btn gold" data-c="${pick(['H','T'])}">Flip the coin</button>`}</div>`);
- $('#md').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const call=b.dataset.c,res=pick(['H','T']);$('#tbtn').innerHTML='';const c=$('#coin');SFX.coin();{const fin=(res==='H'?0:180)+360*5,ez='cubic-bezier(.25,.7,.35,1)';try{c.animate([{transform:'translateY(0) rotateX(0deg)'},{transform:`translateY(-130px) rotateX(${fin*.55}deg)`,offset:.45},{transform:`translateY(0) rotateX(${fin}deg)`,offset:.82},{transform:`translateY(-14px) rotateX(${fin}deg)`,offset:.9},{transform:`translateY(0) rotateX(${fin}deg)`}],{duration:1700,easing:ez,fill:'forwards'});$('#cshad').animate([{transform:'scale(1)',opacity:1},{transform:'scale(.45)',opacity:.35,offset:.45},{transform:'scale(1)',opacity:1,offset:.82},{transform:'scale(.85)',offset:.9},{transform:'scale(1)',opacity:1}],{duration:1700,fill:'forwards'})}catch(e){c.style.transform=`rotateX(${fin}deg)`}}
-  setTimeout(()=>{{const tr=$('#tres');if(tr)tr.textContent=res==='H'?'Heads!':'Tails!'}const win=call===res?caller:1-caller,W=m.t[win];m.toss=win;
-   if(W.h){$('#tmsg').innerHTML=`<b>${esc(W.n)}</b> (${esc(pname(W))}) won the toss!`;$('#tbtn').innerHTML=`<button class="btn red" data-b="bat">Bat first</button><button class="btn" data-b="bowl">Bowl first</button>`;
-    $('#md').querySelectorAll('[data-b]').forEach(x=>x.onclick=()=>startMatch(x.dataset.b==='bat'?win:1-win,`${W.n} won the toss and chose to ${x.dataset.b}.`))}
-   else{const ch=m.cfg.test?(rng()<.7?'bat':'bowl'):(rng()<.6?'bowl':'bat');$('#tmsg').innerHTML=`<b>${esc(W.n)}</b> won the toss and will <b>${ch}</b> first.`;
-    $('#tbtn').innerHTML=`<button class="btn red" id="tgo">Play ball!</button>`;$('#tgo').onclick=()=>startMatch(ch==='bat'?win:1-win,`${W.n} won the toss and chose to ${ch}.`)}},1800)})}
-const pname=t=>t.h===1?(S.m&&S.m.t.some(x=>x.h===2)?'Player 1':'You'):t.h===2?'Player 2':'Computer';
-function startMatch(bat,msg){const m=S.m;addC(m,msg,'x');startInn(m,bat,{ov:m.cfg.ov});if(S.scr&&S.scr!=='match'&&NAVH[NAVH.length-1]!==S.scr)NAVH.push(S.scr);S.scr='match';setBack();closeOv();scrMatch()}
+import { app, go, goBack } from './ui/router';
+import { pname, tossFlow } from './ui/screens/toss';
 
 /* ---- match screen ---- */
 let busy=false;
@@ -571,4 +471,4 @@ function preMatch(){const m=S.m,hs=[0,1].filter(i=>m.t[i].h);
  const step=j=>j<hs.length?squadFlow(hs[j],()=>step(j+1)):tossFlow();
  condFlow(()=>{if(hs.length)aiBest(m);step(0)})}
 
-export { app, NAVH, setBack, goBack, go, render, STADIUM, HSTAD, scrHome, oldShow, homeTimer, TI, TGI, tgl, bindTgl, scrQuick, tossFlow, pname, startMatch, busy, scrMatch, CI, CS, cb, upd, day, needBowlerThen, roll, bowlNow, autoDeliver, spaceAct, drsPrompt, fx, autoTask, autoOver, simInn, innBreak, brk2, showResult, showCard, openConfirmLeave, scrComps, scrTSetup, scrHub, scrRecords, scrHow, today, SITE, SMP, SMPws, LC, lcGet, lcSet, ask, canStats, CTRY, omWeather, siteStats, safeUrl, srcLinks, liveWeather, liveStats, applyStats, condFlow, scrPlayers, playerCard, avatar, perfLines, tourLine, squadFlow, preMatch };
+export { busy, scrMatch, CI, CS, cb, upd, day, needBowlerThen, roll, bowlNow, autoDeliver, spaceAct, drsPrompt, fx, autoTask, autoOver, simInn, innBreak, brk2, showResult, showCard, openConfirmLeave, scrComps, scrTSetup, scrHub, scrRecords, scrHow, today, SITE, SMP, SMPws, LC, lcGet, lcSet, ask, canStats, CTRY, omWeather, siteStats, safeUrl, srcLinks, liveWeather, liveStats, applyStats, condFlow, scrPlayers, playerCard, avatar, perfLines, tourLine, squadFlow, preMatch };

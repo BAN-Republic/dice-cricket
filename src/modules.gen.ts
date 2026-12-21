@@ -33,7 +33,12 @@ import './ui/die';
 import './ui/field-svg';
 import './ui/tracking';
 import './ui/moments';
+import './ui/router';
+import './ui/toggles';
+import './ui/screens/home';
+import './ui/screens/quick';
+import './ui/screens/toss';
 import './_rest';
-import { render } from './_rest';
+import { render } from './ui/router';
 
 render();

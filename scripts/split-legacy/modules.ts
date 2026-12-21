@@ -49,6 +49,12 @@ export const MODULES: Record<string, string[]> = {
   'ui/field-svg': ['FP', 'FSET', 'fieldSpots', 'drawField', 'anim', 'animBall', 'animHit', 'wxy', 'rcol', 'drawTrack'],
   'ui/tracking': ['pitchMapSVG', 'wagonSVG', 'wagonSVGflat', 'overSummary', 'drsReplay'],
   'ui/moments': ['momentKind', 'momentSVG', 'showMoment'],
+  // 2.12a router, toggles, home, quick, toss
+  'ui/router': ['app', 'NAVH', 'setBack', 'goBack', 'go', '@813', '@814', 'render'],
+  'ui/toggles': ['TI', 'TGI', 'tgl', 'bindTgl'],
+  'ui/screens/home': ['STADIUM', 'HSTAD', 'scrHome', 'oldShow', 'homeTimer'],
+  'ui/screens/quick': ['scrQuick'],
+  'ui/screens/toss': ['tossFlow', 'pname', 'startMatch'],
 };
 
 /** Legacy boot (window.claude.hot snapshot/ready + start) — replaced by render() in modules.gen.ts. */
