@@ -1,0 +1,2 @@
+# legacy/ is the byte-exact reference: never convert line endings or diff-normalise
+legacy/** -text
