@@ -1,0 +1,10 @@
+/* Extracted verbatim from legacy/index.html lines 11-19. Keep files in numeric order: the cascade depends on it. */
+:root{color-scheme:dark;--g1:#0e4d30;--g2:#0a3c25;--g3:#062a1a;--ink:#f5f2e9;--mute:#b4c8bb;--red:#e3263f;--red2:#ff5a6e;--gold:#f3c64d;--card:rgba(255,255,255,.07);--card2:rgba(255,255,255,.12);--line:rgba(255,255,255,.15);--disp:'Teko','Arial Narrow',Impact,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}html{background:#062a1a}
+body{background:radial-gradient(1200px 700px at 50% -10%,#1b6b44 0%,var(--g2) 45%,var(--g3) 100%) fixed;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1,h2,h3{font-family:var(--disp);font-weight:600;line-height:1.05;margin:0;letter-spacing:.5px}
+.wrap{max-width:1240px;margin:0 auto;padding:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

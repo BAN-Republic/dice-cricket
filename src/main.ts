@@ -1,3 +1,8 @@
-// Placeholder entry for Phase 0 — replaced by the real boot in Phase 2.13.
-const app = document.getElementById('app');
-if (app) app.textContent = 'Dice Cricket — build pipeline OK';
+// Styles — order matters for the cascade (same order as the legacy <style> blocks).
+import './styles/01-base.css';
+import './styles/02-header.css';
+import './styles/03-home.css';
+import './styles/04-match.css';
+import './styles/05-match-minimal.css';
+import './styles/06-overlays.css';
+import './styles/07-setup.css';

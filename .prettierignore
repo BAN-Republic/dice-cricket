@@ -13,3 +13,7 @@ package-lock.json
 
 # generated parity goldens — byte-exact output of record-legacy.ts
 tests/parity/golden/
+
+# verbatim copy of the legacy markup shell
+index.html
+src/styles/
