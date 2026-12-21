@@ -1,0 +1,17 @@
+/**
+ * Where each legacy top-level statement goes. Keys are declared names, or `@<line>` for
+ * expression statements. Anything not listed lands in src/_rest.ts (shrinks each step).
+ * Module order = load order in src/modules.gen.ts.
+ */
+export const REST = '_rest';
+
+export const MODULES: Record<string, string[]> = {
+  // 2.2 core
+  'core/dom': ['$', 'esc', 'badge'],
+  'core/util': ['R', 'pick', 'ovs', 'pl', 'wpick', 'clamp', 'ordinal', 'sn'],
+  'core/storage': ['store'],
+  state: ['S', 'SET', 'saveSet', 'REC', 'saveRec'],
+};
+
+/** Legacy boot (window.claude.hot snapshot/ready + start) — replaced by render() in modules.gen.ts. */
+export const DROP = ['start', '@2038', '@2039'];

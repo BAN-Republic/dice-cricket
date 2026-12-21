@@ -6,3 +6,6 @@ import './styles/04-match.css';
 import './styles/05-match-minimal.css';
 import './styles/06-overlays.css';
 import './styles/07-setup.css';
+
+// Game code (extracted modules) + boot.
+import './modules.gen';
