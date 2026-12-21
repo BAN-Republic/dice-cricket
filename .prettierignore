@@ -26,7 +26,8 @@ src/core/dom.ts
 src/core/util.ts
 src/core/storage.ts
 src/data/
-src/engine/
+src/engine/*
+!src/engine/types.ts
 src/commentary/
 src/audio/
 src/services/

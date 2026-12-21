@@ -17,6 +17,8 @@ export const MODULES: Record<string, string[]> = {
   'data/venues': ['VEN', 'HOME', 'PITCH', 'WXE', 'SZ'],
   'data/bowling': ['SPIN', 'WRIST', 'SPEC', 'EXPRESS', '@1914', '@1915', 'POWER'],
   'data/text': ['CM', 'CH4', 'CH6', 'OUTL', 'MOM', 'CALLV', 'LEADV', 'FLV', 'PRON', 'POS'],
+  // 2.4 teams (engine/types.ts is hand-written)
+  'engine/teams': ['parseXI', 'findTeam', 'teamObj', 'squadOf', 'setCap'],
 };
 
 /** Legacy boot (window.claude.hot snapshot/ready + start) — replaced by render() in modules.gen.ts. */
