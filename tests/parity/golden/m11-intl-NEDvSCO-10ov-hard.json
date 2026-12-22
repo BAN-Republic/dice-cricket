@@ -40,7 +40,7 @@
  "inns": [
   {
    "bat": "NED",
-   "runs": 90,
+   "runs": 64,
    "wk": 3,
    "b": 60,
    "sup": false,
@@ -48,16 +48,16 @@
    "tg": null,
    "ext": {
     "wd": 11,
-    "nb": 1,
-    "lb": 1,
+    "nb": 0,
+    "lb": 2,
     "b": 0
    },
    "bats": [
     [
      "Max O'Dowd",
-     23,
-     22,
-     "c Michael Jones b Brandon McMullen"
+     11,
+     18,
+     "lbw b Brandon McMullen"
     ],
     [
      "Michael Levitt",
@@ -67,40 +67,34 @@
     ],
     [
      "Vikramjit Singh",
-     26,
-     14,
+     10,
+     15,
      "not out"
     ],
     [
      "Bas de Leede",
-     10,
-     6,
-     "c & b Brad Currie"
+     0,
+     1,
+     "c Mark Watt b Brandon McMullen"
     ],
     [
      "Scott Edwards",
-     9,
-     6,
+     21,
+     13,
      "not out"
     ]
    ],
    "bowl": [
     [
      "Brandon McMullen",
-     6,
-     16,
-     1
+     12,
+     12,
+     2
     ],
     [
      "Chris Greaves",
      12,
-     20,
-     0
-    ],
-    [
-     "Mark Watt",
      6,
-     12,
      0
     ],
     [
@@ -118,48 +112,72 @@
     [
      "Brad Currie",
      12,
-     20,
-     1
+     23,
+     0
     ]
    ]
   },
   {
    "bat": "SCO",
-   "runs": 93,
-   "wk": 2,
-   "b": 55,
+   "runs": 65,
+   "wk": 6,
+   "b": 58,
    "sup": false,
    "dec": false,
-   "tg": 91,
+   "tg": 65,
    "ext": {
-    "wd": 11,
-    "nb": 1,
-    "lb": 6,
-    "b": 4
+    "wd": 7,
+    "nb": 0,
+    "lb": 2,
+    "b": 0
    },
    "bats": [
     [
      "George Munsey",
-     12,
-     14,
-     "lbw b Bas de Leede"
+     6,
+     3,
+     "run out (Max O'Dowd)"
     ],
     [
      "Michael Jones",
-     4,
-     4,
-     "lbw b Logan van Beek"
+     0,
+     1,
+     "run out (Bas de Leede)"
     ],
     [
      "Brandon McMullen",
-     29,
-     22,
-     "not out"
+     1,
+     2,
+     "lbw b Fred Klaassen"
     ],
     [
      "Richie Berrington",
-     26,
+     0,
+     1,
+     "lbw b Logan van Beek"
+    ],
+    [
+     "Matthew Cross",
+     19,
      16,
+     "c Logan van Beek b Paul van Meekeren"
+    ],
+    [
+     "Michael Leask",
+     24,
+     27,
+     "not out"
+    ],
+    [
+     "Chris Greaves",
+     4,
+     6,
+     "c Vikramjit Singh b Bas de Leede"
+    ],
+    [
+     "Mark Watt",
+     2,
+     2,
      "not out"
     ]
    ],
@@ -167,7 +185,7 @@
     [
      "Bas de Leede",
      12,
-     20,
+     14,
      1
     ],
     [
@@ -178,44 +196,44 @@
     ],
     [
      "Roelof van der Merwe",
-     12,
-     11,
+     6,
+     2,
      0
     ],
     [
      "Aryan Dutt",
-     6,
-     13,
+     4,
+     2,
      0
     ],
     [
      "Paul van Meekeren",
-     7,
-     11,
-     0
+     12,
+     8,
+     1
     ],
     [
      "Fred Klaassen",
-     6,
-     14,
-     0
+     12,
+     23,
+     1
     ]
    ]
   }
  ],
  "score": [
-  "90/3 (10.0)",
-  "93/2 (9.1)"
+  "64/3 (10.0)",
+  "65/6 (9.4)"
  ],
  "res": {
   "w": 1,
-  "txt": "Scotland won by 8 wickets (5 balls left)",
+  "txt": "Scotland won by 4 wickets (2 balls left)",
   "potm": [
    "Brandon McMullen",
-   "29* (22)"
+   "2/12"
   ]
  },
  "timeUp": false,
- "comm": "8bbad953",
- "next": 0.8206565356813371
+ "comm": "6176a06a",
+ "next": 0.054384064162150025
 }

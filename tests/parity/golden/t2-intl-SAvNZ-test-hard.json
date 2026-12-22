@@ -40,16 +40,16 @@
  "inns": [
   {
    "bat": "NZ",
-   "runs": 161,
+   "runs": 171,
    "wk": 10,
-   "b": 266,
+   "b": 297,
    "sup": false,
    "dec": false,
    "tg": null,
    "ext": {
-    "wd": 4,
-    "nb": 9,
-    "lb": 5,
+    "wd": 11,
+    "nb": 8,
+    "lb": 6,
     "b": 3
    },
    "bats": [
@@ -61,427 +61,373 @@
     ],
     [
      "Devon Conway",
-     10,
-     38,
-     "run out (Tristan Stubbs)"
-    ],
-    [
-     "Will Young",
-     32,
-     54,
-     "lbw b Simon Harmer"
-    ],
-    [
-     "Rachin Ravindra",
-     22,
      23,
+     63,
      "run out (Temba Bavuma)"
     ],
     [
+     "Will Young",
+     7,
+     9,
+     "c Simon Harmer b Marco Jansen"
+    ],
+    [
+     "Rachin Ravindra",
+     3,
+     4,
+     "run out (Aiden Markram)"
+    ],
+    [
      "Daryl Mitchell",
-     17,
-     27,
-     "c Simon Harmer b Kagiso Rabada"
+     40,
+     84,
+     "c †Kyle Verreynne b Marco Jansen"
     ],
     [
      "Glenn Phillips",
-     2,
+     11,
      13,
-     "b Simon Harmer"
+     "c Keshav Maharaj b Kagiso Rabada"
     ],
     [
      "Tom Blundell",
-     11,
-     35,
-     "run out (Marco Jansen)"
+     16,
+     30,
+     "lbw b Marco Jansen"
     ],
     [
      "Mitchell Santner",
-     25,
-     46,
-     "run out (Wiaan Mulder)"
+     8,
+     23,
+     "c Tristan Stubbs b Kagiso Rabada"
     ],
     [
      "Matt Henry",
-     4,
-     13,
-     "lbw b Kagiso Rabada"
+     14,
+     35,
+     "run out (Aiden Markram)"
     ],
     [
      "Jacob Duffy",
-     5,
-     5,
-     "not out"
+     6,
+     20,
+     "lbw b Marco Jansen"
     ],
     [
      "Will O'Rourke",
-     2,
-     7,
-     "run out (Tristan Stubbs)"
+     5,
+     10,
+     "not out"
     ]
    ],
    "bowl": [
     [
      "Marco Jansen",
-     18,
-     16,
-     0
-    ],
-    [
-     "Simon Harmer",
-     102,
-     57,
-     2
-    ],
-    [
-     "Keshav Maharaj",
-     6,
-     10,
-     0
+     147,
+     80,
+     4
     ],
     [
      "Kagiso Rabada",
-     134,
-     65,
+     150,
+     82,
      3
-    ],
-    [
-     "Lungi Ngidi",
-     6,
-     5,
-     0
     ]
    ]
   },
   {
    "bat": "SA",
-   "runs": 211,
+   "runs": 97,
    "wk": 10,
-   "b": 284,
+   "b": 183,
    "sup": false,
    "dec": false,
    "tg": null,
    "ext": {
-    "wd": 17,
-    "nb": 5,
-    "lb": 7,
-    "b": 8
+    "wd": 11,
+    "nb": 2,
+    "lb": 3,
+    "b": 1
    },
    "bats": [
     [
      "Aiden Markram",
-     87,
-     123,
-     "b Will O'Rourke"
+     0,
+     2,
+     "lbw b Matt Henry"
     ],
     [
      "Ryan Rickelton",
-     22,
-     30,
-     "run out (Glenn Phillips)"
+     5,
+     16,
+     "run out (Devon Conway)"
     ],
     [
      "Wiaan Mulder",
-     6,
-     22,
+     15,
+     48,
      "lbw b Will O'Rourke"
     ],
     [
      "Temba Bavuma",
-     0,
-     1,
-     "run out (Glenn Phillips)"
+     8,
+     19,
+     "lbw b Will O'Rourke"
     ],
     [
      "Tristan Stubbs",
-     8,
-     12,
-     "lbw b Matt Henry"
+     15,
+     15,
+     "run out (Rachin Ravindra)"
     ],
     [
      "Kyle Verreynne",
-     7,
-     12,
-     "c Will O'Rourke b Matt Henry"
+     23,
+     44,
+     "lbw b Matt Henry"
     ],
     [
      "Marco Jansen",
-     12,
-     16,
-     "c & b Will O'Rourke"
+     0,
+     2,
+     "lbw b Will O'Rourke"
     ],
     [
      "Simon Harmer",
-     24,
-     58,
-     "not out"
+     4,
+     18,
+     "lbw b Will O'Rourke"
     ],
     [
      "Keshav Maharaj",
-     2,
-     7,
-     "lbw b Matt Henry"
+     0,
+     3,
+     "lbw b Will O'Rourke"
     ],
     [
      "Kagiso Rabada",
-     4,
-     6,
-     "lbw b Matt Henry"
+     8,
+     16,
+     "run out (Rachin Ravindra)"
     ],
     [
      "Lungi Ngidi",
      2,
      2,
-     "lbw b Will O'Rourke"
+     "not out"
     ]
    ],
    "bowl": [
     [
-     "Mitchell Santner",
-     6,
-     8,
-     0
-    ],
-    [
      "Matt Henry",
-     144,
-     80,
-     4
-    ],
-    [
-     "Jacob Duffy",
-     12,
-     16,
-     0
+     93,
+     55,
+     2
     ],
     [
      "Will O'Rourke",
-     122,
-     92,
-     4
+     90,
+     38,
+     5
     ]
    ]
   },
   {
    "bat": "NZ",
-   "runs": 304,
+   "runs": 162,
    "wk": 10,
-   "b": 265,
+   "b": 318,
    "sup": false,
    "dec": false,
    "tg": null,
    "ext": {
-    "wd": 10,
-    "nb": 135,
-    "lb": 3,
-    "b": 4
+    "wd": 13,
+    "nb": 7,
+    "lb": 7,
+    "b": 2
    },
    "bats": [
     [
      "Tom Latham",
      1,
-     5,
-     "run out (Keshav Maharaj)"
+     3,
+     "lbw b Marco Jansen"
     ],
     [
      "Devon Conway",
-     33,
-     151,
-     "lbw b Keshav Maharaj"
+     3,
+     5,
+     "run out (Wiaan Mulder)"
     ],
     [
      "Will Young",
-     30,
-     70,
-     "c †Kyle Verreynne b Kagiso Rabada"
+     4,
+     12,
+     "c Lungi Ngidi b Marco Jansen"
     ],
     [
      "Rachin Ravindra",
-     9,
-     14,
-     "c Wiaan Mulder b Kagiso Rabada"
+     1,
+     6,
+     "run out (Aiden Markram)"
     ],
     [
      "Daryl Mitchell",
-     8,
-     24,
-     "lbw b Kagiso Rabada"
+     21,
+     51,
+     "lbw b Marco Jansen"
     ],
     [
      "Glenn Phillips",
-     10,
-     33,
-     "lbw b Kagiso Rabada"
+     38,
+     86,
+     "run out (Tristan Stubbs)"
     ],
     [
      "Tom Blundell",
-     2,
-     3,
-     "st †Kyle Verreynne b Keshav Maharaj"
+     51,
+     111,
+     "not out"
     ],
     [
      "Mitchell Santner",
-     32,
-     39,
-     "run out (Marco Jansen)"
+     5,
+     8,
+     "run out (Temba Bavuma)"
     ],
     [
      "Matt Henry",
-     5,
-     10,
-     "c Aiden Markram b Keshav Maharaj"
+     4,
+     22,
+     "lbw b Marco Jansen"
     ],
     [
      "Jacob Duffy",
-     8,
-     30,
-     "lbw b Kagiso Rabada"
+     0,
+     1,
+     "lbw b Marco Jansen"
     ],
     [
      "Will O'Rourke",
-     14,
-     21,
-     "not out"
+     5,
+     20,
+     "run out (Wiaan Mulder)"
     ]
    ],
    "bowl": [
     [
      "Marco Jansen",
-     24,
-     157,
-     0
-    ],
-    [
-     "Keshav Maharaj",
-     96,
-     58,
-     3
-    ],
-    [
-     "Kagiso Rabada",
-     133,
-     72,
+     162,
+     84,
      5
     ],
     [
-     "Lungi Ngidi",
-     12,
-     10,
+     "Kagiso Rabada",
+     156,
+     69,
      0
     ]
    ]
   },
   {
    "bat": "SA",
-   "runs": 117,
-   "wk": 10,
-   "b": 194,
+   "runs": 237,
+   "wk": 5,
+   "b": 274,
    "sup": false,
    "dec": false,
-   "tg": 255,
+   "tg": 237,
    "ext": {
-    "wd": 9,
-    "nb": 4,
-    "lb": 1,
-    "b": 0
+    "wd": 17,
+    "nb": 6,
+    "lb": 6,
+    "b": 3
    },
    "bats": [
     [
      "Aiden Markram",
-     11,
-     21,
-     "lbw b Matt Henry"
+     13,
+     29,
+     "lbw b Will O'Rourke"
     ],
     [
      "Ryan Rickelton",
-     1,
-     11,
-     "lbw b Matt Henry"
+     79,
+     104,
+     "run out (Daryl Mitchell)"
     ],
     [
      "Wiaan Mulder",
-     50,
-     70,
-     "not out"
+     79,
+     88,
+     "lbw b Matt Henry"
     ],
     [
      "Temba Bavuma",
-     2,
-     4,
-     "lbw b Matt Henry"
+     3,
+     9,
+     "c Daryl Mitchell b Jacob Duffy"
     ],
     [
      "Tristan Stubbs",
-     12,
-     11,
-     "lbw b Matt Henry"
+     3,
+     2,
+     "b Matt Henry"
     ],
     [
      "Kyle Verreynne",
-     10,
-     20,
-     "c Matt Henry b Will O'Rourke"
+     12,
+     25,
+     "not out"
     ],
     [
      "Marco Jansen",
-     1,
-     4,
-     "lbw b Will O'Rourke"
-    ],
-    [
-     "Simon Harmer",
-     1,
-     6,
-     "lbw b Matt Henry"
-    ],
-    [
-     "Keshav Maharaj",
-     11,
-     38,
-     "run out (Tom Latham)"
-    ],
-    [
-     "Kagiso Rabada",
-     4,
-     7,
-     "lbw b Will O'Rourke"
-    ],
-    [
-     "Lungi Ngidi",
-     0,
-     6,
-     "lbw b Matt Henry"
+     16,
+     23,
+     "not out"
     ]
    ],
    "bowl": [
     [
+     "Mitchell Santner",
+     28,
+     17,
+     0
+    ],
+    [
      "Matt Henry",
-     98,
-     57,
-     6
+     138,
+     96,
+     2
+    ],
+    [
+     "Jacob Duffy",
+     18,
+     23,
+     1
     ],
     [
      "Will O'Rourke",
-     96,
-     59,
-     3
+     90,
+     92,
+     1
     ]
    ]
   }
  ],
  "score": [
-  "211 & 117",
-  "161 & 304"
+  "97 & 237/5",
+  "171 & 162"
  ],
  "res": {
-  "w": 1,
-  "txt": "New Zealand won by 137 runs",
+  "w": 0,
+  "txt": "South Africa won by 5 wickets",
   "potm": [
-   "Matt Henry",
-   "6/57"
+   "Ryan Rickelton",
+   "79 (104)"
   ]
  },
  "timeUp": false,
- "comm": "a55074da",
- "next": 0.49655309692025185
+ "comm": "2b9fbb8b",
+ "next": 0.378502837382257
 }

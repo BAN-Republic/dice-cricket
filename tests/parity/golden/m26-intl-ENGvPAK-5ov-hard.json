@@ -113,79 +113,109 @@
   },
   {
    "bat": "PAK",
-   "runs": 47,
-   "wk": 0,
-   "b": 25,
+   "runs": 42,
+   "wk": 5,
+   "b": 30,
    "sup": false,
    "dec": false,
    "tg": 47,
    "ext": {
-    "wd": 1,
-    "nb": 19,
-    "lb": 0,
+    "wd": 6,
+    "nb": 0,
+    "lb": 1,
     "b": 0
    },
    "bats": [
     [
      "Sahibzada Farhan",
-     14,
-     21,
-     "not out"
+     2,
+     3,
+     "c Liam Dawson b Adil Rashid"
     ],
     [
      "Saim Ayub",
-     13,
-     23,
+     8,
+     12,
+     "not out"
+    ],
+    [
+     "Fakhar Zaman",
+     0,
+     1,
+     "lbw b Adil Rashid"
+    ],
+    [
+     "Hasan Nawaz",
+     1,
+     2,
+     "lbw b Adil Rashid"
+    ],
+    [
+     "Khawaja Nafay",
+     12,
+     8,
+     "b Jamie Overton"
+    ],
+    [
+     "Abdul Samad",
+     6,
+     2,
+     "c Will Jacks b Sam Curran"
+    ],
+    [
+     "Shadab Khan",
+     6,
+     2,
      "not out"
     ]
    ],
    "bowl": [
     [
      "Sam Curran",
-     1,
-     2,
-     0
+     6,
+     16,
+     1
     ],
     [
      "Jamie Overton",
      6,
-     5,
-     0
+     9,
+     1
     ],
     [
      "Liam Dawson",
      6,
-     5,
+     8,
      0
     ],
     [
      "Jofra Archer",
      6,
-     32,
+     5,
      0
     ],
     [
      "Adil Rashid",
      6,
      3,
-     0
+     3
     ]
    ]
   }
  ],
  "score": [
   "46/2 (5.0)",
-  "47/0 (4.1)"
+  "42/5 (5.0)"
  ],
  "res": {
-  "w": 1,
-  "txt": "Pakistan won by 10 wickets (5 balls left)",
+  "w": 0,
+  "txt": "England won by 4 runs",
   "potm": [
-   "Salman Mirza",
-   "1/5"
+   "Adil Rashid",
+   "3/3"
   ]
  },
  "timeUp": false,
- "comm": "b4b785e3",
- "next": 0.4397697278764099
+ "comm": "6d0b72d5",
+ "next": 0.13227877975441515
 }

@@ -40,24 +40,24 @@
  "inns": [
   {
    "bat": "ENG",
-   "runs": 381,
-   "wk": 4,
-   "b": 432,
+   "runs": 386,
+   "wk": 5,
+   "b": 528,
    "sup": false,
    "dec": true,
    "tg": null,
    "ext": {
-    "wd": 26,
-    "nb": 7,
-    "lb": 5,
-    "b": 3
+    "wd": 32,
+    "nb": 4,
+    "lb": 12,
+    "b": 7
    },
    "bats": [
     [
      "Joe Root",
-     139,
-     195,
-     "b Jacob Duffy"
+     42,
+     72,
+     "run out (Rachin Ravindra)"
     ],
     [
      "Harry Brook",
@@ -67,112 +67,355 @@
     ],
     [
      "Jos Buttler",
-     106,
-     132,
-     "c Rachin Ravindra b Glenn Phillips"
+     105,
+     157,
+     "b Matt Henry"
     ],
     [
      "Phil Salt",
-     62,
-     64,
-     "c Rachin Ravindra b Will O'Rourke"
+     87,
+     126,
+     "lbw b Matt Henry"
     ],
     [
      "Will Jacks",
-     20,
-     34,
-     "not out"
+     52,
+     86,
+     "lbw b Matt Henry"
     ],
     [
      "Jacob Bethell",
-     4,
-     7,
+     24,
+     60,
+     "not out"
+    ],
+    [
+     "Sam Curran",
+     12,
+     24,
      "not out"
     ]
    ],
    "bowl": [
     [
-     "Rachin Ravindra",
-     6,
-     5,
-     0
-    ],
-    [
-     "Glenn Phillips",
-     18,
-     23,
-     1
-    ],
-    [
-     "Mitchell Santner",
-     30,
-     38,
-     0
-    ],
-    [
      "Matt Henry",
-     216,
-     132,
-     0
-    ],
-    [
-     "Jacob Duffy",
-     48,
-     63,
-     1
+     264,
+     171,
+     3
     ],
     [
      "Will O'Rourke",
-     114,
-     112,
-     1
+     264,
+     196,
+     0
     ]
    ]
   },
   {
    "bat": "NZ",
-   "runs": 19533,
-   "wk": 0,
-   "b": 2,
+   "runs": 342,
+   "wk": 10,
+   "b": 393,
    "sup": false,
    "dec": false,
    "tg": null,
    "ext": {
-    "wd": 0,
-    "nb": 19532,
-    "lb": 0,
-    "b": 0
+    "wd": 29,
+    "nb": 4,
+    "lb": 8,
+    "b": 4
    },
    "bats": [
     [
      "Tom Latham",
-     1,
-     2,
-     "not out"
+     5,
+     11,
+     "run out (Gus Atkinson)"
     ],
     [
      "Devon Conway",
-     0,
-     19532,
+     29,
+     24,
+     "c Joe Root b Adil Rashid"
+    ],
+    [
+     "Will Young",
+     29,
+     25,
+     "c & b Adil Rashid"
+    ],
+    [
+     "Rachin Ravindra",
+     64,
+     80,
+     "run out (Sam Curran)"
+    ],
+    [
+     "Daryl Mitchell",
+     18,
+     29,
+     "b Adil Rashid"
+    ],
+    [
+     "Glenn Phillips",
+     19,
+     31,
+     "c Jacob Bethell b Adil Rashid"
+    ],
+    [
+     "Tom Blundell",
+     22,
+     22,
+     "lbw b Adil Rashid"
+    ],
+    [
+     "Mitchell Santner",
+     61,
+     61,
+     "run out (Adil Rashid)"
+    ],
+    [
+     "Matt Henry",
+     22,
+     42,
+     "lbw b Jacob Bethell"
+    ],
+    [
+     "Jacob Duffy",
+     20,
+     50,
+     "not out"
+    ],
+    [
+     "Will O'Rourke",
+     8,
+     22,
+     "lbw b Jacob Bethell"
+    ]
+   ],
+   "bowl": [
+    [
+     "Will Jacks",
+     6,
+     8,
+     0
+    ],
+    [
+     "Jacob Bethell",
+     39,
+     18,
+     2
+    ],
+    [
+     "Sam Curran",
+     30,
+     36,
+     0
+    ],
+    [
+     "Jamie Overton",
+     36,
+     33,
+     0
+    ],
+    [
+     "Gus Atkinson",
+     18,
+     28,
+     0
+    ],
+    [
+     "Jofra Archer",
+     84,
+     89,
+     0
+    ],
+    [
+     "Adil Rashid",
+     180,
+     118,
+     5
+    ]
+   ]
+  },
+  {
+   "bat": "ENG",
+   "runs": 158,
+   "wk": 5,
+   "b": 210,
+   "sup": false,
+   "dec": true,
+   "tg": null,
+   "ext": {
+    "wd": 8,
+    "nb": 3,
+    "lb": 8,
+    "b": 4
+   },
+   "bats": [
+    [
+     "Joe Root",
+     28,
+     35,
+     "run out (Devon Conway)"
+    ],
+    [
+     "Harry Brook",
+     7,
+     5,
+     "c Will Young b Will O'Rourke"
+    ],
+    [
+     "Jos Buttler",
+     41,
+     43,
+     "run out (Will Young)"
+    ],
+    [
+     "Phil Salt",
+     22,
+     65,
+     "lbw b Matt Henry"
+    ],
+    [
+     "Will Jacks",
+     3,
+     4,
+     "b Will O'Rourke"
+    ],
+    [
+     "Jacob Bethell",
+     30,
+     55,
+     "not out"
+    ],
+    [
+     "Sam Curran",
+     4,
+     6,
      "not out"
     ]
    ],
    "bowl": [
     [
-     "Jofra Archer",
-     2,
-     19533,
+     "Matt Henry",
+     102,
+     65,
+     1
+    ],
+    [
+     "Jacob Duffy",
+     6,
+     12,
      0
+    ],
+    [
+     "Will O'Rourke",
+     102,
+     69,
+     2
+    ]
+   ]
+  },
+  {
+   "bat": "NZ",
+   "runs": 203,
+   "wk": 4,
+   "b": 218,
+   "sup": false,
+   "dec": false,
+   "tg": 203,
+   "ext": {
+    "wd": 17,
+    "nb": 1,
+    "lb": 6,
+    "b": 4
+   },
+   "bats": [
+    [
+     "Tom Latham",
+     47,
+     54,
+     "run out (Sam Curran)"
+    ],
+    [
+     "Devon Conway",
+     57,
+     67,
+     "lbw b Adil Rashid"
+    ],
+    [
+     "Will Young",
+     26,
+     45,
+     "lbw b Adil Rashid"
+    ],
+    [
+     "Rachin Ravindra",
+     24,
+     32,
+     "not out"
+    ],
+    [
+     "Daryl Mitchell",
+     2,
+     5,
+     "lbw b Adil Rashid"
+    ],
+    [
+     "Glenn Phillips",
+     19,
+     16,
+     "not out"
+    ]
+   ],
+   "bowl": [
+    [
+     "Sam Curran",
+     12,
+     10,
+     0
+    ],
+    [
+     "Jamie Overton",
+     6,
+     5,
+     0
+    ],
+    [
+     "Gus Atkinson",
+     30,
+     37,
+     0
+    ],
+    [
+     "Jofra Archer",
+     78,
+     70,
+     0
+    ],
+    [
+     "Adil Rashid",
+     92,
+     71,
+     3
     ]
    ]
   }
  ],
  "score": [
-  "19533/0",
-  "381/4d"
+  "342 & 203/4",
+  "386/5d & 158/5d"
  ],
- "res": null,
+ "res": {
+  "w": 0,
+  "txt": "New Zealand won by 6 wickets",
+  "potm": [
+   "Jos Buttler",
+   "105 (157)"
+  ]
+ },
  "timeUp": false,
- "comm": "f8b59a9e",
- "next": 0.8246580243576318
+ "comm": "46faf710",
+ "next": 0.8811166298110038
 }
