@@ -21,20 +21,6 @@ const PRON={Bumrah:'Boom-rah',Kohli:'Koe-lee',Jaiswal:'Jais-waal',Pant:'Punt',Ja
 
 /* ================= CRICKET MOMENTS (replace the die) ================= */
 // little hand-drawn scenes: batter, umpire, stumps, ball — coloured in the batting side's kit
-const MOM={
- ready:['Here he comes…','Bowler at the top of his mark.','Fielders crouch. Crowd holds its breath.'],
- six:['Gone. Somebody call the neighbours.','A fan in the top tier has the ball now.','That one needs a passport.','Out of the ground, into the parking lot.'],
- four:['Along the carpet, kisses the rope.','No fielder, no chance, four.','See you later, ball.','Pure timing. Zero effort. Pure joy.'],
- bowled:['Timber! The stumps are doing cartwheels.','Middle stump, meet the grass.','The bails have gone on holiday.'],
- caught:['Up, up… and pouched.','Safe hands. Long walk back.','Catches win matches. This one might.'],
- lbw:['Finger up. The pads couldn\'t save him.','Plumb. Even his mother would give that.','The loneliest finger in cricket.'],
- runout:['Yes! No! Sorry! Gone.','Direct hit. Somebody forgot to run.','Two batters, one crease, zero communication.'],
- stumped:['Keeper\'s hands quicker than his feet.','Danced down. Didn\'t dance back.'],
- dot:['Dot. Bowler smiles, scoreboard yawns.','Played and missed. Breathe.','Solid as a brick wall.'],
- r1:['Quick single. Legs doing the talking.','Nudge and run. Classic.'],r2:['Two. Hard running, happy captain.','Back for the second. Fitness test passed.'],r3:['Three! Someone\'s been to the gym.','Three runs. The fielder needs a nap.'],
- wide:['Wide. Free run, no questions asked.','Too wide. Even the umpire stretched.'],noball:['No-ball! Free hit coming. Free fun.','Overstepped. Expensive shoes, these.'],
- legbye:['Off the pad, into the scorebook.'],bye:['Keeper blinked. Bye.'],drop:['Dropped! Somebody buy that fielder some glue.','Dropped. That one will haunt his dreams.'],
- freehit:['Free hit. Out? Not today, my friend.'],notout:['Third umpire says: not so fast!','Overturned. Drama, thy name is DRS.']};
 // the spoken result starts with the result itself, so "Six!" is said as the six shows
 const FLV={SIX:['What a hit!','Into the crowd!','Massive!','Huge!','Gone all the way!'],FOUR:['Shot!','Lovely!','Beautifully timed!','Cracking shot!'],OUT:['Big wicket!','The crowd erupts!','What a moment!','He has to go!'],DROP:['Oh, that is a let-off!','He will be kicking himself!']};
 const CALLV={SIX:["SIX!","It's a SIX!","That's SIX!","SIX, and it's huge!","Maximum! SIX!"],FOUR:["FOUR!","That's FOUR!","FOUR runs!","Racing away for FOUR!","Boundary! FOUR!"],OUT:["OUT!","He's OUT!","Gone! OUT!","That's OUT!"],BOWLED:["BOWLED!","BOWLED him!","Timber! BOWLED!","Cleaned up! BOWLED!"],CAUGHT:["CAUGHT!","Caught! He's gone!","Taken! CAUGHT!"]};
@@ -42,4 +28,4 @@ const LEADV={'1 RUN':['Just the one!','A single!','They pinch one!','One run!','
 
 const POS={4:['cover','mid-off','point','midwicket','square leg'],6:['long-on','long-off','deep midwicket','deep square leg','third man','fine leg','cow corner']};
 
-export { CM, CH4, CH6, OUTL, PRON, MOM, FLV, CALLV, LEADV, POS };
+export { CM, CH4, CH6, OUTL, PRON, FLV, CALLV, LEADV, POS };

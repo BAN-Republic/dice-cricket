@@ -48,7 +48,6 @@ import './ui/overlay';
 import './ui/die';
 import './ui/field-svg';
 import './ui/tracking';
-import './ui/moments';
 import './ui/router';
 import './ui/toggles';
 import './ui/screens/home';

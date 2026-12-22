@@ -27,13 +27,12 @@ import { closeOv, ov } from '../overlay';
 import { DIE, dieTumble, faceT, labelFace, rollDie } from '../die';
 import { animBall, animHit, drawField, drawTrack } from '../field-svg';
 import { drsReplay, overSummary } from '../tracking';
-import { momentKind, showMoment } from '../moments';
 import { app, go, goBack } from '../router';
 import { pname, tossFlow } from './toss';
 
 /* ---- match screen ---- */
 let busy=false;
-function scrMatch(){const m=S.m;if(!m)return go('home');setTimeout(()=>{if(S.m===m&&$('#mom')&&!$('#mom').innerHTML)showMoment('ready',m.t[cur(m).bat])},0);document.body.classList.add('inmatch');if(cur(m))cur(m).hold=false;
+function scrMatch(){const m=S.m;if(!m)return go('home');document.body.classList.add('inmatch');if(cur(m))cur(m).hold=false;
  app.innerHTML=`<section class="mt"><div class="bug" id="bug"></div>
  <div class="arena">
   <svg class="fld" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><radialGradient id="g2" cx="45%" cy="32%" r="70%"><stop offset="0" stop-color="#66c98a"/><stop offset=".6" stop-color="#36985b"/><stop offset="1" stop-color="#1f6e40"/></radialGradient><filter id="cly" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="2.5" stdDeviation="2" flood-color="#021a0e" flood-opacity=".55"/></filter><linearGradient id="pch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efdca6"/><stop offset="1" stop-color="#c2a462"/></linearGradient><radialGradient id="l2" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
@@ -127,12 +126,12 @@ function roll(shot,fast){if(busy)return;const m=S.m;if(!m||m.res||cur(m).done)re
  needBowlerThen(()=>{const I=cur(m),T=m.t[I.bat],Bw=m.t[I.bowl];let b=I.ball;I.ball=null;if(!b)b=deliver(m,aiDelivery(m));busy=true;
   const sh=b.wd||b.nb?'def':(T.h&&!fast?(shot||'att'):aiShot(m,b));
   const oc=resolve(m,sh,curField(m),b),d=$('#die');{const [t,c]=resLabel(oc);labelFace(oc.face,t,c)}const ln=fast?'':liveLine(m,oc),call=fast?'':resultCall(oc,ln);let bu='';if(!fast){const bt=T.xi[I.bats[I.st].i];bu=buildUp(m,I,b,bt,sh);const lb=$('#lastb');if(lb)lb.textContent=bu}
-  const after=ev=>{busy=false;if(!ev)return;if(ev.rep)say(`Not out! ${sn(ev.bat)} survives on review!`);showMoment(momentKind(ev),T);if(!fast)animHit(m,oc);fx(ev,fast);upd();if(!fast&&ev.cel&&ev.cel.length)setTimeout(()=>celebrate(ev.cel),700);if(ev.oe&&!cur(m).done&&cur(m)===I){const cont=()=>{I.hold=false;if(S.m!==m)return;if(Bw.h&&!SET.auto&&cur(m).cur==null)needBowlerThen(()=>upd());else upd()};setTimeout(()=>{if(S.m===m&&S.scr==='match'&&!busy&&!$('#ov').classList.contains('on'))overSummary(m,cont);else cont()},fast?500:1400)}
+  const after=ev=>{busy=false;if(!ev)return;if(ev.rep)say(`Not out! ${sn(ev.bat)} survives on review!`);if(!fast)animHit(m,oc);fx(ev,fast);upd();if(!fast&&ev.cel&&ev.cel.length)setTimeout(()=>celebrate(ev.cel),700);if(ev.oe&&!cur(m).done&&cur(m)===I){const cont=()=>{I.hold=false;if(S.m!==m)return;if(Bw.h&&!SET.auto&&cur(m).cur==null)needBowlerThen(()=>upd());else upd()};setTimeout(()=>{if(S.m===m&&S.scr==='match'&&!busy&&!$('#ov').classList.contains('on'))overSummary(m,cont);else cont()},fast?500:1400)}
    if(cur(m).done){if(!fast)setTimeout(innBreak,900);else innBreak()}
    if(fast&&autoTask)autoTask()};
   const settle=()=>{if(oc.kind==='out'&&!oc.ro&&!/^b /.test(oc.how||'')&&!fast&&T.h&&(I.rv??2)>0&&!I.done)return drsPrompt(m,oc,after);after(bowlBall(m,oc))};
   if(fast){st.spinN++;rollDie(oc.face,true);setTimeout(settle,320);return}
-  st.spinN++;showMoment('ready',T);const tb=dieTumble();const t0=Date.now();
+  st.spinN++;const tb=dieTumble();const t0=Date.now();
   const land=()=>{if(S.m!==m){busy=false;return}if(call)say(call);if(tb)tb.land(oc.face);else rollDie(oc.face,false);setTimeout(()=>{if(S.m===m)settle();else busy=false},tb?560:900)};
   sayWait(bu).then(()=>{const wait=Math.max(0,(SET.voice?700:1100)-(Date.now()-t0));setTimeout(land,wait)})})}
 function bowlNow(){const m=S.m;if(!m||busy||m.res)return;const I=cur(m);if(I.done||I.ball||I.cur==null)return;const T=m.t[I.bat];
