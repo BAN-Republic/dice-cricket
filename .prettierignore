@@ -23,7 +23,6 @@ src/_rest.ts
 src/state.ts
 src/core/dom.ts
 src/core/util.ts
-src/core/storage.ts
 src/data/
 src/engine/*
 !src/engine/types.ts

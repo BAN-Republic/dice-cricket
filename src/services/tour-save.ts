@@ -9,6 +9,7 @@
  */
 import { COMPS } from '../data/comps';
 import { POOLS } from '../data/pools';
+import { safeSet } from '../core/storage';
 
 export const TOUR_KEY = 'dc_tour';
 export const TOUR_VERSION = 1;
@@ -25,8 +26,7 @@ export function saveTour(T: any): void {
     }
     const json = JSON.stringify({ v: TOUR_VERSION, T });
     if (json === last) return; // nothing changed since the last save
-    localStorage.setItem(TOUR_KEY, json);
-    last = json;
+    if (safeSet(TOUR_KEY, json)) last = json;
   } catch {
     // Storage full or unavailable: the game carries on; progress just isn't kept.
   }
