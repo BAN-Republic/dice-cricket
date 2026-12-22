@@ -6,14 +6,14 @@
  * CSP notes:
  * - script-src 'self': all JS is bundled; the game sets handlers in JS, never in attributes.
  * - style-src 'unsafe-inline': the HTML-string UI uses style="" attributes everywhere.
- * - Google Fonts are allowed until fonts are self-hosted (Phase 6.2), then removed.
+ * - Fonts are self-hosted (Phase 6.2), so no third-party style or font origins.
  * - connect-src: same origin (/api) and Open-Meteo (live weather, called from the browser).
  */
 export const CSP = [
   "default-src 'self'",
   "script-src 'self'",
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  "font-src 'self' https://fonts.gstatic.com",
+  "style-src 'self' 'unsafe-inline'",
+  "font-src 'self'",
   "img-src 'self' data:",
   "connect-src 'self' https://geocoding-api.open-meteo.com https://api.open-meteo.com",
   "media-src 'self' data: blob:",

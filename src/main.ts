@@ -8,6 +8,7 @@
  * 3. Start the /api/health check (non-blocking), then render() — what legacy start()
  *    did outside the Claude runtime.
  */
+import './styles/00-fonts.css';
 import './styles/01-base.css';
 import './styles/02-header.css';
 import './styles/03-home.css';
