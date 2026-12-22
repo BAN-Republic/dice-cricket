@@ -117,6 +117,24 @@ const KNOWN_CHANGES: [string | RegExp, string][] = [
     'Using built-in ratings. To get live player stats on your own website, set up the stats helper (SETUP.md).',
     "Using built-in ratings. Live player stats aren't available right now.",
   ],
+  // 5.7: How-to-play copy brought up to date with the current UI
+  [
+    'the weather and the head-to-head record. The odds bar under the batters shows the chances for the next ball. Turn on <b>Pure dice</b> on the home screen for plain 1-in-6 rolls.',
+    'and the weather. The shot buttons (and the BOWL panel when you bowl) show the chances for the next ball; <b>Why these odds?</b> breaks them down. Head-to-head records are shown for interest only. Turn on <b>Pure luck</b> in <b>Settings</b> for plain 1-in-6 rolls.',
+  ],
+  [
+    'pick your XI from the full squad and set the batting order.',
+    'pick your XI from the full squad (or tap <b>Best XI</b>) and set the batting order by tapping two numbered slots to swap them.',
+  ],
+  ['(Auto over and Sim innings keep it quick)', '(<b>Skip</b> keeps it quick)'],
+  [
+    '<li><b>Space</b> rolls. <b>Auto over</b> plays out the over; <b>Sim innings</b> finishes the innings instantly.</li>',
+    '<li><b>Keys</b>: <b>Space</b> bowls when you bowl and plays an Attacking shot when you bat; <b>D</b>, <b>A</b> and <b>L</b> pick Defensive, Attacking or Lofted; <b>Escape</b> closes a window. <b>Skip</b> lets the computer play the over for you or simulate the rest of the innings.</li>',
+  ],
+  [
+    "Live weather, stats and player records are looked up with Claude's web search and can be imperfect.",
+    "Live weather comes from Open-Meteo. Live stats and player records, when this site has them switched on, are looked up with Claude's web search and can be imperfect; without them the built-in ratings are used.",
+  ],
   // 5.2: "Why these odds?" link under the shot buttons and beside the bowling odds
   [/(<div class="shots">(?:(?!<\/div>).)*<\/div>)/g, `$1${WHYB}`],
   [/(boundary <b>\d+%<\/b><\/span>)(<\/div><\/div>)/g, `$1${WHYB}$2`],
