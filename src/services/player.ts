@@ -26,7 +26,7 @@ export interface PlayerRecord {
   bowlingStyle?: string | null;
   formats: FormatRecord[];
   notable?: string[];
-  asOf?: string;
+  asOf?: string | null;
   sources?: StatsSource[];
 }
 

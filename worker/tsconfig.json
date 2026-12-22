@@ -1,0 +1,21 @@
+{
+  // The Worker runs on Cloudflare's runtime, not in a browser: Workers types, no DOM.
+  // Its tests (tests/worker) are checked here too, because they import Worker code.
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022"],
+    "types": ["@cloudflare/workers-types"],
+    // New code: strict from the start.
+    "strict": true,
+    "noEmit": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "allowImportingTsExtensions": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "noFallthroughCasesInSwitch": true
+  },
+  "include": [".", "../tests/worker"]
+}

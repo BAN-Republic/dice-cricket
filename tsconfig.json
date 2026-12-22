@@ -1,6 +1,6 @@
 {
-  // Front end + tests. The Worker (worker/) gets its own tsconfig in Phase 4
-  // because it uses Workers types instead of the DOM.
+  // Front end + tests. The Worker (worker/) and its tests have their own tsconfig
+  // (worker/tsconfig.json) because they use Workers types instead of the DOM.
   "compilerOptions": {
     "target": "ES2022",
     "module": "ESNext",
@@ -23,5 +23,5 @@
     "noFallthroughCasesInSwitch": true
   },
   "include": ["src", "tests", "vite.config.ts", "vitest.config.ts"],
-  "exclude": ["node_modules", "dist", "legacy"]
+  "exclude": ["node_modules", "dist", "legacy", "worker", "tests/worker"]
 }

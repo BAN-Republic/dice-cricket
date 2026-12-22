@@ -24,7 +24,7 @@ export interface PlayerStats {
   bowl?: { wkts: number | null; avg: number | null; econ: number | null } | null;
 }
 export interface StatsReply {
-  asOf?: string;
+  asOf?: string | null;
   players: PlayerStats[];
   h2h?: { matches: number | null; aWins: number | null; bWins: number | null } | null;
   sources?: StatsSource[];
