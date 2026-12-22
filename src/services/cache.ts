@@ -13,7 +13,7 @@ interface Entry {
 
 const KEY = 'dc_live';
 const MAX = 80;
-const LC: Record<string, Entry> = store.get(KEY, {});
+const LC: Record<string, Entry> = store.obj(KEY);
 
 export function lcGet<T = any>(k: string, hours: number): T | null {
   const e = LC[k];

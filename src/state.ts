@@ -10,9 +10,20 @@ export const st: any = {
 
 /* ================= STATE ================= */
 const S: Record<string, any>={scr:'home',q:{mode:'ai',fmt:5,pool:'intl',t1:null,t2:null},m:null,T:null,ts:null};
-const SET=Object.assign({pro:false,snd:true,auto:false,band:true,pure:false,voice:false,osum:true,diff:'med'},store.get('dc_set',{}));
+const SET: Record<string, any>=Object.assign({pro:false,snd:true,auto:false,band:true,pure:false,voice:false,osum:true,diff:'med'},store.obj('dc_set'));
 const saveSet=()=>store.set('dc_set',SET);
-const REC=Object.assign({tot:null,bat:null,bowl:null,six:null,played:0,wins:0,losses:0,trophies:[]},store.get('dc_rec',{}));
+const REC: Record<string, any>=Object.assign({tot:null,bat:null,bowl:null,six:null,played:0,wins:0,losses:0,trophies:[]},store.obj('dc_rec'));
+fixRec(REC);
 const saveRec=()=>store.set('dc_rec',REC);
 
-export { S, SET, saveSet, REC, saveRec };
+/** Phase 6.6: a hand-edited or half-written `dc_rec` must not stop the game loading.
+ * Fields of the wrong type fall back to their empty value; good data is untouched. */
+function fixRec(r: Record<string, any>){
+  const isObj=(v: any)=>!!v&&typeof v==='object'&&!Array.isArray(v);
+  for(const k of ['played','wins','losses'])if(!Number.isFinite(r[k]))r[k]=0;
+  if(!Array.isArray(r.trophies))r.trophies=[];
+  for(const k of ['tot','bat','bowl','six'])if(r[k]!=null&&!isObj(r[k]))r[k]=null;
+  if(r.pl!=null&&!isObj(r.pl))delete r.pl;
+}
+
+export { S, SET, saveSet, REC, saveRec, fixRec };

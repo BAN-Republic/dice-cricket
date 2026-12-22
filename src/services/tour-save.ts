@@ -9,9 +9,9 @@
  */
 import { COMPS } from '../data/comps';
 import { POOLS } from '../data/pools';
-import { safeSet } from '../core/storage';
+import { safeSet, TOUR_KEY } from '../core/storage';
 
-export const TOUR_KEY = 'dc_tour';
+export { TOUR_KEY };
 export const TOUR_VERSION = 1;
 
 let last = '';

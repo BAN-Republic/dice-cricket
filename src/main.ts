@@ -1,6 +1,7 @@
 /**
  * Boot.
  *
+ * 0. Error handling (Phase 6.6), before anything else can throw.
  * 1. Styles, in the legacy cascade order.
  * 2. Every game module, in the order the Phase 2 splitter verified: modules with
  *    load-time side effects (event listeners, canvas lookup, voice setup) and
@@ -9,6 +10,7 @@
  *    did outside the Claude runtime.
  * 4. Register the service worker (production builds only).
  */
+import './ui/errors-install';
 import './styles/00-fonts.css';
 import './styles/01-base.css';
 import './styles/02-header.css';
@@ -17,6 +19,7 @@ import './styles/04-match.css';
 import './styles/05-match-minimal.css';
 import './styles/06-overlays.css';
 import './styles/07-setup.css';
+import './styles/08-errors.css';
 
 import './core/dom';
 import './core/util';
@@ -69,11 +72,12 @@ import { checkHealth } from './services/health';
 import { loadTour } from './services/tour-save';
 import { S } from './state';
 import { registerSW } from './services/sw-register';
+import { safeBoot } from './ui/errors';
 
 // Ask once whether live stats are available; the game never waits on the answer.
 void checkHealth();
 // Phase 5.3: carry an unfinished tournament over a refresh (Competitions shows Resume).
 S.T = loadTour();
-render();
+safeBoot(render);
 // Phase 6.4: offline app shell (after first paint, so it never slows the first load).
 registerSW();
