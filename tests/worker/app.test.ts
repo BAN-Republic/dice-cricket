@@ -1,27 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { CSP } from '../../worker/headers';
 import { MAX_BODY, handle } from '../../worker/app';
-import { fakeEnv } from './fake-env';
-
-const ORIGIN = 'https://dicecricket.example';
-
-export function fakeCtx() {
-  const pending: Promise<unknown>[] = [];
-  return {
-    pending,
-    waitUntil: (p: Promise<unknown>) => void pending.push(p),
-    passThroughOnException: () => {},
-    props: {},
-  } as any;
-}
-
-export function post(path: string, body: unknown, headers: Record<string, string> = {}) {
-  return new Request(ORIGIN + path, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Origin: ORIGIN, ...headers },
-    body: typeof body === 'string' ? body : JSON.stringify(body),
-  });
-}
+import { ORIGIN, fakeCtx, fakeEnv, post } from './fake-env';
 
 const call = (req: Request, env = fakeEnv()) => handle(req, env, fakeCtx());
 

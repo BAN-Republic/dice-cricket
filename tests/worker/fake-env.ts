@@ -61,3 +61,23 @@ export function fakeEnv(over: Record<string, unknown> = {}) {
     ...over,
   } as any;
 }
+
+export const ORIGIN = 'https://dicecricket.example';
+
+export function fakeCtx() {
+  const pending: Promise<unknown>[] = [];
+  return {
+    pending,
+    waitUntil: (p: Promise<unknown>) => void pending.push(p),
+    passThroughOnException: () => {},
+    props: {},
+  } as any;
+}
+
+export function post(path: string, body: unknown, headers: Record<string, string> = {}) {
+  return new Request(ORIGIN + path, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Origin: ORIGIN, ...headers },
+    body: typeof body === 'string' ? body : JSON.stringify(body),
+  });
+}
