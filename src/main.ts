@@ -64,10 +64,7 @@ import './ui/screens/match';
 import './ui/screens/comps';
 import './ui/screens/tsetup';
 import './ui/screens/hub';
-import './ui/screens/records';
-import './ui/screens/players';
-import './ui/screens/how';
-import { render } from './ui/router';
+import { prefetchScreens, render } from './ui/router';
 import { checkHealth } from './services/health';
 import { loadTour } from './services/tour-save';
 import { S } from './state';
@@ -81,3 +78,5 @@ S.T = loadTour();
 safeBoot(render);
 // Phase 6.4: offline app shell (after first paint, so it never slows the first load).
 registerSW();
+// Phase 6.7: fetch the on-demand screens (Players, Records, How to play) once idle.
+(window.requestIdleCallback ?? ((f: () => void) => setTimeout(f, 1500)))(() => prefetchScreens());
