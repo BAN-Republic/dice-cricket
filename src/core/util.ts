@@ -1,19 +1,34 @@
-/* eslint-disable -- untyped legacy code, copied verbatim; Phase 6 removes this */
-// @ts-nocheck — untyped legacy code, copied verbatim; Phase 6.1 removes this and adds types.
-/* Extracted from legacy/index.html by scripts/split-legacy (Phase 2): statements copied verbatim;
- * only Math.random→rng, shared lets→st.*, and import/export lines were added.
- * Legacy lines: 607, 608, 609, 610, 700, 1205, 1409, 1852 */
+/**
+ * Small helpers (from legacy). Every random draw goes through rng() in the same order as
+ * legacy's Math.random(), so parity holds.
+ */
 import { rng } from './rng';
 
-const R=n=>Math.floor(rng()*n);
-const pick=a=>a[R(a.length)];
-const ovs=b=>`${Math.floor(b/6)}.${b%6}`;
-const pl=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
-const ordinal=n=>n+(['th','st','nd','rd'][(n%100-20)%10]||['th','st','nd','rd'][n%100]||'th');
+/** A random integer in [0, n). */
+export const R = (n: number): number => Math.floor(rng() * n);
+export const pick = <T>(a: readonly T[]): T => a[R(a.length)];
+/** Balls → "overs.balls". */
+export const ovs = (b: number): string => `${Math.floor(b / 6)}.${b % 6}`;
+export const pl = (n: number, w: string): string => `${n} ${w}${n === 1 ? '' : 's'}`;
+const SUF = ['th', 'st', 'nd', 'rd'];
+export const ordinal = (n: number): string =>
+  n + (SUF[((n % 100) - 20) % 10] || SUF[n % 100] || 'th');
 
-/* ================= CONDITIONS & STATS ENGINE ================= */
-const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
-function wpick(o){const t=Object.values(o).reduce((a,b)=>a+b,0);let r=rng()*t;for(const k in o){r-=o[k];if(r<0)return k}return Object.keys(o)[0]}
-const sn=n=>{const w=String(n).split(' ');let i=w.length-1;while(i>0&&/^[a-z]/.test(w[i-1]))i--;return w.slice(i).join(' ')};
-
-export { R, pick, ovs, pl, ordinal, clamp, wpick, sn };
+export const clamp = (x: number, a: number, b: number): number => Math.max(a, Math.min(b, x));
+/** Weighted pick: a key of `o` with probability proportional to its value. */
+export function wpick(o: Record<string, number>): string {
+  const t = Object.values(o).reduce((a, b) => a + b, 0);
+  let r = rng() * t;
+  for (const k in o) {
+    r -= o[k];
+    if (r < 0) return k;
+  }
+  return Object.keys(o)[0];
+}
+/** Surname for commentary: the last word, plus lower-case particles ("de Kock", "van der Dussen"). */
+export const sn = (n: unknown): string => {
+  const w = String(n).split(' ');
+  let i = w.length - 1;
+  while (i > 0 && /^[a-z]/.test(w[i - 1])) i--;
+  return w.slice(i).join(' ');
+};

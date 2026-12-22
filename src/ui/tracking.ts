@@ -1,5 +1,3 @@
-/* eslint-disable -- untyped legacy code, copied verbatim; Phase 6 removes this */
-// @ts-nocheck — untyped legacy code, copied verbatim; Phase 6.1 removes this and adds types.
 /* Extracted from legacy/index.html by scripts/split-legacy (Phase 2): statements copied verbatim;
  * only Math.random→rng, shared lets→st.*, and import/export lines were added.
  * Legacy lines: 1556, 1564, 1571, 1576, 1585 */
@@ -10,31 +8,31 @@ import { cur } from '../engine/match';
 import { closeOv, ov } from './overlay';
 import { rcol } from './field-svg';
 
-function pitchMapSVG(balls){const Y=px=>30+(470-px)/(470-332)*240,X=py=>100+(py-200)*3.6;
+function pitchMapSVG(balls: any){const Y=(px: any)=>30+(470-px)/(470-332)*240,X=(py: any)=>100+(py-200)*3.6;
  return `<svg viewBox="0 0 200 300" class="hk" role="img" aria-label="Hawk-Eye pitch map"><rect x="0" y="0" width="200" height="300" fill="#0f3a26"/>
  <rect x="62" y="14" width="76" height="276" fill="#c9b27a" opacity=".9"/><rect x="62" y="150" width="76" height="70" fill="#fff" opacity=".07"/>
  <text x="144" y="120" fill="#cfe3d6" font-size="9">short</text><text x="144" y="188" fill="#cfe3d6" font-size="9">good</text><text x="144" y="250" fill="#cfe3d6" font-size="9">full</text>
  <line x1="62" y1="268" x2="138" y2="268" stroke="#fff" stroke-width="1.5"/><line x1="62" y1="34" x2="138" y2="34" stroke="#fff" stroke-width="1.5"/>
  <rect x="93" y="272" width="14" height="6" fill="#f5f2e9"/><rect x="93" y="22" width="14" height="6" fill="#f5f2e9"/>
  <text x="8" y="292" fill="#cfe3d6" font-size="9">LEG</text><text x="168" y="292" fill="#cfe3d6" font-size="9">OFF</text>
- ${balls.filter(e=>e.px!=null).map(e=>{const x=X(e.py),y=e.ft?268:Y(e.px),ex=100+(e.py-200)*1.2;return `<path d="M100 26 L${x} ${y} L${ex} 276" fill="none" stroke="${rcol(e)}" stroke-width="1.4" opacity=".55"/><circle cx="${x}" cy="${y}" r="5" fill="${rcol(e)}" stroke="#0b2418" stroke-width="1.5"/>`}).join('')}</svg>`}
-function wagonSVG(balls){const pts=balls.filter(e=>e.wg),cy=92,rx=100,ry=62,sy=cy+6;
+ ${balls.filter((e: any)=>e.px!=null).map((e: any)=>{const x=X(e.py),y=e.ft?268:Y(e.px),ex=100+(e.py-200)*1.2;return `<path d="M100 26 L${x} ${y} L${ex} 276" fill="none" stroke="${rcol(e)}" stroke-width="1.4" opacity=".55"/><circle cx="${x}" cy="${y}" r="5" fill="${rcol(e)}" stroke="#0b2418" stroke-width="1.5"/>`}).join('')}</svg>`}
+function wagonSVG(balls: any){const pts=balls.filter((e: any)=>e.wg),cy=92,rx=100,ry=62,sy=cy+6;
  return `<svg viewBox="0 0 220 190" class="hk" role="img" aria-label="Wagon wheel"><defs><radialGradient id="wwg" cx="45%" cy="32%" r="70%"><stop offset="0" stop-color="#66c98a"/><stop offset=".6" stop-color="#36985b"/><stop offset="1" stop-color="#1f6e40"/></radialGradient><filter id="wws" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-color="#021a0e" flood-opacity=".55"/></filter></defs>
  <ellipse cx="110" cy="${cy+12}" rx="${rx+2}" ry="${ry+3}" fill="#0b3a22"/><ellipse cx="110" cy="${cy+7}" rx="${rx}" ry="${ry}" fill="#17603a"/><ellipse cx="110" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#wwg)"/>
  <ellipse cx="110" cy="${cy}" rx="${rx-4}" ry="${ry-3}" fill="none" stroke="#f5f2e9" stroke-opacity=".55" stroke-width="2.5" filter="url(#wws)"/><ellipse cx="110" cy="${cy}" rx="56" ry="35" fill="none" stroke="#fff" stroke-opacity=".3" stroke-dasharray="3 4"/>
  <rect x="106" y="${cy-10}" width="8" height="18" rx="3" fill="#e6d197" filter="url(#wws)"/><text x="4" y="${cy+4}" fill="#cfe3d6" font-size="10">LEG</text><text x="190" y="${cy+4}" fill="#cfe3d6" font-size="10">OFF</text>
- ${pts.map(e=>{const a=e.wg.a*Math.PI/180,dd=Math.min(1.04,e.wg.d),x=110+Math.sin(a)*(rx-4)*dd,y=sy-Math.cos(a)*(ry-3)*dd,h=e.w?26:e.r===6?44:e.r===4?10:5;return `<line x1="110" y1="${sy}" x2="${x}" y2="${y}" stroke="#000" stroke-opacity=".3" stroke-width="3" stroke-linecap="round"/><path d="M110 ${sy} Q${(110+x)/2} ${(sy+y)/2-2*h} ${x} ${y}" fill="none" stroke="${rcol(e)}" stroke-width="3" stroke-linecap="round" filter="url(#wws)" ${e.w?'stroke-dasharray="5 4"':''}/><circle cx="${x}" cy="${y}" r="3.8" fill="${rcol(e)}" filter="url(#wws)"/>`}).join('')}
+ ${pts.map((e: any)=>{const a=e.wg.a*Math.PI/180,dd=Math.min(1.04,e.wg.d),x=110+Math.sin(a)*(rx-4)*dd,y=sy-Math.cos(a)*(ry-3)*dd,h=e.w?26:e.r===6?44:e.r===4?10:5;return `<line x1="110" y1="${sy}" x2="${x}" y2="${y}" stroke="#000" stroke-opacity=".3" stroke-width="3" stroke-linecap="round"/><path d="M110 ${sy} Q${(110+x)/2} ${(sy+y)/2-2*h} ${x} ${y}" fill="none" stroke="${rcol(e)}" stroke-width="3" stroke-linecap="round" filter="url(#wws)" ${e.w?'stroke-dasharray="5 4"':''}/><circle cx="${x}" cy="${y}" r="3.8" fill="${rcol(e)}" filter="url(#wws)"/>`}).join('')}
  ${pts.length?'':`<text x="110" y="${cy+ry+22}" text-anchor="middle" fill="#cfe3d6" font-size="11">No scoring shots</text>`}</svg>`}
-function overSummary(m,next){const I=cur(m),O=I.lastOl;if(!O)return next();
- const T=m.t[I.bat],chips=O.balls.map(e=>`<span class="bl ${e.w?'bw':e.r===6&&e.k==='runs'?'b6':e.r===4&&e.k==='runs'?'b4':e.k!=='runs'&&e.k!=='dot'&&e.k!=='drop'?'bx':''}">${e.w?'W':e.k==='runs'||e.k==='drop'?e.r:e.k==='dot'||e.k==='fh'?'•':e.k}</span>`).join('');
- const st=I.bats[I.st],ns=I.bats[I.ns],bl=b=>b&&!b.out?`${esc(sn(T.xi[b.i].n))} ${b.r} (${b.b})`:'';
+function overSummary(m: any,next: any){const I=cur(m),O=I.lastOl;if(!O)return next();
+ const T=m.t[I.bat],chips=O.balls.map((e: any)=>`<span class="bl ${e.w?'bw':e.r===6&&e.k==='runs'?'b6':e.r===4&&e.k==='runs'?'b4':e.k!=='runs'&&e.k!=='dot'&&e.k!=='drop'?'bx':''}">${e.w?'W':e.k==='runs'||e.k==='drop'?e.r:e.k==='dot'||e.k==='fh'?'•':e.k}</span>`).join('');
+ const st=I.bats[I.st],ns=I.bats[I.ns],bl=(b: any)=>b&&!b.out?`${esc(sn(T.xi[b.i].n))} ${b.r} (${b.b})`:'';
  ov(`<div class="osum"><div class="osh"><div><span class="muted" style="font-size:13px;font-weight:700">End of over ${O.n}</span><h2 style="font-size:34px">${esc(sn(O.bw))}: ${O.runs} run${O.runs===1?'':'s'}${O.w?`, ${pl(O.w,'wicket')}`:''}</h2></div><div class="balls">${chips}</div></div>
  <div class="osg"><figure><figcaption>Hawk-Eye · where each ball pitched</figcaption>${pitchMapSVG(O.balls)}</figure><figure><figcaption>Wagon wheel · where each shot went</figcaption>${wagonSVG(O.balls)}</figure></div>
  <p class="muted" style="margin:6px 0 0;font-size:14px">${esc(T.n)} ${I.runs}/${I.wk} after ${ovs(I.b)} ov · ${[bl(st),bl(ns)].filter(Boolean).join(' · ')}${I.tg?` · need ${Math.max(0,I.tg-I.runs)}${I.ov?` from ${I.ov*6-I.b}`:''}`:''}</p>
  <div class="osf"><div class="drst"><i style="animation-duration:8s"></i></div><button class="btn red" id="osgo">Next over</button></div></div>`,true);
  let done=false;const fin=()=>{if(done)return;done=true;clearTimeout(tm);closeOv();next()},tm=setTimeout(()=>{if($('#osgo'))fin()},8000);
  $('#osgo').onclick=fin}
-function drsReplay(kind,ok,oc){const line=(oc.ball&&oc.ball.sel.line)||'stumps';
+function drsReplay(kind: any,ok: any,oc: any){const line=(oc.ball&&oc.ball.sel.line)||'stumps';
  if(kind==='lbw'){const why=ok?pick(['pitch','impact','miss']):null,px=why==='pitch'?62:line==='wide'?136:line==='leg'?92:112,ix=why==='impact'?150:118,ex=why==='miss'?(rng()<.5?86:152):120;
   const rows=[['Pitching',why==='pitch'?'Outside leg':'In line',why==='pitch'],['Impact',why==='impact'?'Outside off':'In line',why==='impact'],['Wickets',why==='miss'?'Missing':why?'—':'Hitting',why==='miss']];
   return `<h3 style="color:var(--gold)">Hawk-Eye</h3><svg viewBox="0 0 240 200" class="rp"><polygon points="90,10 150,10 210,195 30,195" fill="#c9b27a" opacity=".85"/><line x1="40" y1="175" x2="200" y2="175" stroke="#fff"/>

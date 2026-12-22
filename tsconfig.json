@@ -9,9 +9,9 @@
     // TS 6 defaults `types` to [] — list ambient types explicitly.
     "types": ["vite/client"],
 
-    // Phase 0–5: loose, so the legacy code can be moved over mechanically.
-    // Phase 6.1 flips this to true (TS 6 defaults it to true, so keep it explicit).
-    "strict": false,
+    // Strict since Phase 6.1. The legacy-derived modules carry explicit `any`
+    // annotations (added by a type-only codemod) rather than full domain types.
+    "strict": true,
 
     "noEmit": true,
     "isolatedModules": true,

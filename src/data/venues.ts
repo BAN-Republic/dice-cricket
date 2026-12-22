@@ -1,5 +1,3 @@
-/* eslint-disable -- untyped legacy code, copied verbatim; Phase 6 removes this */
-// @ts-nocheck — untyped legacy code, copied verbatim; Phase 6.1 removes this and adds types.
 /* Extracted from legacy/index.html by scripts/split-legacy (Phase 2): statements copied verbatim;
  * only Math.random→rng, shared lets→st.*, and import/export lines were added.
  * Legacy lines: 1209, 1222, 1223, 1224, 1225 */
@@ -18,9 +16,9 @@ const VEN=[
 ['Dubai International Stadium','Dubai','UAE','L','slow','UAE'],['Sharjah Cricket Stadium','Sharjah','UAE','S','flat','UAE'],['Zayed Cricket Stadium','Abu Dhabi','UAE','L','bal','UAE'],
 ['Harare Sports Club','Harare','Zimbabwe','M','bal','ZIM'],['Malahide','Dublin','Ireland','S','green','IRE'],['VRA Ground','Amstelveen','Netherlands','S','green','NED'],['The Grange','Edinburgh','Scotland','S','green','SCO'],
 ['Grand Prairie Stadium','Dallas','USA','M','flat','USA'],['Tribhuvan University Ground','Kirtipur','Nepal','S','slow','NEP'],['Al Amerat Stadium','Muscat','Oman','M','slow','OMA'],['Mission Road Ground','Hong Kong','Hong Kong','S','flat','HK']];
-const HOME={AFG:'UAE',ipl:'IND',bbl:'AUS',psl:'PAK',sa20:'SA',hundred:'ENG',cpl:'WI'};
-const PITCH={flat:{l:'Flat road',bat:.12,pace:-.02,spin:-.03,d:'Batting paradise, true bounce'},green:{l:'Green seamer',bat:-.05,pace:.16,spin:-.06,d:'Grass cover, seam and swing'},dust:{l:'Dusty turner',bat:-.05,pace:-.06,spin:.18,d:'Dry and cracked, big turn'},slow:{l:'Slow & two-paced',bat:-.09,pace:.02,spin:.07,d:'Ball stops on the batter'},bal:{l:'Balanced',bat:0,pace:.04,spin:.03,d:'Something for everyone'}};
-const WXE={sunny:{l:'Sunny',bat:.03,pace:-.02,spin:.01,bnd:1.05},clear:{l:'Clear',bat:.02,pace:0,spin:0,bnd:1.03},cloudy:{l:'Cloudy',bat:0,pace:.05,spin:0,bnd:1},overcast:{l:'Overcast',bat:-.03,pace:.11,spin:-.01,bnd:.98},humid:{l:'Hot & humid',bat:.01,pace:.06,spin:-.02,bnd:1},rain:{l:'Drizzle',bat:-.06,pace:.07,spin:-.05,bnd:.85}};
-const SZ={S:'Small boundaries',M:'Medium boundaries',L:'Big boundaries'};
+const HOME: Record<string, any>={AFG:'UAE',ipl:'IND',bbl:'AUS',psl:'PAK',sa20:'SA',hundred:'ENG',cpl:'WI'};
+const PITCH: Record<string, any>={flat:{l:'Flat road',bat:.12,pace:-.02,spin:-.03,d:'Batting paradise, true bounce'},green:{l:'Green seamer',bat:-.05,pace:.16,spin:-.06,d:'Grass cover, seam and swing'},dust:{l:'Dusty turner',bat:-.05,pace:-.06,spin:.18,d:'Dry and cracked, big turn'},slow:{l:'Slow & two-paced',bat:-.09,pace:.02,spin:.07,d:'Ball stops on the batter'},bal:{l:'Balanced',bat:0,pace:.04,spin:.03,d:'Something for everyone'}};
+const WXE: Record<string, any>={sunny:{l:'Sunny',bat:.03,pace:-.02,spin:.01,bnd:1.05},clear:{l:'Clear',bat:.02,pace:0,spin:0,bnd:1.03},cloudy:{l:'Cloudy',bat:0,pace:.05,spin:0,bnd:1},overcast:{l:'Overcast',bat:-.03,pace:.11,spin:-.01,bnd:.98},humid:{l:'Hot & humid',bat:.01,pace:.06,spin:-.02,bnd:1},rain:{l:'Drizzle',bat:-.06,pace:.07,spin:-.05,bnd:.85}};
+const SZ: Record<string, any>={S:'Small boundaries',M:'Medium boundaries',L:'Big boundaries'};
 
 export { VEN, HOME, PITCH, WXE, SZ };
