@@ -7,6 +7,7 @@ import { join, relative, sep } from 'node:path';
 const NOT_SHELL = [
   /^_headers$/, // Cloudflare config, never served
   /^robots\.txt$/,
+  /^sitemap\.xml$/,
   /\.txt$/, // font licences
   /-latin-ext-/, // extra glyphs: fetched (and then cached) only when a name needs them
   /^og\//, // social preview image

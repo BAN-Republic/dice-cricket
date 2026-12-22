@@ -1,12 +1,11 @@
 # Dice Cricket CI/CD (Phase 7.4)
 #
-#  - Pull requests:  lint, typecheck, unit + parity + balance + worker tests, build, e2e.
-#  - Push to main:   the same, then deploy to staging.
-#  - Production:     manual only — Actions → CI → "Run workflow" → target: production.
+#  On pull requests and pushes to main: lint, typecheck, unit + parity + balance +
+#  worker tests, build, e2e.
 #
-# Repository secrets: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID.
-# The Worker's own secret (ANTHROPIC_API_KEY, optional) is set once per environment with
-# `wrangler secret put` and is never handled by CI.
+# Deploys are done by Vercel's GitHub integration, not by this workflow: every push to
+# main goes to production (dicecricketplay.com), every pull request gets a preview URL.
+# See docs/DEPLOY.md.
 name: CI
 
 on:
@@ -14,12 +13,6 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-    inputs:
-      target:
-        description: Deploy target
-        type: choice
-        options: [staging, production]
-        default: staging
 
 permissions:
   contents: read
@@ -71,46 +64,3 @@ jobs:
           name: playwright-report
           path: playwright-report
           retention-days: 7
-
-  deploy-staging:
-    name: Deploy to staging
-    needs: [check, e2e]
-    if: >-
-      (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
-      (github.event_name == 'workflow_dispatch' && inputs.target == 'staging')
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    environment: staging
-    concurrency: deploy-staging
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci
-      - run: npm run deploy:staging
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-
-  deploy-production:
-    name: Deploy to production
-    needs: [check, e2e]
-    if: github.event_name == 'workflow_dispatch' && inputs.target == 'production' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    # Add required reviewers to this GitHub environment for a second pair of eyes.
-    environment: production
-    concurrency: deploy-production
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci
-      - run: npm run deploy
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

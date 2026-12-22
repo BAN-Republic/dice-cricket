@@ -18,7 +18,11 @@ describe('page metadata (SEO, social, PWA)', () => {
     for (const k of ['og:title', 'og:description', 'og:image', 'og:type'])
       expect(meta('property', k), k).toBeTruthy();
     expect(meta('name', 'twitter:card')).toBe('summary_large_image');
-    expect(existsSync(new URL('public' + meta('property', 'og:image'), root))).toBe(true);
+    const img = meta('property', 'og:image')!;
+    expect(img.startsWith('https://dicecricketplay.com/')).toBe(true);
+    expect(existsSync(new URL('public' + new URL(img).pathname, root))).toBe(true);
+    expect(meta('property', 'og:url')).toBe('https://dicecricketplay.com/');
+    expect(html).toContain('<link rel="canonical" href="https://dicecricketplay.com/">');
   });
 
   it('links a manifest whose icons all exist, and sets theme-color', () => {

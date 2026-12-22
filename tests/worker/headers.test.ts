@@ -31,6 +31,19 @@ describe('security headers', () => {
       expect(line.length).toBeLessThanOrEqual(2000); // Cloudflare's per-line limit
   });
 
+  it('vercel.json sends the same headers as the Worker (the site is hosted on Vercel)', () => {
+    const v = JSON.parse(readFileSync(new URL('../../vercel.json', import.meta.url), 'utf8'));
+    const rule = (src: string) =>
+      Object.fromEntries(
+        v.headers.find((r: any) => r.source === src).headers.map((h: any) => [h.key, h.value]),
+      );
+    expect(rule('/(.*)')).toEqual(SECURITY_HEADERS);
+    expect(rule('/assets/(.*)')['Cache-Control']).toContain('immutable');
+    expect(rule('/fonts/(.*)')['Cache-Control']).toContain('immutable');
+    expect(rule('/sw.js')['Cache-Control']).toBe('no-cache');
+    expect(v.outputDirectory).toBe('dist');
+  });
+
   it('CSP allows only what the game needs', () => {
     const csp = SECURITY_HEADERS['Content-Security-Policy'];
     expect(csp).toContain("script-src 'self'");
