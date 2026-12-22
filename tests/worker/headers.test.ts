@@ -39,6 +39,31 @@ describe('security headers', () => {
     expect(csp).toContain('https://api.open-meteo.com');
   });
 
+  it('the only third-party origins are Open-Meteo (fonts are self-hosted)', () => {
+    const csp = SECURITY_HEADERS['Content-Security-Policy'];
+    const origins = csp.match(/https:\/\/[^\s;]+/g) ?? [];
+    expect(new Set(origins)).toEqual(
+      new Set(['https://geocoding-api.open-meteo.com', 'https://api.open-meteo.com']),
+    );
+    expect(csp).toContain("font-src 'self'");
+    expect(csp).toContain("object-src 'none'");
+    expect(csp).not.toMatch(/unsafe-eval/);
+  });
+
+  it('sends the transport and privacy headers', () => {
+    expect(SECURITY_HEADERS['Strict-Transport-Security']).toMatch(/max-age=\d{8,}/);
+    expect(SECURITY_HEADERS['X-Content-Type-Options']).toBe('nosniff');
+    expect(SECURITY_HEADERS['Referrer-Policy']).toBe('strict-origin-when-cross-origin');
+    expect(SECURITY_HEADERS['Permissions-Policy']).toContain('camera=()');
+  });
+
+  it('index.html works under script-src self: no inline scripts or on* handlers', () => {
+    const html = readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
+    for (const tag of html.match(/<script\b[^>]*>/g) ?? []) expect(tag).toMatch(/\ssrc=/);
+    expect(html).not.toMatch(/\son[a-z]+=/i);
+    expect(html).not.toMatch(/https:\/\/fonts\.(googleapis|gstatic)\.com/);
+  });
+
   it('secure() copies the response and adds headers', async () => {
     const res = secure(new Response('hi', { status: 201, headers: { 'X-A': '1' } }), {
       'X-B': '2',
