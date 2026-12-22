@@ -109,14 +109,22 @@ const snap = (p: Page) =>
  * Intentional differences from legacy, applied to the legacy snapshot before comparing
  * (legacy text → new text). Add an entry in the same commit as the change.
  */
-const KNOWN_CHANGES: [string, string][] = [
+const WHYB = '<button class="lnk whyb" id="whyb">Why these odds?</button>';
+const KNOWN_CHANGES: [string | RegExp, string][] = [
   // 3.4: website wording for "no live stats" (legacy pointed at SETUP.md)
   [
     'Using built-in ratings. To get live player stats on your own website, set up the stats helper (SETUP.md).',
     "Using built-in ratings. Live player stats aren't available right now.",
   ],
+  // 5.2: "Why these odds?" link under the shot buttons and beside the bowling odds
+  [/(<div class="shots">(?:(?!<\/div>).)*<\/div>)/g, `$1${WHYB}`],
+  [/(boundary <b>\d+%<\/b><\/span>)(<\/div><\/div>)/g, `$1${WHYB}$2`],
 ];
-const known = (html: string) => KNOWN_CHANGES.reduce((h, [a, b]) => h.split(a).join(b), html);
+const known = (html: string) =>
+  KNOWN_CHANGES.reduce(
+    (h, [a, b]) => (typeof a === 'string' ? h.split(a).join(b) : h.replace(a, b)),
+    html,
+  );
 
 let bad = 0;
 for (const s of STEPS) {

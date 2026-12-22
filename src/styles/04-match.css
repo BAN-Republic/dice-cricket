@@ -230,3 +230,5 @@ body.inmatch .top{display:none}body.inmatch .mt{height:calc(100dvh - 32px)}
 .comm div{padding:7px 10px;border-radius:10px;background:rgba(0,0,0,.2);border-left:3px solid transparent}
 .comm .k4{border-color:#58a9ea}.comm .k6{border-color:var(--gold)}.comm .kw{border-color:var(--red2);background:rgba(227,38,63,.12)}.comm .kx{border-color:#fff;background:rgba(255,255,255,.08);font-weight:700}
 .comm b{color:var(--mute);font-weight:700;margin-right:6px;font-variant-numeric:tabular-nums}
+/* "Why these odds?" link under the shot buttons / beside the bowling odds (Phase 5.2) */
+.shots+.whyb{display:block;margin:6px auto 0}
