@@ -8,9 +8,8 @@ import { $, badge, esc } from '../../core/dom';
 import { ordinal, ovs, pick, pl, sn } from '../../core/util';
 import { S, SET, saveSet, st } from '../../state';
 import { COMPS } from '../../data/comps';
-import { PITCH, VEN, WXE } from '../../data/venues';
 import { CH4, CH6, OUTL } from '../../data/text';
-import { SHOTS, btype, odds, pitchKey, shotOdds } from '../../engine/odds';
+import { SHOTS, btype, odds, shotOdds } from '../../engine/odds';
 import { FIELDS, curField, fhLock, fieldOK, inPP } from '../../engine/fields';
 import { LENS, LINES, SPEEDS, ballOdds, deliver, dlDef, dlMenu, fixedLen, lenMenu, selOdds, tyName } from '../../engine/deliveries';
 import { aiBowler, aiDelivery, aiShot } from '../../engine/ai';
@@ -65,7 +64,7 @@ function upd(){const m=S.m,I=cur(m),[A,B]=m.t;autoDeliver(m);
  else if(m.cfg.test){const t=totals(m),o=1-I.bat;const diff=t[I.bat]-t[o];mid=`<b>Day ${day(m)} · ${ordinal(m.inns.length)} inns</b>${m.inns.length>1?(diff>=0?`${esc(m.t[I.bat].s)} lead by ${diff}`:`${esc(m.t[I.bat].s)} trail by ${-diff}`):`${esc(m.t[I.bat].s)} batting`}`}
  else mid=`<b>${ovs(I.b)} / ${I.ov} ov</b>CRR ${I.b?(I.runs*6/I.b).toFixed(2):'0.00'} · ${esc(m.cfg.label)}`;
  $('#bug').innerHTML=sideH(0,0)+`<div class="mid">${mid}</div>`+sideH(1,1);
- if(0){const c=m.cond;$('#info').innerHTML=c?`<span>${esc(VEN[c.v][0])} · ${esc(PITCH[pitchKey(c)].l)} · ${c.dn==='night'?'Lights':'Day'} · ${esc(WXE[c.wx.condition].l)}${c.wx.tempC!=null?' '+esc(Math.round(c.wx.tempC))+'°C':''}</span>`:''}
+ 
  {const tv=$('#tvs');if(tv){const TB=m.t[I.bat],BB=m.t[I.bowl],sx=I.bats[I.st],nx=I.bats[I.ns],bi=I.cur!=null?I.cur:I.prev,bw=bi!=null?I.bw[bi]:null;
   const br=(b,s)=>b&&!b.out?`<div class="tr${s?' on':''}"><span>${esc(sn(TB.xi[b.i].n))}${s?' *':''} <em class="cf ${cfCls(b.cf??45)}">${cfLab(b.cf??45)}</em></span><b>${b.r} <small>(${b.b})</small></b></div>`:'';
   tv.innerHTML=`<div class="ts">${badge(TB,'sm')}<div><b>${I.runs}/${I.wk}</b><small>${ovs(I.b)} ov${I.tg&&!m.res?` · need ${Math.max(0,I.tg-I.runs)}`:''}</small></div></div><div class="tb">${br(sx,1)}${br(nx,0)}${bw?`<div class="tr bw"><span>${esc(sn(BB.xi[bi].n))} <em class="cf ${cfCls(bw.cf??50)}">${rhLab(bw.cf??50)}</em></span><b>${ovs(bw.b)}-${bw.r}-${bw.w}</b></div>`:''}</div>`}}
@@ -216,7 +215,7 @@ function showCard(back){const m=S.m;let k=m.inns.length-1;
  $('#cclose').onclick=()=>{if(back&&m.res)showResult();else closeOv()}}
 function openConfirmLeave(dest){ov(`<h2>Leave this match?</h2><p class="muted">Your match stays saved here until you start another one.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="lst">Keep playing</button><button class="btn red" id="lgo">Leave</button></div>`);$('#lst').onclick=closeOv;$('#lgo').onclick=()=>{closeOv();go(dest)}}
 addEventListener('keydown',e=>{if(S.scr==='match'&&!$('#ov').classList.contains('on')&&S.m&&!S.m.res&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){const k={KeyD:'def',KeyA:'att',KeyL:'loft'}[e.code],I0=cur(S.m);if(k&&S.m.t[I0.bat].h&&I0.ball&&!I0.ball.wd&&!I0.ball.nb){e.preventDefault();roll(k);return}}
-if(e.code==='Space'&&S.scr==='match'&&!$('#ov').classList.contains('on')&&!/INPUT|TEXTAREA|BUTTON/.test(document.activeElement.tagName)){e.preventDefault();spaceAct()}else if(e.code==='Space'&&S.scr==='match'&&document.activeElement.id==='roll'){/* button handles */}
+if(e.code==='Space'&&S.scr==='match'&&!$('#ov').classList.contains('on')&&!/INPUT|TEXTAREA|BUTTON/.test(document.activeElement.tagName)){e.preventDefault();spaceAct()}
  if(e.key==='Escape'&&escOv())e.preventDefault()});
 
 export { busy, scrMatch, CI, CS, cb, upd, day, needBowlerThen, roll, bowlNow, autoDeliver, spaceAct, drsPrompt, fx, autoTask, autoOver, simInn, innBreak, brk2, showResult, showCard, openConfirmLeave };

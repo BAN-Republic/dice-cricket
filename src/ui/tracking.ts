@@ -25,11 +25,6 @@ function wagonSVG(balls){const pts=balls.filter(e=>e.wg),cy=92,rx=100,ry=62,sy=c
  <rect x="106" y="${cy-10}" width="8" height="18" rx="3" fill="#e6d197" filter="url(#wws)"/><text x="4" y="${cy+4}" fill="#cfe3d6" font-size="10">LEG</text><text x="190" y="${cy+4}" fill="#cfe3d6" font-size="10">OFF</text>
  ${pts.map(e=>{const a=e.wg.a*Math.PI/180,dd=Math.min(1.04,e.wg.d),x=110+Math.sin(a)*(rx-4)*dd,y=sy-Math.cos(a)*(ry-3)*dd,h=e.w?26:e.r===6?44:e.r===4?10:5;return `<line x1="110" y1="${sy}" x2="${x}" y2="${y}" stroke="#000" stroke-opacity=".3" stroke-width="3" stroke-linecap="round"/><path d="M110 ${sy} Q${(110+x)/2} ${(sy+y)/2-2*h} ${x} ${y}" fill="none" stroke="${rcol(e)}" stroke-width="3" stroke-linecap="round" filter="url(#wws)" ${e.w?'stroke-dasharray="5 4"':''}/><circle cx="${x}" cy="${y}" r="3.8" fill="${rcol(e)}" filter="url(#wws)"/>`}).join('')}
  ${pts.length?'':`<text x="110" y="${cy+ry+22}" text-anchor="middle" fill="#cfe3d6" font-size="11">No scoring shots</text>`}</svg>`}
-function wagonSVGflat(balls){const pts=balls.filter(e=>e.wg);
- return `<svg viewBox="0 0 220 220" class="hk" role="img" aria-label="Wagon wheel"><circle cx="110" cy="110" r="104" fill="#16653a"/><circle cx="110" cy="110" r="58" fill="none" stroke="#fff" stroke-opacity=".3" stroke-dasharray="3 4"/>
- <rect x="106" y="96" width="8" height="28" fill="#c9b27a"/><text x="6" y="114" fill="#cfe3d6" font-size="10">LEG</text><text x="186" y="114" fill="#cfe3d6" font-size="10">OFF</text>
- ${pts.map(e=>{const a=e.wg.a*Math.PI/180,x=110+Math.sin(a)*100*Math.min(1.04,e.wg.d),y=118-Math.cos(a)*100*Math.min(1.04,e.wg.d);return `<line x1="110" y1="118" x2="${x}" y2="${y}" stroke="${rcol(e)}" stroke-width="3" stroke-linecap="round" ${e.w?'stroke-dasharray="5 4"':''}/><circle cx="${x}" cy="${y}" r="3.5" fill="${rcol(e)}"/>`}).join('')}
- ${pts.length?'':'<text x="110" y="200" text-anchor="middle" fill="#cfe3d6" font-size="11">No scoring shots</text>'}</svg>`}
 function overSummary(m,next){const I=cur(m),O=I.lastOl;if(!O)return next();
  const T=m.t[I.bat],chips=O.balls.map(e=>`<span class="bl ${e.w?'bw':e.r===6&&e.k==='runs'?'b6':e.r===4&&e.k==='runs'?'b4':e.k!=='runs'&&e.k!=='dot'&&e.k!=='drop'?'bx':''}">${e.w?'W':e.k==='runs'||e.k==='drop'?e.r:e.k==='dot'||e.k==='fh'?'•':e.k}</span>`).join('');
  const st=I.bats[I.st],ns=I.bats[I.ns],bl=b=>b&&!b.out?`${esc(sn(T.xi[b.i].n))} ${b.r} (${b.b})`:'';
@@ -53,4 +48,4 @@ function drsReplay(kind,ok,oc){const line=(oc.ball&&oc.ball.sel.line)||'stumps';
  if(kind==='st')return `<h3 style="color:var(--gold)">Front-on replay</h3><div class="drr"><div style="animation-delay:.6s"><span>Bails off</span><b class="yes">Yes</b></div><div style="animation-delay:1.4s"><span>Back foot</span><b class="${ok?'no':'yes'}">${ok?'Grounded behind the line':'In the air'}</b></div></div>`;
  return `<h3 style="color:var(--gold)">Replay</h3><div class="drr"><div style="animation-delay:.6s"><span>Ball hits stumps</span><b class="${ok?'no':'yes'}">${ok?'Off the keeper\'s gloves — not the ball':'Yes, bails off'}</b></div></div>`}
 
-export { pitchMapSVG, wagonSVG, wagonSVGflat, overSummary, drsReplay };
+export { pitchMapSVG, wagonSVG, overSummary, drsReplay };

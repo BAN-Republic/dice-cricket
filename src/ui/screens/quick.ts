@@ -15,7 +15,7 @@ import { app } from '../router';
 import { preMatch } from './squad';
 
 /* ---- quick match ---- */
-function scrQuick(){const q=S.q,teams=POOLS[q.pool].teams.filter(t=>q.fmt!=='T'||q.pool!=='intl'||t[5]||true);
+function scrQuick(){const q=S.q,teams=POOLS[q.pool].teams.slice();
  const testOk=q.pool==='intl';if(q.fmt==='T'&&!testOk)q.fmt=5;
  const sl=(id,n)=>{if(!id)return `<span class="bd" style="--a:#24402f;--b:#24402f">?</span><div><b>${n===1?(q.mode==='ai'?'Your team':'Player 1'):(q.mode==='ai'?'AI opponent':'Player 2')}</b><div class="muted" style="font-size:13px">Tap a team above</div></div>`;const t=findTeam(q.pool,id);return `${badge(t)}<div><b>${esc(t[1])}</b><div class="muted" style="font-size:13px">${n===1?(q.mode==='ai'?'You':'Player 1'):(q.mode==='ai'?'Computer':'Player 2')}</div></div>`};
  const tsc=(app.querySelector('.qk .teams')||{}).scrollTop||0;
