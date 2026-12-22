@@ -8,7 +8,7 @@ import { pick, sn, wpick } from '../core/util';
 import { SET } from '../state';
 import { btype, faceW, outP, pitchKey } from './odds';
 import { FIELDS, curField, inPP } from './fields';
-import { LINES, SPEEDS, ballEff, dlDef, dlMenu, effApply, lenMenu, selOdds } from './deliveries';
+import { LINES, SPEEDS, ballEff, dlDef, dlMenu, effApply, fixedLen, lenMenu, selOdds } from './deliveries';
 import { addC, cfLab, cur, eligible, maxOvers, totals } from './match';
 
 function aiBowler(m){const br=brainOf(m);if(br>=2)return smartBowler(m);if(br===0)return pick(eligible(m)).i;return aiBowler1(m)}
@@ -56,7 +56,13 @@ function smartShot(m,b){const I=cur(m),sb=I.bats[I.st],cf=sb.cf??45,temp=brainOf
 function smartDelivery(m){const I=cur(m),bp=m.t[I.bowl].xi[I.cur],sb=I.bats[I.st],menu=dlMenu(bp),LM=Object.keys(lenMenu(bp)).filter(k=>k!=='bouncer'||(I.bc||0)<(m.cfg.test?2:1)),LN=Object.keys(LINES),SP=Object.keys(SPEEDS),ext=brainOf(m)>=3;
  const cf=sb.cf??45,ph=m.cfg.test?0:I.b/(I.ov*6);let W=1,Bc=m.cfg.test?.25:.55;if(cf>=70)Bc*=1.6;if(cf<35)W*=1.5;if(!m.cfg.test&&ph>.7)Bc*=1.4;
  if(I.tg&&I.ov){const need=(I.tg-I.runs)/Math.max(1,I.ov*6-I.b);if(need>1.6)Bc*=.7;if(need<.9)W*=1.4}
- const c=[aiDelivery1(m)];for(let i=0;i<(ext?70:40);i++)c.push({dk:pick(menu),len:pick(LM),line:pick(LN),spd:pick(SP)});
+ // Phase 5.9 fix: once the over's bouncer allowance is used, a plan that would be another
+ // bouncer (an automatic no-ball, by length or by a bounce-type delivery, exactly as deliver()
+ // counts it) is no longer a candidate; legacy let Hard/Extreme choose it again and again.
+ // While a bouncer is still allowed, the random draws are exactly as before.
+ const bOK=(I.bc||0)<(m.cfg.test?2:1),LMo=lenMenu(bp),isB=x=>{const D=dlDef(bp,x.dk),len=fixedLen(D)||(LMo[x.len]?x.len:'good');return len==='bouncer'||D.base==='bounce'};
+ const menu2=bOK?menu:menu.filter(k=>dlDef(bp,k).base!=='bounce');
+ const a1=aiDelivery1(m),c=bOK||!isB(a1)?[a1]:[];for(let i=0;i<(ext?70:40);i++)c.push({dk:pick(menu2.length?menu2:menu),len:pick(LM),line:pick(LN),spd:pick(SP)});
  const sc=c.map(x=>{const o=selOdds(m,x);return [W*o.out-Bc*o.bnd,x]}).sort((a,b)=>b[0]-a[0]);return ext?sc[0][1]:pick(sc.slice(0,4))[1]}
 function smartBowler(m){const I=cur(m),sb=I.bats[I.st],bat=m.t[I.bat].xi[sb.i],el=eligible(m),pk=pitchKey(m.cond||{v:0,pitch:'bal'}),ph=m.cfg.test?0:I.b/(I.ov*6),cfB=sb.cf??45,mx=maxOvers(m),pv=I.prev!=null?I.bw[I.prev]:null;
  let best=null,bv=-1e9,why='';el.forEach(x=>{const f=I.bw[x.i]||{},ty=btype(x.p);let v=x.p.bowl+((f.cf??50)-50)*.5,r='';
