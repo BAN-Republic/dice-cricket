@@ -7,6 +7,7 @@
  *    load-time reads (e.g. COMPS reading TESTN) must keep this order.
  * 3. Start the /api/health check (non-blocking), then render() — what legacy start()
  *    did outside the Claude runtime.
+ * 4. Register the service worker (production builds only).
  */
 import './styles/00-fonts.css';
 import './styles/01-base.css';
@@ -67,9 +68,12 @@ import { render } from './ui/router';
 import { checkHealth } from './services/health';
 import { loadTour } from './services/tour-save';
 import { S } from './state';
+import { registerSW } from './services/sw-register';
 
 // Ask once whether live stats are available; the game never waits on the answer.
 void checkHealth();
 // Phase 5.3: carry an unfinished tournament over a refresh (Competitions shows Resume).
 S.T = loadTour();
 render();
+// Phase 6.4: offline app shell (after first paint, so it never slows the first load).
+registerSW();

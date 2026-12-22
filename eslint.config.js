@@ -93,6 +93,13 @@ export default tseslint.config(
     },
   },
   {
+    // Hand-written service worker; the build fills in __SW_PRECACHE__.
+    files: ['src/sw.js'],
+    languageOptions: {
+      globals: { ...globals.serviceworker, __SW_PRECACHE__: 'readonly' },
+    },
+  },
+  {
     // Config files and scripts run in Node.
     files: ['*.config.{js,ts}', 'scripts/**', 'tests/parity/record-legacy.ts'],
     languageOptions: { globals: { ...globals.node } },
