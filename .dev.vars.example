@@ -1,0 +1,5 @@
+# Copy to .dev.vars (git-ignored) for `npm run dev:full` / `wrangler dev`.
+# Your key from the Anthropic Console. Leave empty to run with live stats off.
+ANTHROPIC_API_KEY=
+# Only if you call the API from another origin, e.g. the Vite dev server:
+# DEV_ORIGINS=http://localhost:5173

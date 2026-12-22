@@ -1,0 +1,53 @@
+// Dice Cricket: one Worker serves the built game (dist/) and the /api routes on the same origin.
+// Docs: https://developers.cloudflare.com/workers/wrangler/configuration/
+//
+// Secret (never in this file): ANTHROPIC_API_KEY
+//   production: npx wrangler secret put ANTHROPIC_API_KEY
+//   staging:    npx wrangler secret put ANTHROPIC_API_KEY --env staging
+//   local:      put it in .dev.vars (git-ignored; see .dev.vars.example)
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "dice-cricket",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-22",
+
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // The game has no URL routes, so no SPA fallback. Static files are served without
+    // running the Worker (their security headers come from public/_headers); /api/* always
+    // runs the Worker.
+    "run_worker_first": ["/api/*"],
+  },
+
+  // Cache for looked-up stats/players and the daily counters. No id: Wrangler creates the
+  // namespace on first deploy (and a local one for `wrangler dev`).
+  "kv_namespaces": [{ "binding": "CACHE" }],
+
+  // Per-IP burst limit. The binding only supports 10 s or 60 s periods; daily limits are KV
+  // counters (worker/limits.ts). namespace_id is any integer unique within the account.
+  "ratelimits": [{ "name": "RL", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } }],
+
+  "vars": {
+    "MODEL": "claude-sonnet-5-6",
+    "DAILY_LIMIT": "20",
+    "GLOBAL_DAILY_LIMIT": "200",
+  },
+
+  "observability": { "enabled": true },
+
+  "env": {
+    // vars and bindings are not inherited by environments, so they are repeated here.
+    "staging": {
+      "kv_namespaces": [{ "binding": "CACHE" }],
+      "ratelimits": [
+        { "name": "RL", "namespace_id": "1002", "simple": { "limit": 10, "period": 60 } },
+      ],
+      "vars": {
+        "MODEL": "claude-sonnet-5-6",
+        "DAILY_LIMIT": "20",
+        "GLOBAL_DAILY_LIMIT": "50",
+      },
+    },
+  },
+}

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { CSP } from '../../worker/headers';
-import { MAX_BODY, handle } from '../../worker/index';
+import { MAX_BODY, handle } from '../../worker/app';
 import { fakeEnv } from './fake-env';
 
 const ORIGIN = 'https://dicecricket.example';
@@ -126,5 +126,18 @@ describe('CORS for development', () => {
     const res = await call(new Request(ORIGIN + '/api/health', { headers: { Origin: ORIGIN } }));
     expect(res.status).toBe(200);
     expect(res.headers.get('Access-Control-Allow-Origin')).toBeNull();
+  });
+});
+
+describe('entry module', () => {
+  it('exports only the default handler (workerd rejects other exports)', async () => {
+    const mod = await import('../../worker/index');
+    expect(Object.keys(mod)).toEqual(['default']);
+    const res = await mod.default.fetch!(
+      new Request(ORIGIN + '/api/health') as any,
+      fakeEnv(),
+      fakeCtx(),
+    );
+    expect(res.status).toBe(200);
   });
 });

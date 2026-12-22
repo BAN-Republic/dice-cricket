@@ -1,0 +1,52 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { SECURITY_HEADERS, secure } from '../../worker/headers';
+
+/** Parse a Cloudflare `_headers` file into { pattern: { header: value } }. */
+function parseHeadersFile(src: string) {
+  const rules: Record<string, Record<string, string>> = {};
+  let cur: Record<string, string> | null = null;
+  for (const line of src.split('\n')) {
+    if (!line.trim() || line.trim().startsWith('#')) continue;
+    if (!/^\s/.test(line)) rules[line.trim()] = cur = {};
+    else if (cur) {
+      const i = line.indexOf(':');
+      cur[line.slice(0, i).trim()] = line.slice(i + 1).trim();
+    }
+  }
+  return rules;
+}
+
+describe('security headers', () => {
+  it('public/_headers sends the same headers as the Worker for every static file', () => {
+    const rules = parseHeadersFile(
+      readFileSync(new URL('../../public/_headers', import.meta.url), 'utf8'),
+    );
+    expect(rules['/*']).toEqual(SECURITY_HEADERS);
+    expect(rules['/assets/*']['Cache-Control']).toContain('immutable');
+    for (const line of readFileSync(
+      new URL('../../public/_headers', import.meta.url),
+      'utf8',
+    ).split('\n'))
+      expect(line.length).toBeLessThanOrEqual(2000); // Cloudflare's per-line limit
+  });
+
+  it('CSP allows only what the game needs', () => {
+    const csp = SECURITY_HEADERS['Content-Security-Policy'];
+    expect(csp).toContain("script-src 'self'");
+    expect(csp).not.toMatch(/script-src[^;]*unsafe/);
+    expect(csp).toContain("frame-ancestors 'none'");
+    expect(csp).toContain('https://api.open-meteo.com');
+  });
+
+  it('secure() copies the response and adds headers', async () => {
+    const res = secure(new Response('hi', { status: 201, headers: { 'X-A': '1' } }), {
+      'X-B': '2',
+    });
+    expect(res.status).toBe(201);
+    expect(await res.text()).toBe('hi');
+    expect(res.headers.get('X-A')).toBe('1');
+    expect(res.headers.get('X-B')).toBe('2');
+    expect(res.headers.get('X-Frame-Options')).toBe('DENY');
+  });
+});
