@@ -1,0 +1,8 @@
+{
+  // Worker tests: the Worker's settings plus Node types (the tests run in Node and read files).
+  "extends": "../../worker/tsconfig.json",
+  "compilerOptions": {
+    "types": ["@cloudflare/workers-types", "node"]
+  },
+  "include": [".", "../../worker"]
+}
