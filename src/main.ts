@@ -64,7 +64,11 @@ import './ui/screens/players';
 import './ui/screens/how';
 import { render } from './ui/router';
 import { checkHealth } from './services/health';
+import { loadTour } from './services/tour-save';
+import { S } from './state';
 
 // Ask once whether live stats are available; the game never waits on the answer.
 void checkHealth();
+// Phase 5.3: carry an unfinished tournament over a refresh (Competitions shows Resume).
+S.T = loadTour();
 render();

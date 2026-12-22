@@ -5,9 +5,10 @@
  * Legacy lines: 1094, 1348 */
 import { REC, S, saveRec } from '../state';
 import { recordFx } from './tournament';
+import { saveTour } from '../services/tour-save';
 
 function afterMatch(m){const hum=m.t.filter(t=>t.h);
- if(S.ctx==='tour'){const T=S.T,f=T.fx[S.fxi];if(f&&!f.res)recordFx(T,f,m)}
+ if(S.ctx==='tour'){const T=S.T,f=T.fx[S.fxi];if(f&&!f.res){recordFx(T,f,m);saveTour(T)}}
  if(!hum.length)return;REC.played++;recPlayers(m);
  if(hum.length===1){const hi=m.t.indexOf(hum[0]);if(m.res.w===hi)REC.wins++;else if(m.res.w!=null)REC.losses++}
  m.inns.forEach(I=>{const T=m.t[I.bat],B=m.t[I.bowl],fmt=m.cfg.test?'Test':`${m.cfg.ov} ov`;if(I.sup)return;

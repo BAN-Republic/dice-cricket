@@ -17,8 +17,9 @@ import { burst } from '../confetti';
 import { closeOv, ov } from '../overlay';
 import { app, go } from '../router';
 import { preMatch } from './squad';
+import { saveTour } from '../../services/tour-save';
 
-function scrHub(){const T=S.T;if(!T)return go('comps');const c=COMPS.find(x=>x.id===T.cid),nf=nextFx(T);
+function scrHub(){const T=S.T;if(!T)return go('comps');saveTour(T);const c=COMPS.find(x=>x.id===T.cid),nf=nextFx(T);
  const tn=id=>findTeam(T.pool,id),you=id=>T.human[id]?`<span class="youtag">${T.human[id]===1?(Object.keys(T.human).length>1?'P1':'YOU'):'P2'}</span>`:'';
  const mineNext=nf&&(T.human[nf.a]||T.human[nf.b]);
  const fxH=f=>{const a=tn(f.a),b=tn(f.b),me=T.human[f.a]||T.human[f.b];return `<div class="fx ${f===nf?'next':''} ${me&&f!==nf?'me':''}"><div class="st">${esc(f.st)}</div>${badge(a,'sm')}<b>${esc(a[1])}</b>${you(f.a)}<span class="muted">v</span>${badge(b,'sm')}<b>${esc(b[1])}</b>${you(f.b)}${f.res?`<div class="rs">${esc(f.res.sa)} · ${esc(f.res.sb)} — <b style="color:var(--ink)">${esc(f.res.txt)}</b></div>`:''}</div>`};

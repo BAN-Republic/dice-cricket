@@ -17,6 +17,7 @@ import { scrHub } from './screens/hub';
 import { scrRecords } from './screens/records';
 import { scrPlayers } from './screens/players';
 import { scrHow } from './screens/how';
+import { saveTour } from '../services/tour-save';
 
 /* ================= SCREENS ================= */
 const app=$('#app');
@@ -26,6 +27,6 @@ function goBack(){const t=NAVH[NAVH.length-1]||'home';if(S.scr==='match'&&S.m&&!
 function go(s){if(NAVH[NAVH.length-1]===s)NAVH.pop();else if(S.scr&&S.scr!==s&&S.scr!=='match'){NAVH.push(S.scr);if(NAVH.length>20)NAVH.shift()}if(s!=='match')document.body.classList.remove('inmatch');if(s!=='match')hush();if(s!=='match')bgStop();S.scr=s;render();scrollTo(0,0)}
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{if(S.scr==='match'&&S.m&&!S.m.res&&!S.m.done){openConfirmLeave(b.dataset.go)}else go(b.dataset.go)}));
 $('#backb').addEventListener('click',goBack);
-function render(){closeOv();setBack();({home:scrHome,quick:scrQuick,comps:scrComps,tsetup:scrTSetup,hub:scrHub,match:scrMatch,records:scrRecords,players:scrPlayers,how:scrHow}[S.scr]||scrHome)()}
+function render(){closeOv();setBack();({home:scrHome,quick:scrQuick,comps:scrComps,tsetup:scrTSetup,hub:scrHub,match:scrMatch,records:scrRecords,players:scrPlayers,how:scrHow}[S.scr]||scrHome)();saveTour(S.T)}
 
 export { app, NAVH, setBack, goBack, go, render };
