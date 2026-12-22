@@ -23,7 +23,7 @@ import { SFX, tone } from '../../audio/sfx';
 import { bgStart, bgStop } from '../../audio/band';
 import { hush, say, sayWait } from '../../audio/voice';
 import { burst, celebrate } from '../confetti';
-import { closeOv, ov } from '../overlay';
+import { closeOv, escOv, ov } from '../overlay';
 import { DIE, dieTumble, faceT, labelFace, rollDie } from '../die';
 import { animBall, animHit, drawField, drawTrack } from '../field-svg';
 import { drsReplay, overSummary } from '../tracking';
@@ -217,6 +217,6 @@ function showCard(back){const m=S.m;let k=m.inns.length-1;
 function openConfirmLeave(dest){ov(`<h2>Leave this match?</h2><p class="muted">Your match stays saved here until you start another one.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="lst">Keep playing</button><button class="btn red" id="lgo">Leave</button></div>`);$('#lst').onclick=closeOv;$('#lgo').onclick=()=>{closeOv();go(dest)}}
 addEventListener('keydown',e=>{if(S.scr==='match'&&!$('#ov').classList.contains('on')&&S.m&&!S.m.res&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){const k={KeyD:'def',KeyA:'att',KeyL:'loft'}[e.code],I0=cur(S.m);if(k&&S.m.t[I0.bat].h&&I0.ball&&!I0.ball.wd&&!I0.ball.nb){e.preventDefault();roll(k);return}}
 if(e.code==='Space'&&S.scr==='match'&&!$('#ov').classList.contains('on')&&!/INPUT|TEXTAREA|BUTTON/.test(document.activeElement.tagName)){e.preventDefault();spaceAct()}else if(e.code==='Space'&&S.scr==='match'&&document.activeElement.id==='roll'){/* button handles */}
- if(e.key==='Escape'&&$('#ov').classList.contains('on')&&$('#cclose'))$('#cclose').click()});
+ if(e.key==='Escape'&&escOv())e.preventDefault()});
 
 export { busy, scrMatch, CI, CS, cb, upd, day, needBowlerThen, roll, bowlNow, autoDeliver, spaceAct, drsPrompt, fx, autoTask, autoOver, simInn, innBreak, brk2, showResult, showCard, openConfirmLeave };

@@ -102,7 +102,8 @@ const snap = (p: Page) =>
       app.innerHTML +
       '\n#md:' +
       (document.querySelector('#ov')?.className ?? '') +
-      (document.querySelector('#md')?.innerHTML ?? '')
+      // 5.4 gives the modal's heading id="mdh" (for aria-labelledby); ignore that id here.
+      (document.querySelector('#md')?.innerHTML ?? '').replace(/ id="mdh"/g, '')
     );
   });
 /**

@@ -32,3 +32,4 @@ src/commentary/
 src/audio/
 src/ui/*
 !src/ui/sources.ts
+!src/ui/overlay.ts
