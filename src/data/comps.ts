@@ -5,7 +5,9 @@
  * Legacy lines: 584, 600, 601, 602 */
 import { TESTN } from './pools';
 
-// Competitions. holder = most recent real-world winner (checked Dec 2026)
+// Competitions. holder = most recent real-world winner, as of HOLDERS_VERIFIED.
+// When you update any holder, update HOLDERS_VERIFIED too (shown on the Records page).
+const HOLDERS_VERIFIED='December 2026';
 const COMPS=[
 {id:'wc',name:'ICC Cricket World Cup',pool:'intl',kind:'tour',teams:['IND','AUS','ENG','SA','NZ','PAK','SL','AFG','BAN','WI'],groups:1,adv:4,xi:'odi',c:'#1f5fbf',holder:'Australia (2023)',meta:'10 teams · league + semis'},
 {id:'t20wc',name:"ICC Men's T20 World Cup",pool:'intl',kind:'tour',teams:['IND','AUS','ENG','SA','NZ','PAK','SL','WI','AFG','BAN','IRE','ZIM','NED','SCO','USA','NEP'],groups:4,adv:2,xi:'t20',c:'#e3263f',holder:'India (2026)',meta:'16 teams · 4 groups + QF'},
@@ -27,4 +29,4 @@ const TEST_OVERS=225;
  // 5 days x 45 overs
 const FOLLOW_ON=100;
 
-export { COMPS, FMTS, TEST_OVERS, FOLLOW_ON };
+export { COMPS, FMTS, TEST_OVERS, FOLLOW_ON, HOLDERS_VERIFIED };

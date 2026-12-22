@@ -135,6 +135,11 @@ const KNOWN_CHANGES: [string | RegExp, string][] = [
     "Live weather, stats and player records are looked up with Claude's web search and can be imperfect.",
     "Live weather comes from Open-Meteo. Live stats and player records, when this site has them switched on, are looked up with Claude's web search and can be imperfect; without them the built-in ratings are used.",
   ],
+  // 5.8: Records shows when the real-world holders were last checked
+  [
+    '<h2 class="sec">Real-world holders</h2><div class="rec">',
+    '<h2 class="sec">Real-world holders</h2><p class="muted" style="margin-top:-4px">Last checked: December 2026</p><div class="rec">',
+  ],
   // 5.2: "Why these odds?" link under the shot buttons and beside the bowling odds
   [/(<div class="shots">(?:(?!<\/div>).)*<\/div>)/g, `$1${WHYB}`],
   [/(boundary <b>\d+%<\/b><\/span>)(<\/div><\/div>)/g, `$1${WHYB}$2`],
