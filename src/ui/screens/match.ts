@@ -175,7 +175,8 @@ function autoOver(){if(busy)return;const m=S.m,I=cur(m);const startOv=Math.floor
 function simInn(){if(busy)return;const m=S.m,I=cur(m);I.ball=null;
  while(!I.done&&!m!.res){if(I.cur==null)setBowler(m,aiBowler(m));autoBall(m)}
  upd();innBreak()}
-function innBreak(){const m=S.m;if(m!.res)return showResult();const I=cur(m);if(!I.done)return;
+function innBreak(){const m=S.m;if(!m)return;if(m.res)return showResult();const I=cur(m);if(!I||!I.done)return; // guard: a pending timer may fire after Rematch/New match replaced S.m
+
  const r=advance(m);
  if(r==='end'){upd();return setTimeout(showResult,400)}
  if(r==='fo'){const p=m!.pend;ov(`<h2>Follow-on?</h2><p>${esc(m!.t[p.team].n)} lead by <b>${p.lead}</b>. ${esc(pname(m!.t[p.team]))}, enforce the follow-on?</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn red" id="fy">Enforce follow-on</button><button class="btn" id="fn">Bat again</button></div>`);
@@ -186,7 +187,7 @@ function brk2(){const m=S.m,N=cur(m),prev=m!.inns[m!.inns.length-2];say(`${prev.
  <p>${esc(m!.t[prev.bat].n)} ${prev.runs}/${prev.wk}${prev.dec?' declared':''} (${ovs(prev.b)} ov)</p>
  <p style="font-size:20px"><b>${esc(m!.t[N.bat].n)}</b> to bat${N.tg?` — target <b style="color:var(--gold)">${N.tg}</b>${N.ov?` from ${N.ov*6} balls`:''}`:''}${m!.cfg.test&&!N.tg?` (${ordinal(m!.inns.length)} innings)`:''}</p>
  <button class="btn red" id="nx">Let's go</button>`);$('#nx').onclick=()=>{closeOv();upd()};upd()}
-function showResult(){const m=S.m;if(!m!.res)return;closeOv();if(!m!.said){m!.said=1;say(`${m!.res.txt}.${m!.res.potm?` Player of the match, ${m!.res.potm.n}.`:''}`)}
+function showResult(){const m=S.m;if(!m||!m.res)return;closeOv();if(!m!.said){m!.said=1;say(`${m!.res.txt}.${m!.res.potm?` Player of the match, ${m!.res.potm.n}.`:''}`)}
  if(!m!.recd){m!.recd=true;afterMatch(m)}
  const w=m!.res.w,W=w!=null?m!.t[w]:null,p=m!.res.potm;
  if(W){SFX.win();burst(160,[W.c1,W.c2,'#fff','#f3c64d'])}
