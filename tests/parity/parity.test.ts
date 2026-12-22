@@ -11,11 +11,15 @@
  * with every legacy `Math.random()` replaced one-for-one by `rng()` from
  * src/core/rng.ts. Until that file exists the comparison tests are skipped.
  *
+ * Intentional behaviour changes (with the owner's OK) re-record goldens from the new engine:
+ *   npm run parity:update   (UPDATE_GOLDENS=1) — commit the regenerated goldens separately.
+ *   Phase 5.9 did this once, for the smart-AI bouncer fix.
+ *
  * Isolation: legacy runs each scenario in a fresh page. Here, `vi.resetModules()`
  * + a fresh dynamic import gives each scenario fresh module state (pkNR history,
  * shared S/SET/REC objects …), and localStorage is cleared.
  */
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -26,6 +30,7 @@ const GOLDEN = join(here, 'golden');
 const ENGINE = resolve(here, '../../src/engine/index.ts');
 const engineReady = existsSync(ENGINE);
 
+const UPDATE = process.env.UPDATE_GOLDENS === '1';
 const golden = (id: string) => JSON.parse(readFileSync(join(GOLDEN, `${id}.json`), 'utf8'));
 
 describe('parity goldens', () => {
@@ -58,6 +63,11 @@ describe.skipIf(!engineReady)('new engine matches legacy', () => {
         const D = { ...E, random: rng, reseed: seed };
         // JSON round-trip so undefined/NaN/-0 normalise exactly as in the recorded file.
         const out = JSON.parse(JSON.stringify(runScenario(D, sc)));
+        if (UPDATE) {
+          // Same format as record-legacy.ts, so diffs show only real changes.
+          writeFileSync(join(GOLDEN, `${sc.id}.json`), JSON.stringify(out, null, 1) + '\n');
+          return;
+        }
         expect(out).toEqual(golden(sc.id));
       },
       60_000,

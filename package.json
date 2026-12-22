@@ -22,7 +22,8 @@
     "deploy:staging": "npm run build && wrangler deploy --env staging",
     "parity:record": "node tests/parity/record-legacy.ts",
     "smoke:legacy": "node scripts/smoke-legacy.ts",
-    "test:worker": "vitest run --project worker"
+    "test:worker": "vitest run --project worker",
+    "parity:update": "UPDATE_GOLDENS=1 vitest run tests/parity"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261217.1",
