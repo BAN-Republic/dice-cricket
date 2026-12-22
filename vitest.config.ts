@@ -9,7 +9,11 @@ export default defineConfig({
           name: 'app',
           // The engine and UI code touch `document`/`localStorage`; jsdom covers both.
           environment: 'jsdom',
-          include: ['tests/unit/**/*.test.ts', 'tests/parity/**/*.test.ts'],
+          include: [
+            'tests/unit/**/*.test.ts',
+            'tests/parity/**/*.test.ts',
+            'tests/stats/**/*.test.ts',
+          ],
         },
       },
       {
